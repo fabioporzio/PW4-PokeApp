@@ -6,12 +6,18 @@ import { Types } from './types/types';
 import { TypeDetails } from './type-details/type-details';
 import { Evolutions } from './evolutions/evolutions';
 import { Moves } from './moves/moves';
+import { Home } from './home/home';
 
 export const routes: Routes = [
   {
     path: "",
+    component: Home,
+    title: "Home"
+  },
+  {
+    path: "pokedex",
     component: Pokedex,
-    title: "Pokedex Home"
+    title: "Pokedex"
   },
   {
     path: "pokemon/:name",
