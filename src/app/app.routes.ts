@@ -40,7 +40,7 @@ export const routes: Routes = [
     title: "Type Details"
   },
   {
-    path: "Evolutions",
+    path: "evolutions",
     component: Evolutions,
     title: "Evolution Chain"
   },

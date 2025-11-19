@@ -1,0 +1,68 @@
+.eclipse {
+    width: 450px;
+    height: 449px;
+    flex-shrink: 0;
+    border-radius: 450px;
+    background: linear-gradient(180deg, #F00 0%, #100500 100%);
+    filter: blur(100px);
+}
+
+
+.charizard-hero {
+    width: 1048px;
+    height: 827px;
+    position: absolute;
+    left: -163px;
+    top: 109px;
+    object-fit: cover;
+    aspect-ratio: 1048/827;
+}
+
+.ellipse-30 {
+    background: linear-gradient(180deg,
+            rgba(255, 0, 0, 1) 0%,
+            rgba(16, 5, 0, 1) 100%);
+    border-radius: 50%;
+    width: 450px;
+    height: 449px;
+    position: absolute;
+    left: 115px;
+    top: 461px;
+    filter: blur(100px);
+}
+
+
+.group {
+    width: 87.99%;
+    height: 87.96%;
+    position: absolute;
+    right: 6.06%;
+    left: 5.95%;
+    bottom: -81.99%;
+    top: 94.02%;
+    transform: translate(-94.3px, -458.11px);
+    overflow: visible;
+}
+
+.pokeball {
+    width: 536.903px;
+    height: 468.805px;
+    flex-shrink: 0;
+    position: absolute;
+    left: 115px;
+    top: 489.59px;
+    transform-origin: 0 0;
+    transform: rotate(-14.533deg) scale(1, 1);
+    overflow: hidden;
+}
+
+.ash-hero {
+    width: 646px;
+    height: 507px;
+    position: absolute;
+    left: -11px;
+    top: 429px;
+    transform-origin: 0 0;
+    transform: rotate(0deg) scale(1, 1);
+    object-fit: cover;
+}
