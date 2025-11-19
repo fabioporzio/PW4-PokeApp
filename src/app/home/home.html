@@ -1,0 +1,24 @@
+@for (pokemonCard of pokemonCards; track $index) {
+    <div>
+        <span>#{{ pokemonCard.id }}</span>
+        <a routerLink="/pokemon/{{ pokemonCard.name }}">
+                <b>{{ pokemonCard.name }}</b>
+        </a>
+        <img width="100px" height="100px" src="{{pokemonCard.spriteUrl}}" alt="{{pokemonCard.name}}'s sprite">
+        <span>
+            @for (type of pokemonCard.types; track $index) {
+            <span>{{ type.name }}</span>
+            }
+        </span>
+    </div>
+}
+<span>
+    @if (offset === 0) {
+        <button (click)="loadPrevious()" disabled>Prev page</button>
+    }
+    @else {
+        <button (click)="loadPrevious()">Prev page</button>
+    }
+    Current page: {{ (offset / 30) + 1 }}
+    <button (click)="loadNext()">Next page</button>
+</span>

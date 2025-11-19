@@ -1,0 +1,19 @@
+import { Ability } from "./ability";
+import { Type } from "./type";
+
+export interface Pokemon {
+    id: number;
+    name: string;
+    abilities: Ability[];
+    types: Type[];
+    cryUrl: string;
+    height: number;
+    weight: number;
+    spriteUrl: string;
+    hp: number;
+    attack: number;
+    defense: number;
+    specialAttack: number;
+    specialDefense: number;
+    speed: number;
+}
