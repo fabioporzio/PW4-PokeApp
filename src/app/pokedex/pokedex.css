@@ -6,6 +6,8 @@
     letter-spacing: -1%;
     margin-top: 60px;
     margin-bottom: 20px;
+    position: relative;
+    z-index: 2;
 }
 
 main {
@@ -23,6 +25,7 @@ main {
     flex-direction: row;
     flex-wrap: nowrap;
     align-items: center;
+    z-index: 1;
 }
 
 .input-wrapper img {
@@ -75,13 +78,16 @@ main>.input-wrapper>.search-bar {
     margin-right: 26px;
     margin-left: 26px;
     margin-bottom: 20px;
+
+    position: relative;
+    z-index: 1;
 }
 
 .pokemon-sprite {
     width: 116px;
     height: 116px;
 
-    background-image: url("/materials/pokeball-background.png");
+    background: url("/materials/pokeball-background.png");
 
     display: flex;
     justify-content: center;
@@ -149,3 +155,37 @@ main>.input-wrapper>.search-bar {
     margin-left: -8px;
 }
 
+svg {
+    bottom: 0;
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: auto;
+    z-index: -1;
+    border-bottom-left-radius: 26px;
+    border-bottom-right-radius: 26px;
+}
+
+header::before {
+  content: "";
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2000px;
+  height: 1127px;
+  flex-shrink: 0;
+  background: radial-gradient(
+    circle,
+    rgba(47, 112, 175, 1) 0%,
+    rgba(16, 5, 0, 1) 60%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pagination-bar {
+    position: relative;
+    z-index: 1;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}

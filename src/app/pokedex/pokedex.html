@@ -17,7 +17,7 @@
 
     <div class="pokemon-list">
         @for (pokemon of pokemonCards; track $index) {
-        <div class="pokemon-card"
+        <article class="pokemon-card"
             style="background-image: url(/materials/types-backgrounds/{{pokemon.types[0].name}}-background.png)">
             <div class="pokemon-sprite">
                 <img src="{{ pokemon.spriteUrl }}" alt="{{ capitalizeFirstLetter(pokemon.name) }}'s sprite.">
@@ -39,10 +39,26 @@
                     }
                 </div>
             </div>
-        </div>
+            
+            <svg xmlns="http://www.w3.org/2000/svg" width="277" height="122" viewBox="0 0 277 122" fill="none">
+                <g filter="url(#filter0_f_6971_210)">
+                    <path
+                        d="M302 135.222C302 183.297 215.049 234 133 234C50.951 234 -36 188.854 -36 140.778C-36 92.7027 50.951 42 133 42C215.049 42 302 87.1465 302 135.222Z"
+                        fill="#131313" />
+                </g>
+                <defs>
+                    <filter id="filter0_f_6971_210" x="-78" y="0" width="422" height="276" filterUnits="userSpaceOnUse"
+                        color-interpolation-filters="sRGB">
+                        <feFlood flood-opacity="0" result="BackgroundImageFix" />
+                        <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+                        <feGaussianBlur stdDeviation="21" result="effect1_foregroundBlur_6971_210" />
+                    </filter>
+                </defs>
+            </svg>
+        </article>
         }
     </div>
-    <span>
+    <section class="pagination-bar">
         @if (offset === 0) {
         <button (click)="loadPrevious()" disabled>Prev page</button>
         }
@@ -51,5 +67,5 @@
         }
         Current page: {{ (offset / 30) + 1 }}
         <button (click)="loadNext()">Next page</button>
-    </span>
+    </section>
 </main>

@@ -25,17 +25,19 @@ export class Pokedex {
 
   async loadNext() {
     this.offset += 30;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
     this.pokemonCards = await this.pokemonService.getPokemonCards(this.offset, this.limit);
     console.log(this.pokemonCards)
   }
 
   async loadPrevious() {
     this.offset -= 30;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
     this.pokemonCards = await this.pokemonService.getPokemonCards(this.offset, this.limit);
     console.log(this.pokemonCards)
   }
 
-    capitalizeFirstLetter(name: string): string {
+  capitalizeFirstLetter(name: string): string {
     if (!name) return '';
     return name.charAt(0).toUpperCase() + name.slice(1);
   }
