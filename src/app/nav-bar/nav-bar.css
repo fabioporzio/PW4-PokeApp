@@ -1,0 +1,31 @@
+.nav-poke {
+    display: flex;
+    flex-direction: row;
+    gap: 9rem;
+    align-items: center;
+}
+
+.nav-container {
+    display: flex;
+    width: 100%;
+    padding-top:40px;
+    justify-content: center;
+    vertical-align: middle  ;
+}
+
+.poke-icon {
+    width: 129px;
+    height: 45.264px;
+    flex-shrink: 0;
+}
+
+.text-nav {
+    color: #000000;
+    text-align: center;
+    font-family: Montserrat;
+    font-size: 28px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    flex-shrink: 0;
+}

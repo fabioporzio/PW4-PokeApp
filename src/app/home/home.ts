@@ -2,10 +2,11 @@ import { Component, inject } from '@angular/core';
 import { PokemonService } from '../services/pokemon-service';
 import { PokemonCard } from '../models/pokemonCard';
 import { RouterLink } from '@angular/router';
+import { NavBar } from "../nav-bar/nav-bar";
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink],
+  imports: [RouterLink, NavBar],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
