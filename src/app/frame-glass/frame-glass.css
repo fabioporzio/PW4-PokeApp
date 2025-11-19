@@ -1,0 +1,59 @@
+.liquidGlass-wrapper {
+  border-radius: 25px;
+  position: relative;
+  display: flex;
+  font-weight: 600;
+  overflow: hidden;
+
+  box-shadow: 0 6px 6px rgba(0, 0, 0, 0.2), 0 0 20px rgba(0, 0, 0, 0.1);
+
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 2.2);
+}
+
+.liquidGlass-effect {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+
+  backdrop-filter: blur(3px);
+  filter: url(#glass-distortion);
+  overflow: hidden;
+}
+
+.liquidGlass-tint {
+  z-index: 1;
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.059);
+}
+
+.liquidGlass-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  overflow: hidden;
+
+  box-shadow: inset 0px 0px 13px 0 rgba(255, 255, 255, 0.5), inset -1px -1px 0px -2px rgba(255, 255, 255, 0.5)
+}
+
+.liquidGlass-text {
+  z-index: 3;
+}
+
+
+:host(app-frame-glass.variant-pokedex) .liquidGlass-wrapper {
+  width: 580px;
+  height: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  color: #FFF !important; 
+  text-align: center !important;
+  font-size: 32px !important;
+  font-style: normal !important;
+  font-weight: 600 !important;
+  line-height: normal !important;
+  background: linear-gradient(90deg, rgba(9, 8, 8, 0.16) 11.98%, rgba(63, 139, 194, 0.16) 35.09%, rgba(46, 151, 227, 0.16) 60.54%, rgba(0, 149, 255, 0.16) 88.71%);
+}

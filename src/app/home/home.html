@@ -1,25 +1,22 @@
-<app-nav-bar></app-nav-bar>
-@for (pokemonCard of pokemonCards; track $index) {
-    <div>
-        <span>#{{ pokemonCard.id }}</span>
-        <a routerLink="/pokemon/{{ pokemonCard.name }}">
-                <b>{{ pokemonCard.name }}</b>
-        </a>
-        <img width="100px" height="100px" src="{{pokemonCard.spriteUrl}}" alt="{{pokemonCard.name}}'s sprite">
-        <span>
-            @for (type of pokemonCard.types; track $index) {
-            <span>{{ type.name }}</span>
-            }
-        </span>
+<section class="home-container">
+    <!-- Background + main shapes -->
+    <div class="ellipse-30"></div>
+
+    <!-- Images -->
+    <img class="charizard-hero"
+      src="/materials/charizard.png" />
+    <div class="pokeball">
+      <img class="group" src="/materials/group0.svg" />
     </div>
-}
-<span>
-    @if (offset === 0) {
-        <button (click)="loadPrevious()" disabled>Prev page</button>
-    }
-    @else {
-        <button (click)="loadPrevious()">Prev page</button>
-    }
-    Current page: {{ (offset / 30) + 1 }}
-    <button (click)="loadNext()">Next page</button>
-</span>
+    <img class="ash-hero" src="/materials/ash.png" />
+</section>
+<section class="home-content">
+    <div class="left-side"></div>
+    <div class="right-side">
+        <div class="pokedex-container">
+            <img class="pokedex-img" src="/materials/pokedex.png">
+            <app-frame-glass routerLink="/pokedex" class="variant-pokedex" ><p >Pokedex</p></app-frame-glass>
+        </div>
+    </div>
+    
+</section>

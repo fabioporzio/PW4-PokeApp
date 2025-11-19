@@ -3,6 +3,8 @@
     flex-direction: row;
     gap: 9rem;
     align-items: center;
+    position: sticky; 
+    top: 0;
 }
 
 .nav-container {
@@ -11,6 +13,7 @@
     padding-top:40px;
     justify-content: center;
     vertical-align: middle  ;
+    
 }
 
 .poke-icon {
@@ -20,7 +23,7 @@
 }
 
 .text-nav {
-    color: #000000;
+    color: #ffffff;
     text-align: center;
     font-family: Montserrat;
     font-size: 28px;
@@ -28,4 +31,5 @@
     font-weight: 600;
     line-height: normal;
     flex-shrink: 0;
+    text-decoration: none;
 }

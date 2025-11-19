@@ -34,13 +34,15 @@ main {
 .icon-left {
     position: absolute;
     left: 15px;
-    top: 12px;
+    bottom: 9px;
+    /* distanza dalla sinistra */
 }
 
 .icon-right {
     position: absolute;
     right: 15px;
-    top: 12px;
+    bottom: 9px;
+    /* distanza dalla destra */
 }
 
 main>.input-wrapper>.search-bar {
