@@ -66,18 +66,20 @@
     transform: rotate(0deg) scale(1, 1);
     object-fit: cover;
 }
+
 .home-container {
-    position:fixed;
-    top:0;
+    position: fixed;
+    top: 0;
     width: 100%;
     height: 100vh;
     z-index: -1000;
 }
+
 .home-content {
     position: relative;
     z-index: 1000;
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
     justify-content: center;
     height: 100vh;
@@ -88,3 +90,29 @@
 
 
 
+.left-side {
+    width: 50%;
+}
+
+.right-side {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.pokedex-container {
+    position: relative;
+    width: 600px;
+    height:256px;
+}
+.pokedex-img {
+    width: 256px;
+    height: 256px;
+    flex-shrink: 0;
+    aspect-ratio: 1/1;
+    position:absolute;
+    z-index: 100;
+    top: -14%;
+    left: 64%;
+}
