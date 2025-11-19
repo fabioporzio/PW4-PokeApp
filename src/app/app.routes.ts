@@ -6,8 +6,13 @@ import { PokemonDetails } from './pokemon-details/pokemon-details';
 export const routes: Routes = [
     {
         path: "",
-        component: Pokedex,
+        component: Home,
         title: "Home page"
+    },
+    {
+        path: "pokedex",
+        component: Pokedex,
+        title: "Pokedex"
     },
     {
         path: "pokemon/:name",
