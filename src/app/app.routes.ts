@@ -1,11 +1,12 @@
 import { Routes } from '@angular/router';
 import { Home } from './home/home';
+import { Pokedex } from './pokedex/pokedex';
 import { PokemonDetails } from './pokemon-details/pokemon-details';
 
 export const routes: Routes = [
     {
         path: "",
-        component: Home,
+        component: Pokedex,
         title: "Home page"
     },
     {
