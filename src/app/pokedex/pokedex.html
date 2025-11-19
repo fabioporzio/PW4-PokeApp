@@ -1,4 +1,5 @@
 <header>
+    <app-nav-bar></app-nav-bar>
     <h1 class="title">Pokedex</h1>
 </header>
 <main>
@@ -15,10 +16,40 @@
     </div>
 
     <div class="pokemon-list">
-        <div class="pokemon-card">
+        @for (pokemon of pokemonCards; track $index) {
+        <div class="pokemon-card"
+            style="background-image: url(/materials/types-backgrounds/{{pokemon.types[0].name}}-background.png)">
             <div class="pokemon-sprite">
+                <img src="{{ pokemon.spriteUrl }}" alt="{{ capitalizeFirstLetter(pokemon.name) }}'s sprite.">
+            </div>
 
+            <div class="pokemon-data">
+                <div class="pokemon-overview">
+                    <span class="pokemon-number">#{{ pokemon.id }}</span>
+                    <span class="pokemon-name">
+                        <a routerLink="/pokemon/{{ pokemon.name }}">
+                            {{ capitalizeFirstLetter(pokemon.name) }}
+                        </a>
+                    </span>
+                </div>
+                <div class="pokemon-types">
+                    @for (type of pokemon.types; track $index) {
+                    <img class="pokemon-type" src="/materials/types-icons/{{ type.name }}.png"
+                        alt=" {{capitalizeFirstLetter(type.name)}}'s icon.">
+                    }
+                </div>
             </div>
         </div>
+        }
     </div>
+    <span>
+        @if (offset === 0) {
+        <button (click)="loadPrevious()" disabled>Prev page</button>
+        }
+        @else {
+        <button (click)="loadPrevious()">Prev page</button>
+        }
+        Current page: {{ (offset / 30) + 1 }}
+        <button (click)="loadNext()">Next page</button>
+    </span>
 </main>
