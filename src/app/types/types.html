@@ -1,1 +1,48 @@
-<p>types works!</p>
+<div class="types-page">
+
+  <!-- HERO: titolo + immagine sfere -->
+  <section class="types-hero">
+    <h1 class="types-title">Tipi</h1>
+
+    <img
+      src="materials/energy-banner.png"
+      alt="Sfere dei tipi Pokémon"
+      class="energy-hero"
+    />
+  </section>
+
+  <!-- BARRA SEARCH / FILTRI -->
+  <section class="types-filter-wrapper">
+    <div class="filter-bar">
+      <div class="filter-left">
+        <img
+          src="icons/MagnifyingGlass.png"
+          class="filter-icon"
+          alt="Cerca"
+        />
+      </div>
+      <div class="filter-right">
+        <img
+          src="icons/SlidersHorizontal.png"
+          class="filter-icon"
+          alt="Filtri"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- GRIGLIA TIPI (da API) -->
+  <section class="types-grid">
+    @for (type of types; track type.name) {
+      <div class="type-card type-{{ type.name }}">
+        <img
+          [src]="getTypeIcon(type.name)"
+          class="type-icon"
+          [alt]="type.label || type.name"
+        />
+        <p>{{ type.label || type.name }}</p>
+      </div>
+    }
+  </section>
+
+</div>

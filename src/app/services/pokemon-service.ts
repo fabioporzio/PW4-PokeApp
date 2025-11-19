@@ -5,6 +5,7 @@ import { Pokemon } from '../models/pokemon';
 import { Ability } from '../models/ability';
 import { Type } from '../models/type';
 import { PokemonCard } from '../models/pokemonCard';
+import { firstValueFrom } from 'rxjs';
 
 
 @Injectable({
@@ -12,6 +13,7 @@ import { PokemonCard } from '../models/pokemonCard';
 })
 export class PokemonService {
   private readonly baseUrl = "https://pokeapi.co/api/v2/pokemon";
+  private readonly typesUrl = 'https://pokeapi.co/api/v2/type?limit=100';
 
   async getPokemonCards(offset: number, limit: number): Promise<PokemonCard[]> {
     const url = this.baseUrl + "?offset=" + offset + "&limit=" + limit;
@@ -87,13 +89,28 @@ export class PokemonService {
     return mappedAbilities;
   }
 
+  private http = inject(HttpClient);
+
+  async getTypes(): Promise<Type[]> {
+    const response = await firstValueFrom(
+      this.http.get<{ results: { name: string; url: string }[] }>(this.typesUrl)
+    );
+
+    return response.results.map((t) => ({
+      name: t.name,
+      iconUrl: t.url,
+      label: t.name,
+    }));
+  }
+
   mapToType(types: any): Type[] {
     const mappedTypes: Type[] = [];
 
     types.forEach((type: any) => {
       mappedTypes.push({
         name: type.type.name,
-        iconUrl: type.type.url
+        iconUrl: type.type.url,
+        label: type.type.name
       })
     })
 
