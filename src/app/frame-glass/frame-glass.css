@@ -57,3 +57,20 @@
   line-height: normal !important;
   background: linear-gradient(90deg, rgba(9, 8, 8, 0.16) 11.98%, rgba(63, 139, 194, 0.16) 35.09%, rgba(46, 151, 227, 0.16) 60.54%, rgba(0, 149, 255, 0.16) 88.71%);
 }
+
+:host(app-frame-glass.variant-searchbar) .liquidGlass-wrapper {
+  border-radius: 24px;
+background: rgba(255, 255, 255, 0.44);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: text;
+  color: #000000 !important; 
+  text-align: center !important;
+  font-size: 18px !important;
+  font-style: normal !important;
+  font-weight: 600 !important;
+  line-height: normal !important;
+  height: 37px;
+  width: 512px;
+}
