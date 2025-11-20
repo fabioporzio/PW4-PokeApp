@@ -4,10 +4,11 @@ import { RouterLink } from '@angular/router';
 import { NavBar } from '../nav-bar/nav-bar';
 import { PokemonService } from '../services/pokemon-service';
 import { InfiniteScrollDirective } from 'ngx-infinite-scroll';
+import { FrameGlass } from '../frame-glass/frame-glass';
 
 @Component({
   selector: 'app-pokedex',
-  imports: [RouterLink, NavBar, InfiniteScrollDirective],
+  imports: [RouterLink, NavBar, InfiniteScrollDirective, FrameGlass],
   templateUrl: './pokedex.html',
   styleUrl: './pokedex.css',
 })
@@ -18,7 +19,6 @@ export class Pokedex {
   limit = 40;
 
   pokemonCards: PokemonCard[] = [];
-  // newPokemonCards: PokemonCard[] = [];
   async ngOnInit() {
     this.pokemonCards = await this.pokemonService.getPokemonCards(this.offset, this.limit);
     this.pokemonCards = this.pokemonCards.sort((a, b) => a.id - b.id)

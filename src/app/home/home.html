@@ -1,7 +1,7 @@
 <app-nav-bar></app-nav-bar>
 <section class="home-container">
   <!-- Background + main shapes -->
-  
+
 
   <!-- Images -->
   <img class="charizard-hero" src="/materials/charizard.png" />
@@ -18,6 +18,30 @@
       <img class="pokedex-img" src="/materials/pokedex.png">
       <app-frame-glass routerLink="/pokedex" class="variant-pokedex">
         <p>Pokedex</p>
+      </app-frame-glass>
+    </div>
+    <div class="double-container">
+      <div class="double-container-left">
+        <div class="types-container">
+            <img src="/materials/tipes-previus.png" class="types-img">
+          <app-frame-glass routerLink="/types" class="variant-types">
+            <p>Types</p>
+          </app-frame-glass>
+        </div>
+      </div>
+      <div class="double-container-right">
+        <div class="moves-container">
+          <app-frame-glass routerLink="/moves" class="variant-moves">
+            <p>Moves</p>
+          </app-frame-glass>
+          <img src="/materials/charizard-previus.png" class="moves-img">
+        </div>
+      </div>
+    </div>
+    <div class="evo-container">
+      <img src="/materials/evolutions.png" class="evo-img">
+      <app-frame-glass routerLink="/evolutions" class="variant-evolutions">
+        <p>Evolutions</p>
       </app-frame-glass>
     </div>
   </div>
