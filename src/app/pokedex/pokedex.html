@@ -8,7 +8,7 @@
         [infiniteScrollThrottle]="300" 
         (scrolled)="loadMorePokemonCards()"
     >
-        <app-frame-glass class="variant-searchbar">
+        <app-div-glass>
             <div class="input-wrapper">
                 
                 <span class="icon-left">
@@ -24,7 +24,7 @@
                 </span>
                 
             </div>
-        </app-frame-glass>
+        </app-div-glass>
 
         <div class="pokemon-list">
             @for (pokemon of pokemonCards; track $index) {

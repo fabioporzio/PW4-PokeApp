@@ -4,11 +4,11 @@ import { RouterLink } from '@angular/router';
 import { NavBar } from '../nav-bar/nav-bar';
 import { PokemonService } from '../services/pokemon-service';
 import { InfiniteScrollDirective } from 'ngx-infinite-scroll';
-import { FrameGlass } from '../frame-glass/frame-glass';
+import { DivGlass } from "../div-glass/div-glass";
 
 @Component({
   selector: 'app-pokedex',
-  imports: [RouterLink, NavBar, InfiniteScrollDirective, FrameGlass],
+  imports: [RouterLink, NavBar, InfiniteScrollDirective, DivGlass],
   templateUrl: './pokedex.html',
   styleUrl: './pokedex.css',
 })
