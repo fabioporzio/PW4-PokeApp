@@ -1,48 +1,51 @@
-.liquidGlass-wrapper {
-  border-radius: 25px;
+.glass-card {
+  
+  height: 10rem;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 0px 0px rgba(255, 255, 255, 0);
   position: relative;
-  display: flex;
-  font-weight: 600;
-  overflow: hidden;
-
-  box-shadow: 0 6px 6px rgba(0, 0, 0, 0.2), 0 0 20px rgba(0, 0, 0, 0.1);
-
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 2.2);
-}
-
-.liquidGlass-effect {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-
-  backdrop-filter: blur(3px);
-  filter: url(#glass-distortion);
   overflow: hidden;
 }
 
-.liquidGlass-tint {
-  z-index: 1;
+.glass-card::before {
+  content: '';
   position: absolute;
-  inset: 0;
-  background: rgba(255, 255, 255, 0.059);
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.8),
+    transparent
+  );
 }
 
-.liquidGlass-shine {
+.glass-card::after {
+  content: '';
   position: absolute;
-  inset: 0;
-  z-index: 2;
-
-  overflow: hidden;
-
-  box-shadow: inset 0px 0px 13px 0 rgba(255, 255, 255, 0.5), inset -1px -1px 0px -2px rgba(255, 255, 255, 0.5)
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.8),
+    transparent,
+    rgba(255, 255, 255, 0.3)
+  );
 }
 
-.liquidGlass-text {
-  z-index: 3;
-}
-
-
-:host(app-frame-glass.variant-pokedex) .liquidGlass-wrapper {
+:host(app-div-glass.variant-pokedex) .glass-card {
   width: 580px;
   height: 200px;
   display: flex;
@@ -58,7 +61,7 @@
   background: linear-gradient(90deg, rgba(9, 8, 8, 0.16) 11.98%, rgba(63, 139, 194, 0.16) 35.09%, rgba(46, 151, 227, 0.16) 60.54%, rgba(0, 149, 255, 0.16) 88.71%);
 }
 
-:host(app-frame-glass.variant-searchbar) .liquidGlass-wrapper {
+:host(app-div-glass.variant-searchbar) .glass-card {
   border-radius: 24px;
   background: rgba(255, 255, 255, 0.44);
   display: flex;
@@ -75,7 +78,7 @@
   width: 512px;
 }
 
-:host(app-frame-glass.variant-types) .liquidGlass-wrapper {
+:host(app-div-glass.variant-types) .glass-card {
   width: 280px;
 height: 147px;
   display: flex;
@@ -92,7 +95,7 @@ height: 147px;
 background: linear-gradient(180deg, rgba(65, 239, 91, 0.16) 0%, rgba(44, 130, 56, 0.16) 50%, rgba(34, 76, 39, 0.16) 75%, rgba(24, 21, 21, 0.16) 100%);
 }
 
-:host(app-frame-glass.variant-moves) .liquidGlass-wrapper {
+:host(app-div-glass.variant-moves) .glass-card {
   width: 280px;
 height: 147px;
   display: flex;
@@ -109,7 +112,7 @@ height: 147px;
 background: linear-gradient(180deg, rgba(247, 120, 36, 0.16) 0%, rgba(200, 137, 95, 0.16) 30.73%, rgba(177, 145, 124, 0.16) 54.27%, rgba(165, 149, 138, 0.16) 62.83%, rgba(159, 151, 146, 0.16) 77.5%, rgba(153, 153, 153, 0.16) 100%);
 }
 
-:host(app-frame-glass.variant-evolutions) .liquidGlass-wrapper {
+:host(app-div-glass.variant-evolutions) .glass-card {
   width: 580px;
 height: 145px;
   display: flex;
@@ -124,4 +127,21 @@ height: 145px;
   line-height: normal !important;
   border-radius: 24px;
   background: linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0%, rgba(237, 168, 223, 0.16) 29.33%, rgba(229, 124, 208, 0.16) 60.58%, rgba(224, 102, 200, 0.16) 77.88%, rgba(220, 80, 192, 0.16) 100%);
+}
+
+:host(app-div-glass.variant-dashboard) .glass-card {
+  width: 100%;
+  height: 100rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  color: #FFF !important; 
+  text-align: center !important;
+  font-size: 32px !important;
+  font-style: normal !important;
+  font-weight: 600 !important;
+  line-height: normal !important;
+  border-radius: 24px;
+  background-color: #ffffff5e;
 }
