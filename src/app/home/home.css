@@ -13,7 +13,7 @@
     height: 827px;
     position: absolute;
     left: -163px;
-    top: 109px;
+    top: 45px;
     object-fit: cover;
     aspect-ratio: 1048/827;
 }
@@ -26,8 +26,8 @@
     width: 450px;
     height: 449px;
     position: absolute;
-    left: 115px;
-    top: 461px;
+    left: 154px;
+    top: 377px;
     filter: blur(100px);
 }
 
@@ -49,8 +49,8 @@
     height: 468.805px;
     flex-shrink: 0;
     position: absolute;
-    left: 115px;
-    top: 489.59px;
+    left: 158px;
+    top: 414.59px;
     transform-origin: 0 0;
     transform: rotate(-14.533deg) scale(1, 1);
     overflow: hidden;
@@ -61,7 +61,7 @@
     height: 507px;
     position: absolute;
     left: -11px;
-    top: 429px;
+    top: 345px;
     transform-origin: 0 0;
     transform: rotate(0deg) scale(1, 1);
     object-fit: cover;

@@ -2,10 +2,11 @@ import { Component, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { PokemonService } from '../services/pokemon-service';
 import { Pokemon } from '../models/pokemon';
+import { NavBar } from '../nav-bar/nav-bar';
 
 @Component({
   selector: 'app-pokemon-details',
-  imports: [],
+  imports: [NavBar],
   templateUrl: './pokemon-details.html',
   styleUrl: './pokemon-details.css',
 })
