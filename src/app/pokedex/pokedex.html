@@ -8,25 +8,17 @@
         [infiniteScrollThrottle]="300" 
         (scrolled)="loadMorePokemonCards()"
     >
-        <app-div-glass>
-            <div class="input-wrapper">
-                
-                <span class="icon-left">
-                    <img src="icons/MagnifyingGlass.png" alt="search">
-                </span>
+        <app-search-bar></app-search-bar>
 
-                
-                    <input class="search-bar" type="text" id="searchedPokemon" name="searchedPokemon">
-                
-
-                <span class="icon-right">
-                    <img src="icons/SlidersHorizontal.png" alt="clear">
-                </span>
-                
-            </div>
-        </app-div-glass>
 
         <div class="pokemon-list">
+            <div class="new-pokemon-card">
+                    <div class="pokemon-sprite">
+                        <img src="/materials/sprite-example.svg" alt="Error">
+                    </div>
+            </div>
+        
+
             @for (pokemon of pokemonCards; track $index) {
             <article class="pokemon-card"
                 style="background-image: url(/materials/types-backgrounds/{{pokemon.types[0].name}}-background.png)">
