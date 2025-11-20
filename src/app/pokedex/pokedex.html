@@ -8,23 +8,7 @@
         [infiniteScrollThrottle]="300" 
         (scrolled)="loadMorePokemonCards()"
     >
-        <app-frame-glass class="variant-searchbar">
-            <div class="input-wrapper">
-                
-                <span class="icon-left">
-                    <img src="icons/MagnifyingGlass.png" alt="search">
-                </span>
-
-                
-                    <input class="search-bar" type="text" id="searchedPokemon" name="searchedPokemon">
-                
-
-                <span class="icon-right">
-                    <img src="icons/SlidersHorizontal.png" alt="clear">
-                </span>
-                
-            </div>
-        </app-frame-glass>
+        <app-search-bar></app-search-bar>
 
         <div class="pokemon-list">
             @for (pokemon of pokemonCards; track $index) {

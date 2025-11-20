@@ -30,20 +30,63 @@ export class PokemonService {
     return pokemonCards;
   }
 
-  async loadMorePokemonCards(offset: number, limit: number): Promise<PokemonCard[]> {
-    const url = this.baseUrl + "?offset=" + offset + "&limit=" + limit;
+  async getShapesStatistics(): Promise<{ [key: string]: number }> {
+    const url = "https://pokeapi.co/api/v2/pokemon-shape/";
     const response = await fetch(url);
     const data = await response.json();
 
-    const pokemonCards: PokemonCard[] = [];
-    for (const pokemon of data.results) {
-      const res = await fetch(pokemon.url);
-      const details = await res.json();
-      pokemonCards.push(this.mapToPokemonCard(details));
+    const shapesStats: { [key: string]: number } = {};
+    for (const shape of data.results) {
+      
+    const res = await fetch(url + shape.name);
+    const shapesData = await res.json();
+    const numberOfPokemonByShape = shapesData.pokemon_species.length
+
+
+      shapesStats[shape.name] = numberOfPokemonByShape;
     }
 
-    return pokemonCards;
+    return shapesStats
   }
+
+  async getTypesStatistics(): Promise<{ [key: string]: number }> {
+    const url = "https://pokeapi.co/api/v2/type/";
+    const response = await fetch(url);
+    const data = await response.json();
+
+    const typesStats: { [key: string]: number } = {};
+    for (const type of data.results) {
+      
+    const res = await fetch(url + type.name);
+    const typesData = await res.json();
+    const numberOfPokemonByType = typesData.pokemon.length
+
+
+      typesStats[type.name] = numberOfPokemonByType;
+    }
+
+    return typesStats
+  }
+
+  async getColorsStatitics(): Promise<{ [key: string]: number }> {
+    const url = "https://pokeapi.co/api/v2/pokemon-color/";
+    const response = await fetch(url);
+    const data = await response.json();
+
+    const colorsStats: { [key: string]: number } = {};
+    for (const color of data.results) {
+      
+    const res = await fetch(url + color.name);
+    const colorsData = await res.json();
+    const numberOfPokemonByColor = colorsData.pokemon_species.length
+
+
+      colorsStats[color.name] = numberOfPokemonByColor;
+    }
+
+    return colorsStats
+  }
+
 
   async getPokemon(name: string): Promise<Pokemon> {
     const response = await fetch(this.baseUrl+ "/" + name);

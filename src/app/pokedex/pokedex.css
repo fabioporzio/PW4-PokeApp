@@ -17,47 +17,6 @@
     align-items: center;
 }
 
-.infinite-scroll > .input-wrapper {
-    position: relative;
-    display: inline-block;
-
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    align-items: center;
-    z-index: 1;
-}
-
-.infinite-scroll > .input-wrapper > img {
-    width: 16px;
-    height: 16px;
-    pointer-events: none;
-}
-
-.infinite-scroll > .input-wrapper > .icon-left {
-    position: absolute;
-    left: 15px;
-    bottom: 9px;
-    /* distanza dalla sinistra */
-}
-
-.infinite-scroll > .input-wrapper > .icon-right {
-    position: absolute;
-    right: 15px;
-    bottom: 9px;
-    /* distanza dalla destra */
-}
-
-.infinite-scroll > .input-wrapper> .search-bar {
-    width: 512px;
-    height: 37px;
-    border-radius: 24px;
-    background-color: #FFFFFF70;
-    padding-left: 40px;
-    padding-right: 40px;
-    outline: none;
-}
-
 .pokemon-list {
     margin-top: 60px;
 
