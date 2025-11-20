@@ -177,3 +177,16 @@
     top: -66px;
     left: -77px;
 }
+
+.dash-container{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+
+}
+
+.frame-dash{
+    width: 100%;
+    height: 10rem;
+    padding:40px;
+}

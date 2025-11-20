@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { FrameGlass } from './frame-glass';
+import { DivGlass } from './div-glass';
 
-describe('FrameGlass', () => {
-  let component: FrameGlass;
-  let fixture: ComponentFixture<FrameGlass>;
+describe('DivGlass', () => {
+  let component: DivGlass;
+  let fixture: ComponentFixture<DivGlass>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [FrameGlass]
+      imports: [DivGlass]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(FrameGlass);
+    fixture = TestBed.createComponent(DivGlass);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
