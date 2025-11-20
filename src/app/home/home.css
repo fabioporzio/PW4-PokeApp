@@ -101,18 +101,79 @@
     justify-content: center;
     align-items: center;
 }
+
 .pokedex-container {
     position: relative;
     width: 600px;
-    height:256px;
+    height: 256px;
 }
+
 .pokedex-img {
     width: 256px;
     height: 256px;
     flex-shrink: 0;
     aspect-ratio: 1/1;
-    position:absolute;
+    position: absolute;
     z-index: 100;
     top: -14%;
     left: 64%;
+}
+
+.double-container {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    width: 600px;
+
+}
+
+.double-container-right {
+    display: flex;
+    width: 50%;
+}
+
+.double-container-left {
+    display: flex;
+    width: 50%;
+}
+
+.types-container {
+    position: relative;
+    width: 292px;
+    height: 195px;
+
+}
+
+.moves-container {
+    position: relative;
+    width: 326px;
+    height: 182px;
+
+}
+
+.types-img {
+    position: absolute;
+    z-index: 100;
+    top: -69px;
+}
+
+.moves-img {
+    position: absolute;
+    z-index: 100;
+    top: 23px;
+    left: 198px;
+}
+
+.evo-container {
+    margin-top:10px;
+    position: relative;
+    width: 580px;
+    height: 145px;
+}
+
+.evo-img{
+    position: absolute;
+    z-index: 100;
+    top: -66px;
+    left: -77px;
 }

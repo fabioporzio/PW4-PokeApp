@@ -11,28 +11,8 @@
       class="energy-hero"
     />
   </section>
-
-  <!-- BARRA SEARCH / FILTRI -->
-  <section class="types-filter-wrapper">
-    <div class="filter-bar">
-      <div class="filter-left">
-        <img
-          src="icons/MagnifyingGlass.png"
-          class="filter-icon"
-          alt="Cerca"
-        />
-      </div>
-      <div class="filter-right">
-        <img
-          src="icons/SlidersHorizontal.png"
-          class="filter-icon"
-          alt="Filtri"
-        />
-      </div>
-    </div>
-  </section>
-
-  <!-- GRIGLIA TIPI (da API) -->
+  <app-search-bar></app-search-bar>
+  <!-- GRIGLIA TIPI -->
   <section class="types-grid">
     @for (type of types; track type.name) {
       <div class="type-card type-{{ type.name }}">
