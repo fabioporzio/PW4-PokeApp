@@ -1,65 +1,39 @@
-<header>
-    <app-nav-bar></app-nav-bar>
-    <h1 class="title">Pokedex</h1>
-</header>
-<main>
-    <div class="infinite-scroll"
-        infiniteScroll [infiniteScrollDistance]="0.5" 
-        [infiniteScrollThrottle]="300" 
-        (scrolled)="loadMorePokemonCards()"
-    >
-        <app-search-bar></app-search-bar>
+<div class="global-container">
+    <img class="top-background-image" src="/materials/pokedex-background.png" alt="">
+    <header>
+        <app-nav-bar></app-nav-bar>
+        <h1 class="title">Pokedex</h1>
+    </header>
+    <main>
+        <div class="infinite-scroll" infiniteScroll [infiniteScrollDistance]="0.5" [infiniteScrollThrottle]="300"
+            (scrolled)="loadMorePokemonCards()">
+            <app-search-bar></app-search-bar>
 
+            <div class="pokemon-list">
+                @for (pokemon of pokemonCards; track $index) {
+                <a class="link" routerLink="/pokemon/{{ pokemon.name }}">
+                    <app-div-glass class="variant-pokemon-card">
+                        <div class="pokemon-sprite type-{{pokemon.types[0].name}}">
+                            <img src="{{ pokemon.spriteUrl }}"
+                                alt="{{ capitalizeFirstLetter(pokemon.name) }}'s sprite.">
+                        </div>
 
-        <div class="pokemon-list">
-            <div class="new-pokemon-card">
-                    <div class="pokemon-sprite">
-                        <img src="/materials/sprite-example.svg" alt="Error">
-                    </div>
+                        <div class="pokemon-data">
+                            <div class="pokemon-overview">
+                                <span class="pokemon-number">#{{ pokemon.id }}</span>
+                                <span class="pokemon-name">{{ capitalizeFirstLetter(pokemon.name) }}</span>
+                            </div>
+                            <div class="pokemon-types">
+                                @for (type of pokemon.types; track $index) {
+                                <img class="pokemon-type" src="/materials/types-icons/{{ type.name }}.png"
+                                    alt=" {{capitalizeFirstLetter(type.name)}}'s icon.">
+                                }
+                            </div>
+                        </div>
+                    </app-div-glass>
+                </a>
+                }
             </div>
-        
-
-            @for (pokemon of pokemonCards; track $index) {
-            <article class="pokemon-card"
-                style="background-image: url(/materials/types-backgrounds/{{pokemon.types[0].name}}-background.png)">
-                <div class="pokemon-sprite">
-                    <img src="{{ pokemon.spriteUrl }}" alt="{{ capitalizeFirstLetter(pokemon.name) }}'s sprite.">
-                </div>
-
-                <div class="pokemon-data">
-                    <div class="pokemon-overview">
-                        <span class="pokemon-number">#{{ pokemon.id }}</span>
-                        <span class="pokemon-name">
-                            <a routerLink="/pokemon/{{ pokemon.name }}">
-                                {{ capitalizeFirstLetter(pokemon.name) }}
-                            </a>
-                        </span>
-                    </div>
-                    <div class="pokemon-types">
-                        @for (type of pokemon.types; track $index) {
-                        <img class="pokemon-type" src="/materials/types-icons/{{ type.name }}.png"
-                            alt=" {{capitalizeFirstLetter(type.name)}}'s icon.">
-                        }
-                    </div>
-                </div>
-
-                <svg xmlns="http://www.w3.org/2000/svg" width="277" height="122" viewBox="0 0 277 122" fill="none">
-                    <g filter="url(#filter0_f_6971_210)">
-                        <path
-                            d="M302 135.222C302 183.297 215.049 234 133 234C50.951 234 -36 188.854 -36 140.778C-36 92.7027 50.951 42 133 42C215.049 42 302 87.1465 302 135.222Z"
-                            fill="#131313" />
-                    </g>
-                    <defs>
-                        <filter id="filter0_f_6971_210" x="-78" y="0" width="422" height="276"
-                            filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                            <feFlood flood-opacity="0" result="BackgroundImageFix" />
-                            <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
-                            <feGaussianBlur stdDeviation="21" result="effect1_foregroundBlur_6971_210" />
-                        </filter>
-                    </defs>
-                </svg>
-            </article>
-            }
         </div>
-    </div>
-</main>
+    </main>
+</div>

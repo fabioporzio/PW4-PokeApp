@@ -1,3 +1,19 @@
+* {
+    text-decoration: none;
+}
+
+.global-container {
+    background: rgba(19, 19, 19, 1);
+    /* background: radial-gradient(164.12% 104.95% at 45.45% 45.85%, #131313 6.78%, #585858 100%); */
+}
+
+.top-background-image {
+    position: absolute;
+    right: 0;
+    z-index: 0;
+    background: none;
+}
+
 .title {
     text-align: center;
     font-weight: bold;
@@ -24,38 +40,61 @@
     grid-template-columns: auto auto auto auto;
 }
 
-.pokemon-card {
-    width: 277px;
-    height: 164px;
-    border-radius: 26px;
-
-    display: flex;
-    flex-direction: column;
-    flex-wrap: nowrap;
-    align-items: center;
-
-    margin-right: 26px;
-    margin-left: 26px;
-    margin-bottom: 20px;
-
-    position: relative;
-    z-index: 1;
+.link:hover {
+  transform: scale(1.05);
+  transition: 0.3s ease;
 }
 
-.pokemon-sprite {
-    width: 116px;
-    height: 116px;
+.pokemon-sprite::before {
+    content: "";
+    position: absolute;
+    top: 24px;
+    width: 142px;
+    height: 130px;
+    border-radius: 26px;
+    filter: blur(34.5px);
+    z-index: -1;
+}
 
-    background: url("/materials/pokeball-background.png");
+.type-bug::before { background: #A7B723; }
+.type-dark::before { background: #75574C; }
+.type-dragon::before { background: #7037FF; }
+.type-electric::before { background: #F9CF30; }
+.type-fairy::before { background: #E69EAC; }
+.type-fighting::before { background: #C12239; }
+.type-fire::before { background: #F57D31; }
+.type-flying::before { background: #A891EC; }
+.type-ghost::before { background: #70559B; }
+.type-normal::before { background: #AAA67F; }
+.type-grass::before { background: #5DBF63; }
+.type-ground::before { background: #DEC16B; }
+.type-ice::before { background: #9AD6DF; }
+.type-poison::before { background: #A43E9E; }
+.type-psychic::before { background: #FB5584; }
+.type-rock::before { background: #B69E31; }
+.type-steel::before { background: #B7B9D0; }
+.type-water::before { background: #6493EB; }
+
+.pokemon-sprite {
+    width: 175px;
+    height: 175px;
+    flex-shrink: 0;
+
+    background-image: url("/materials/pokeball-background.png");
+    background-size: contain;
 
     display: flex;
     justify-content: center;
     align-items: center;
+
+    position: relative;
+    z-index: 2;
 }
 
 .pokemon-sprite>img {
-    width: 116px;
-    height: 116px;
+    width: 148px;
+    height: 148spx;
+    flex-shrink: 0;
 }
 
 .pokemon-data {
@@ -67,32 +106,34 @@
     justify-content: space-between;
     align-items: center;
 
-    margin-bottom: 5px;
-
-    color: white;
+    margin-bottom: 20px;
 }
 
 .pokemon-data>.pokemon-overview {
     display: flex;
     flex-direction: column;
     flex-wrap: nowrap;
+    align-items: flex-start;
 
-    margin-left: 12px;
-
+    margin-left: 24px;
 }
 
 .pokemon-data>.pokemon-overview>.pokemon-number {
+    color: #FFF;
+    font-family: Inter;
     font-size: 12px;
+    font-style: normal;
     font-weight: 500;
     line-height: 150%;
-    letter-spacing: 0%;
 }
 
 .pokemon-data>.pokemon-overview>.pokemon-name {
+    color: #FFF;
+    font-family: Montserrat;
     font-size: 16px;
+    font-style: normal;
     font-weight: 600;
     line-height: 150%;
-    letter-spacing: 0%;
 }
 
 .pokemon-data>.pokemon-overview>.pokemon-name>a {
@@ -105,71 +146,12 @@
     flex-direction: row;
     flex-wrap: nowrap;
 
-    margin-right: 12px;
+    margin-right: 24px;
 }
 
 .pokemon-data>.pokemon-types>.pokemon-type {
     width: 40px;
     height: 40px;
+    flex-shrink: 0;
     margin-left: -8px;
-}
-
-svg {
-    bottom: 0;
-    position: absolute;
-    left: 0;
-    width: 100%;
-    height: auto;
-    z-index: -1;
-    border-bottom-left-radius: 26px;
-    border-bottom-right-radius: 26px;
-}
-
-header::before {
-    content: "";
-    position: fixed;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 2000px;
-    height: 1127px;
-    flex-shrink: 0;
-    background: radial-gradient(circle,
-            rgba(47, 112, 175, 1) 0%,
-            rgba(16, 5, 0, 1) 60%);
-    pointer-events: none;
-    z-index: 0;
-}
-
-.pagination-bar {
-    position: relative;
-    z-index: 1;
-    padding-top: 20px;
-    padding-bottom: 20px;
-}
-
-.new-pokwmon-card {
-    width: 241px;
-    height: 244px;
-    border-radius: 24px;
-    background: rgba(0, 0, 0, 0.00);
-
-    display: flex;
-    flex-direction: column;
-    flex-wrap: nowrap;
-    align-items: center;
-
-    margin-right: 25px;
-    margin-left: 25px;
-    margin-bottom: 20px;
-}
-
-.background-shadow {
-    width: 142px;
-    height: 130px;
-    flex-shrink: 0;
-    border-radius: 26px;
-    background: #5DBF63;
-    filter: blur(34.5px);
-
-    background-image: url("/materials/pokeball-background.png");
 }
