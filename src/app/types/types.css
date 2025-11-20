@@ -128,23 +128,13 @@
 .type-icon {
   width: 90px;
   height: auto;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 
-/* Gradients tipi mostrati --------------------------- */
-
-.type-grass {
-  background: linear-gradient(180deg, #4ad879, #1c712a);
-}
-
-.type-fire {
-  background: linear-gradient(180deg, #ff8c3b, #d44500);
-}
-
-.type-water {
-  background: linear-gradient(180deg, #4ab5ff, #00408c);
-}
-
-.type-psychic {
-  background: linear-gradient(180deg, #c242ff, #6a0080);
+.pokeball-background{
+  height: 715px;
+  position: relative;
+  transform-origin: 0 0;
+  mix-blend-mode: color-burn;
+  object-fit: cover;
 }
