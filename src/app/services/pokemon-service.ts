@@ -30,6 +30,21 @@ export class PokemonService {
     return pokemonCards;
   }
 
+  async loadMorePokemonCards(offset: number, limit: number): Promise<PokemonCard[]> {
+    const url = this.baseUrl + "?offset=" + offset + "&limit=" + limit;
+    const response = await fetch(url);
+    const data = await response.json();
+
+    const pokemonCards: PokemonCard[] = [];
+    for (const pokemon of data.results) {
+      const res = await fetch(pokemon.url);
+      const details = await res.json();
+      pokemonCards.push(this.mapToPokemonCard(details));
+    }
+
+    return pokemonCards;
+  }
+
   async getPokemon(name: string): Promise<Pokemon> {
     const response = await fetch(this.baseUrl+ "/" + name);
     const data = await response.json();
