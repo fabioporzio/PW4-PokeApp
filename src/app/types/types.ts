@@ -1,4 +1,4 @@
-import { Component, OnInit, AfterViewInit, OnDestroy, inject, ViewChild, ElementRef } from '@angular/core';
+import { Component, OnInit, AfterViewInit, OnDestroy, inject, ViewChild, ElementRef, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PokemonService } from '../services/pokemon-service';
 import { Type } from '../models/type';
@@ -11,6 +11,7 @@ import { DivGlass } from '../div-glass/div-glass';
   imports: [NavBar, CommonModule, DivGlass],
   templateUrl: './types.html',
   styleUrl: './types.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Types implements OnInit, AfterViewInit, OnDestroy {
   types: Type[] = [];
@@ -20,11 +21,21 @@ export class Types implements OnInit, AfterViewInit, OnDestroy {
   private isScrollingProgrammatically = false;
   private scrollHandler = () => this.handleScroll();
   private wheelHandler = (e: WheelEvent) => this.handleWheel(e);
+  private keyHandler = (e: KeyboardEvent) => this.handleKeyDown(e);
+  
+  // Cache per i path delle immagini
+  private iconPathCache = new Map<string, string>();
+  private iconSvgCache = new Map<string, string>();
+  private backgroundCache = new Map<string, string>();
+  private extrasCache = new Map<string, string | null>();
+  private backgroundStyleCache: { [key: string]: string } | null = null;
+  private cachedSelectedTypeName: string | null = null;
 
   @ViewChild('typesList', { static: false }) typesList!: ElementRef<HTMLUListElement>;
   @ViewChild('typeSelectorContainer', { static: false }) typeSelectorContainer!: ElementRef<HTMLDivElement>;
 
   private pokemonService = inject(PokemonService);
+  private cdr = inject(ChangeDetectorRef);
 
   async ngOnInit(): Promise<void> {
     try {
@@ -33,21 +44,50 @@ export class Types implements OnInit, AfterViewInit, OnDestroy {
       // Seleziona il primo tipo di default
       if (this.types.length > 0) {
         this.selectedType = this.types[0];
+        // Preload delle immagini del primo tipo
+        this.preloadTypeImages(this.selectedType);
       }
+      this.cdr.markForCheck();
     } catch (error) {
       console.error('Errore nel caricamento dei tipi', error);
     }
+  }
+  
+  private preloadTypeImages(type: Type): void {
+    // Preload delle immagini critiche del tipo selezionato
+    const bgPath = this.getTypeBackground(type.name);
+    const iconPath = this.getTypeIconSvg(type.name);
+    
+    const preloadImages = [bgPath, iconPath];
+    
+    // Preload degli extras
+    for (let i = 1; i <= 3; i++) {
+      const extraPath = this.getTypeExtrasPath(type.name, i);
+      if (extraPath) {
+        preloadImages.push(extraPath);
+      }
+    }
+    
+    // Preload asincrono senza bloccare
+    preloadImages.forEach(path => {
+      const img = new Image();
+      img.src = path;
+    });
   }
 
   ngAfterViewInit(): void {
     // Aggiungi listener per lo scroll del container dopo che la view è inizializzata
     if (this.typeSelectorContainer) {
       this.typeSelectorContainer.nativeElement.addEventListener('scroll', this.scrollHandler, { passive: true });
-      // Aggiorna la selezione iniziale
-      setTimeout(() => this.updateSelectedTypeFromScroll(), 100);
+      // Aggiorna la selezione iniziale immediatamente senza timeout
+      requestAnimationFrame(() => {
+        this.updateSelectedTypeFromScroll();
+      });
     }
     // Aggiungi listener per la ruota del mouse sulla pagina intera
     window.addEventListener('wheel', this.wheelHandler, { passive: false });
+    // Aggiungi listener per i tasti freccia
+    window.addEventListener('keydown', this.keyHandler);
   }
 
   ngOnDestroy(): void {
@@ -56,11 +96,42 @@ export class Types implements OnInit, AfterViewInit, OnDestroy {
       this.typeSelectorContainer.nativeElement.removeEventListener('scroll', this.scrollHandler);
     }
     window.removeEventListener('wheel', this.wheelHandler);
+    window.removeEventListener('keydown', this.keyHandler);
     if (this.scrollTimeout) {
       clearTimeout(this.scrollTimeout);
     }
     if (this.rafId !== null) {
       cancelAnimationFrame(this.rafId);
+    }
+  }
+
+  handleKeyDown(event: KeyboardEvent): void {
+    // Gestisci solo i tasti freccia su e giù
+    if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') {
+      return;
+    }
+
+    // Previeni lo scroll della pagina
+    event.preventDefault();
+
+    if (!this.selectedType || this.types.length === 0) {
+      return;
+    }
+
+    const currentIndex = this.types.indexOf(this.selectedType);
+    let newIndex: number;
+
+    if (event.key === 'ArrowUp') {
+      // Vai al tipo precedente
+      newIndex = currentIndex > 0 ? currentIndex - 1 : this.types.length - 1;
+    } else {
+      // Vai al tipo successivo
+      newIndex = currentIndex < this.types.length - 1 ? currentIndex + 1 : 0;
+    }
+
+    // Seleziona il nuovo tipo
+    if (newIndex >= 0 && newIndex < this.types.length) {
+      this.selectType(this.types[newIndex]);
     }
   }
 
@@ -104,8 +175,16 @@ export class Types implements OnInit, AfterViewInit, OnDestroy {
   }
 
   selectType(type: Type): void {
+    if (this.selectedType === type) return; // Evita aggiornamenti inutili
+    
     this.selectedType = type;
+    // Preload delle immagini del nuovo tipo
+    this.preloadTypeImages(type);
+    // Invalida la cache dello stile
+    this.backgroundStyleCache = null;
+    this.cachedSelectedTypeName = null;
     this.scrollToType(type);
+    this.cdr.markForCheck();
   }
 
   scrollToType(type: Type): void {
@@ -116,10 +195,10 @@ export class Types implements OnInit, AfterViewInit, OnDestroy {
     const listItems = this.typesList.nativeElement.querySelectorAll('.type-item');
     if (listItems[index]) {
       listItems[index].scrollIntoView({ behavior: 'smooth', block: 'center' });
-      // Reset del flag dopo che lo scroll è completato
+      // Reset del flag dopo che lo scroll è completato (ridotto da 500ms a 400ms)
       setTimeout(() => {
         this.isScrollingProgrammatically = false;
-      }, 500);
+      }, 400);
     } else {
       this.isScrollingProgrammatically = false;
     }
@@ -139,6 +218,7 @@ export class Types implements OnInit, AfterViewInit, OnDestroy {
     }
     
     // Quando lo scroll si ferma, fai un ultimo aggiornamento preciso
+    // Ridotto da 50ms a 30ms per maggiore reattività
     clearTimeout(this.scrollTimeout);
     this.scrollTimeout = setTimeout(() => {
       // Cancella il RAF se è ancora in corso
@@ -148,7 +228,7 @@ export class Types implements OnInit, AfterViewInit, OnDestroy {
       }
       // Aggiorna la selezione una volta che lo scroll è completamente fermo
       this.updateSelectedTypeFromScroll();
-    }, 50);
+    }, 30);
   }
 
   updateSelectedTypeFromScroll(): void {
@@ -162,6 +242,7 @@ export class Types implements OnInit, AfterViewInit, OnDestroy {
     const listItems = this.typesList.nativeElement.querySelectorAll('.type-item');
     let bestItem: HTMLElement | null = null;
     let bestDistance = Infinity;
+    let bestIndex = -1;
 
     // Ottimizzazione: itera solo sugli elementi visibili e trova il più vicino al centro
     // Usa un ciclo ottimizzato per massima velocità
@@ -182,23 +263,28 @@ export class Types implements OnInit, AfterViewInit, OnDestroy {
       // Se l'elemento è molto vicino al centro, selezionalo immediatamente (ottimizzazione)
       if (distanceFromCenter < 10) {
         bestItem = itemElement;
+        bestIndex = i;
         break;
       }
 
       if (distanceFromCenter < bestDistance) {
         bestDistance = distanceFromCenter;
         bestItem = itemElement;
+        bestIndex = i;
       }
     }
 
     // Aggiorna solo se l'elemento è diverso (evita aggiornamenti inutili)
-    if (bestItem) {
-      const index = Array.from(listItems).indexOf(bestItem);
-      if (index >= 0 && index < this.types.length) {
-        const newType = this.types[index];
-        if (newType !== this.selectedType) {
-          this.selectedType = newType;
-        }
+    if (bestIndex >= 0 && bestIndex < this.types.length) {
+      const newType = this.types[bestIndex];
+      if (newType !== this.selectedType) {
+        this.selectedType = newType;
+        // Preload delle immagini del nuovo tipo
+        this.preloadTypeImages(newType);
+        // Invalida la cache dello stile
+        this.backgroundStyleCache = null;
+        this.cachedSelectedTypeName = null;
+        this.cdr.markForCheck();
       }
     }
   }
@@ -220,25 +306,45 @@ export class Types implements OnInit, AfterViewInit, OnDestroy {
     return map[name] ?? 'materials/default-type.svg';
   }
 
-  /** Path dell'icona PNG per ogni tipo (per la lista) */
+  /** Path dell'icona PNG per ogni tipo (per la lista) - con cache */
   getTypeIconPath(name: string): string {
-    return `/materials/types-icons/${name}.png`;
+    if (this.iconPathCache.has(name)) {
+      return this.iconPathCache.get(name)!;
+    }
+    const path = `/materials/types-icons/${name}.png`;
+    this.iconPathCache.set(name, path);
+    return path;
   }
 
-  /** Path dell'icona per ogni tipo (per la visualizzazione grande) */
+  /** Path dell'icona per ogni tipo (per la visualizzazione grande) - con cache */
   getTypeIconSvg(name: string): string {
+    if (this.iconSvgCache.has(name)) {
+      return this.iconSvgCache.get(name)!;
+    }
     // Mappa "electric" a "thunder" per i file
     const fileName = name === 'electric' ? 'thunder' : name;
-    return `/materials/types/icons/${fileName}.svg`;
+    const path = `/materials/types/icons/${fileName}.svg`;
+    this.iconSvgCache.set(name, path);
+    return path;
   }
 
-  /** Path del background per ogni tipo */
+  /** Path del background per ogni tipo - con cache */
   getTypeBackground(name: string): string {
-    return `/materials/types/shades/${name}.svg`;
+    if (this.backgroundCache.has(name)) {
+      return this.backgroundCache.get(name)!;
+    }
+    const path = `/materials/types/shades/${name}.svg`;
+    this.backgroundCache.set(name, path);
+    return path;
   }
 
-  /** Path degli elementi extra per ogni tipo */
+  /** Path degli elementi extra per ogni tipo - con cache */
   getTypeExtrasPath(name: string, index: number): string | null {
+    const cacheKey = `${name}-${index}`;
+    if (this.extrasCache.has(cacheKey)) {
+      return this.extrasCache.get(cacheKey)!;
+    }
+    
     const extrasMap: Record<string, number[]> = {
       grass: [1, 2, 3],
       fire: [1, 2],
@@ -249,20 +355,28 @@ export class Types implements OnInit, AfterViewInit, OnDestroy {
 
     const availableExtras = extrasMap[name];
     if (!availableExtras || !availableExtras.includes(index)) {
+      this.extrasCache.set(cacheKey, null);
       return null;
     }
 
     // Mappa "electric" a "thunder" per i file
     const fileName = name === 'electric' ? 'thunder' : name;
-    return `/materials/types/extras/${fileName}-${index}.svg`;
+    const path = `/materials/types/extras/${fileName}-${index}.svg`;
+    this.extrasCache.set(cacheKey, path);
+    return path;
   }
 
-  /** Stile del background dinamico basato sul tipo selezionato */
+  /** Stile del background dinamico basato sul tipo selezionato - con cache */
   getBackgroundStyle(): { [key: string]: string } {
     if (!this.selectedType) {
       return {
         background: 'radial-gradient(120% 136% at 36% 56%, #131313 20%, #672763 100%)'
       };
+    }
+
+    // Usa la cache se il tipo non è cambiato
+    if (this.backgroundStyleCache && this.cachedSelectedTypeName === this.selectedType.name) {
+      return this.backgroundStyleCache;
     }
 
     const backgroundColors: Record<string, string> = {
@@ -275,8 +389,15 @@ export class Types implements OnInit, AfterViewInit, OnDestroy {
 
     const color = backgroundColors[this.selectedType.name] || '#672763';
 
-    return {
+    this.backgroundStyleCache = {
       background: `radial-gradient(120% 136% at 36% 56%, #131313 20%, ${color} 100%)`
     };
+    this.cachedSelectedTypeName = this.selectedType.name;
+    return this.backgroundStyleCache;
+  }
+  
+  /** TrackBy function per ottimizzare *ngFor */
+  trackByTypeName(index: number, type: Type): string {
+    return type.name;
   }
 }

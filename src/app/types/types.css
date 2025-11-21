@@ -4,8 +4,12 @@
 }
 
 #navbar {
-  position: relative;
-  z-index: 1;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  width: 100%;
 }
 
 #type-page-bg {
@@ -24,7 +28,8 @@
 
 main {
   width: 100%;
-  height: calc(100vh - 89.26px);
+  height: 100vh;
+  padding-top: 89.26px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -270,9 +275,10 @@ main {
 
 /* Transizioni fluide per tutte le immagini nel container */
 #type-container img {
-  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1),
-              transform 0.6s cubic-bezier(0.4, 0, 0.2, 1),
-              filter 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              filter 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: opacity, transform, filter;
 }
 
 #bg-pokeball {
@@ -282,9 +288,11 @@ main {
   width: 640px;
   rotate: 40deg;
   opacity: 30%;
-  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1),
-              transform 0.6s cubic-bezier(0.4, 0, 0.2, 1),
-              filter 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 1s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              filter 1s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              rotate 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: opacity, transform, filter;
 }
 
 #type-icon-bg {
@@ -292,12 +300,14 @@ main {
   top: 186px;
   left: 502px;
   width: 320px;
-  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), 
-              transform 0.6s cubic-bezier(0.4, 0, 0.2, 1),
-              filter 0.6s cubic-bezier(0.4, 0, 0.2, 1),
-              width 0.6s cubic-bezier(0.4, 0, 0.2, 1),
-              height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-  animation: fadeInScale 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+              transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              filter 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              width 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              height 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  animation: fadeInScale 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: opacity, transform, filter;
+  filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.1));
 }
 
 .type-icon {
@@ -305,13 +315,19 @@ main {
   top: 286px;
   left: 598px;
   width: 120px;
-  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), 
-              transform 0.6s cubic-bezier(0.4, 0, 0.2, 1),
-              filter 0.6s cubic-bezier(0.4, 0, 0.2, 1),
-              width 0.6s cubic-bezier(0.4, 0, 0.2, 1),
-              height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-  animation: fadeInScale 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+              transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              filter 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              width 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              height 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  animation: fadeInScaleRotate 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+  will-change: opacity, transform, filter;
+}
+
+.type-icon:hover {
+  filter: drop-shadow(0 6px 20px rgba(255, 255, 255, 0.4)) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+  transform: scale(1.05);
 }
 
 #fire-icon {
@@ -332,56 +348,64 @@ main {
 }
 
 .extras {
-  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), 
-              transform 0.6s cubic-bezier(0.4, 0, 0.2, 1),
-              filter 0.6s cubic-bezier(0.4, 0, 0.2, 1),
-              width 0.6s cubic-bezier(0.4, 0, 0.2, 1),
-              height 0.6s cubic-bezier(0.4, 0, 0.2, 1),
-              top 0.6s cubic-bezier(0.4, 0, 0.2, 1),
-              left 0.6s cubic-bezier(0.4, 0, 0.2, 1),
-              bottom 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-  animation: fadeInScale 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+              transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              filter 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              width 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              height 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              top 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              left 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              bottom 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  animation: fadeInScaleFloat 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: opacity, transform, filter;
 }
 
 #grass-e-1 {
   position: absolute;
   top: -90px;
+  animation-delay: 0.1s;
 }
 
 #grass-e-2 {
   position: absolute;
   top: -100px;
   left: 60px;
+  animation-delay: 0.2s;
 }
 
 #grass-e-3 {
   position: absolute;
   top: 500px;
   left: 120px;
+  animation-delay: 0.3s;
 }
 
 #fire-e-1 {
   position: absolute;
   top: -90px;
   left: 232px;
+  animation-delay: 0.1s;
 }
 
 #fire-e-2 {
   position: absolute;
   top: 160px;
   left: 68px;
+  animation-delay: 0.2s;
 }
 
 #water-e-1 {
   position: absolute;
   top: -90px;
   left: 432px;
+  animation-delay: 0.1s;
 }
 
 #water-e-2 {
   position: absolute;
   top: 256px;
   left: 56px;
+  animation-delay: 0.2s;
 }
 
 #thunder-e-1,
@@ -389,6 +413,7 @@ main {
   position: absolute;
   top: -280px;
   left: 524px;
+  animation-delay: 0.1s;
 }
 
 #thunder-e-2,
@@ -396,30 +421,37 @@ main {
   position: absolute;
   bottom: 0;
   left: 160px;
+  animation-delay: 0.2s;
 }
 
 #psychic-e-1 {
   position: absolute;
   top: -104px;
   left: 308px;
+  animation-delay: 0.1s;
 }
 
 #psychic-e-2 {
   position: absolute;
   bottom: 0;
   left: -180px;
+  animation-delay: 0.2s;
 }
 
 #details-btn {
   position: absolute;
   top: 455px;
   left: 596px;
-  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
-              transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+              transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              filter 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  animation: fadeInUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s backwards;
+  will-change: opacity, transform, filter;
 }
 
 #details-btn:hover {
-  transform: scale(1.05);
+  transform: scale(1.05) translateY(-2px);
+  filter: drop-shadow(0 8px 16px rgba(255, 255, 255, 0.2));
 }
 
 @keyframes fadeInScale {
@@ -430,5 +462,38 @@ main {
   to {
     opacity: 1;
     transform: scale(1);
+  }
+}
+
+@keyframes fadeInScaleRotate {
+  from {
+    opacity: 0;
+    transform: scale(0.85) rotate(-5deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes fadeInScaleFloat {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
