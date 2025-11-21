@@ -232,3 +232,101 @@
     position: relative;
     z-index: 100;
 }
+
+/* Transizioni fluide per l'entrata della pagina */
+.blur-container {
+    animation: fadeInSlide 0.5s ease;
+}
+
+/* L'immagine di sfondo (.pokemon-img-back) non ha animazioni per rimanere statica */
+
+.container-pokemon-details {
+    animation: fadeInSlide 0.6s ease;
+}
+
+.pokemon-img-front {
+    animation: pokemonAppear 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.header-pokemon-details {
+    animation: fadeInDown 0.5s ease;
+}
+
+.header-det {
+    animation: fadeInDown 0.6s ease;
+}
+
+/* Animazioni keyframes */
+@keyframes fadeInSlide {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pokemonAppear {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+        filter: blur(10px);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.05);
+        filter: blur(2px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Transizioni smooth per gli elementi interattivi */
+.button-previus {
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.button-previus:hover {
+    transform: scale(1.1);
+    opacity: 0.8;
+}
+
+.button-previus:active {
+    transform: scale(0.95);
+}

@@ -1,0 +1,18 @@
+/* Transizioni globali per il router-outlet */
+router-outlet {
+    display: block;
+}
+
+router-outlet + * {
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+

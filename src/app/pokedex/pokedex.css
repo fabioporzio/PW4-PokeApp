@@ -2,6 +2,18 @@
     text-decoration: none;
 }
 
+/* Contenitore principale con transizioni */
+.global-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    animation: fadeIn 0.5s ease;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
 .home-container {
     background: rgba(19, 19, 19, 1);
     /* background: radial-gradient(164.12% 104.95% at 45.45% 45.85%, #131313 6.78%, #585858 100%); */
@@ -37,6 +49,18 @@
     margin-bottom: 20px;
     position: relative;
     z-index: 2;
+    animation: fadeInDown 0.6s ease;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .infinite-scroll {
@@ -51,12 +75,51 @@
 
     display: grid;
     grid-template-columns: auto auto auto auto;
+    gap: 20px;
+}
+
+.link {
+    display: block;
+    opacity: 0;
+    animation: fadeInUp 0.5s ease forwards;
+    transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
 .link:hover {
-  transform: scale(1.05);
-  transition: 0.3s ease;
+    transform: scale(1.05);
+    transition: transform 0.3s ease, opacity 0.3s ease;
 }
+
+/* Animazione di entrata per i card */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Stagger animation per i card - ogni card appare con un leggero delay */
+.link:nth-child(1) { animation-delay: 0.05s; }
+.link:nth-child(2) { animation-delay: 0.1s; }
+.link:nth-child(3) { animation-delay: 0.15s; }
+.link:nth-child(4) { animation-delay: 0.2s; }
+.link:nth-child(5) { animation-delay: 0.25s; }
+.link:nth-child(6) { animation-delay: 0.3s; }
+.link:nth-child(7) { animation-delay: 0.35s; }
+.link:nth-child(8) { animation-delay: 0.4s; }
+.link:nth-child(9) { animation-delay: 0.45s; }
+.link:nth-child(10) { animation-delay: 0.5s; }
+.link:nth-child(11) { animation-delay: 0.55s; }
+.link:nth-child(12) { animation-delay: 0.6s; }
+.link:nth-child(13) { animation-delay: 0.65s; }
+.link:nth-child(14) { animation-delay: 0.7s; }
+.link:nth-child(15) { animation-delay: 0.75s; }
+.link:nth-child(16) { animation-delay: 0.8s; }
+.link:nth-child(n+17) { animation-delay: 0.85s; }
 
 .pokemon-sprite::before {
     content: "";
@@ -102,12 +165,23 @@
 
     position: relative;
     z-index: 2;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.link:hover .pokemon-sprite {
+    transform: scale(1.1);
+    filter: brightness(1.1);
 }
 
 .pokemon-sprite>img {
     width: 148px;
-    height: 148spx;
+    height: 148px;
     flex-shrink: 0;
+    transition: transform 0.3s ease;
+}
+
+.link:hover .pokemon-sprite>img {
+    transform: scale(1.1) rotate(5deg);
 }
 
 .pokemon-data {
@@ -120,6 +194,11 @@
     align-items: center;
 
     margin-bottom: 20px;
+    transition: transform 0.3s ease;
+}
+
+.link:hover .pokemon-data {
+    transform: translateY(-5px);
 }
 
 .pokemon-data>.pokemon-overview {
@@ -167,4 +246,82 @@
     height: 40px;
     flex-shrink: 0;
     margin-left: -8px;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.link:hover .pokemon-data>.pokemon-types>.pokemon-type {
+    transform: scale(1.15);
+    filter: brightness(1.2);
+}
+
+/* Transizione per il cambio di contenuto */
+.pokemon-list {
+    transition: opacity 0.3s ease;
+}
+
+/* Transizioni fluide per la navigazione */
+.infinite-scroll {
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* Animazione fade-out quando si naviga via */
+.pokedex-exit {
+    animation: fadeOutUp 0.4s ease forwards;
+}
+
+@keyframes fadeOutUp {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+}
+
+/* Transizione smooth per i link quando si clicca */
+.link {
+    transition: transform 0.3s ease, opacity 0.3s ease, filter 0.3s ease;
+    position: relative;
+}
+
+.link:active {
+    transform: scale(0.95);
+    filter: brightness(0.9);
+}
+
+/* Effetto di transizione quando si naviga */
+.link:focus {
+    outline: none;
+}
+
+/* Animazione per il contenitore quando si naviga */
+.pokemon-list {
+    will-change: opacity, transform;
+}
+
+/* Animazione per il messaggio "Nessun risultato" */
+.no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.no-results h2 {
+    color: #FFF;
+    font-family: Montserrat;
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0;
 }
