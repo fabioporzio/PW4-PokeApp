@@ -64,11 +64,27 @@
     flex-shrink: 0;
     top: -118px;
 }
+#electric1 {
+    position: absolute;
+    width: 800px;
+    height: 800px;
+    top: -398px;
+    left: 244px;
+}
 
+#electric2 {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    flex-shrink: 0;
+    top: 48px;
+    left: -36px;
+}
 #water1 {
     position: absolute;
     left: 229px;
    top: -333px;
+   filter: blur(3.5px);
 }
 
 #water2 {
@@ -77,8 +93,23 @@
     top: 313px;
     width: 428.633px;
     height: 339.768px;
+    filter: blur(3.5px);
+}
+#psychic1 {
+    position: absolute;
+    left: 229px;
+   top: -333px;
+   filter: blur(3.5px);
 }
 
+#psychic2 {
+    position: absolute;
+    flex-shrink: 0;
+    top: 313px;
+    width: 428.633px;
+    height: 339.768px;
+    filter: blur(3.5px);
+}
 #grass1 {
     position: absolute;
     left: 415px;
