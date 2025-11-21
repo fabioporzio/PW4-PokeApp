@@ -12,7 +12,11 @@
     <main>
         <div class="infinite-scroll" infiniteScroll [infiniteScrollDistance]="0.5" [infiniteScrollThrottle]="300"
             (scrolled)="loadMorePokemonCards()">
-            <app-search-bar (searchChange)="onSearchChange($event)"></app-search-bar>
+            <app-search-bar 
+                [allTypes]="allTypes"
+                (searchChange)="onSearchChange($event)"
+                (typeFilterChange)="onTypeFilterChange($event)">
+            </app-search-bar>
 
             <section class="pokemon-list">
                 @for (pokemon of pokemonCards; track $index) {
@@ -37,6 +41,12 @@
                         </div>
                     </app-div-glass>
                 </a>
+                } @empty {
+                <div class="no-results">
+                    
+                        <h2>Nessun Pokémon trovato...</h2>
+                    
+                </div>
                 }
             </section>
         </div>

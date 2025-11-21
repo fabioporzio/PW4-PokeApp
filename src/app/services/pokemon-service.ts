@@ -359,4 +359,55 @@ export class PokemonService {
 
         return mappedTypes;
     }
+    
+    async getPokemonByType(typeName: string): Promise<PokemonCard[]> {
+        try {
+            const url = `https://pokeapi.co/api/v2/type/${typeName}`;
+            const response = await fetch(url);
+            const data = await response.json();
+            
+            const pokemonList = data.pokemon;
+            const pokemonCards: PokemonCard[] = [];
+            
+            for (const entry of pokemonList) {
+                const pokemonUrl = entry.pokemon.url;
+                const pokemonId = parseInt(pokemonUrl.split('/').filter((s: string) => s).pop() || '0');
+                
+                if (pokemonId <= 1025) {
+                    const res = await fetch(pokemonUrl);
+                    const details = await res.json();
+                    pokemonCards.push(this.mapToPokemonCard(details));
+                }
+            }
+            
+            return pokemonCards.sort((a, b) => a.id - b.id);
+        } catch (error) {
+            console.error('Errore durante il recupero dei Pokémon per tipo:', error);
+            return [];
+        }
+    }
+
+    async getPokemonByMultipleTypes(typeNames: string[]): Promise<PokemonCard[]> {
+        try {
+            if (typeNames.length === 0) return [];
+            if (typeNames.length === 1) return this.getPokemonByType(typeNames[0]);
+            
+          
+            const typeLists = await Promise.all(
+                typeNames.map(typeName => this.getPokemonByType(typeName))
+            );
+            
+            const firstList = typeLists[0];
+            const intersection = firstList.filter(pokemon => {
+                return typeLists.every(list => 
+                    list.some(p => p.id === pokemon.id)
+                );
+            });
+            
+            return intersection.sort((a, b) => a.id - b.id);
+        } catch (error) {
+            console.error('Errore durante il recupero dei Pokémon per tipi multipli:', error);
+            return [];
+        }
+    }
 }

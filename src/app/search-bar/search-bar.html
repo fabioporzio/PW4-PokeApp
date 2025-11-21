@@ -9,11 +9,13 @@
           />
         </div>
         <div>
-          <p-multiselect ></p-multiselect>
           <img
             src="/materials/icons/filter-icon.svg"
-            class="filter-icon"
-            alt="Filtri"
+            class="filter-icon filter-toggle-btn"
+            [class.active]="isFilterOpen"
+            (click)="toggleFilterPanel(); $event.stopPropagation()"
+            alt="Filtri Tipo"
+            title="Filtra per Tipo"
           />
         </div>
       </div>
@@ -25,4 +27,28 @@
         (ngModelChange)="onSearchChange()" 
         placeholder="Cerca Pokemon per nome o numero...">
     </app-div-glass>
+
+    
+    @if (isFilterOpen && allTypes.length > 0) {
+      <div class="types-filter-panel" 
+           (click)="$event.stopPropagation()">
+        <div class="types-container">
+          @for (type of allTypes; track type.name) {
+            <div class="type-badge" 
+                 [class.selected]="isTypeSelected(type.name)"
+                 (click)="toggleTypeSelection(type.name)">
+              <img src="/materials/types-icons/{{ type.name }}.png" 
+                   alt="{{ type.name }}">
+              <span>{{ capitalizeFirstLetter(type.name) }}</span>
+            </div>
+          }
+        </div>
+        <div class="filter-actions">
+          <button class="clear-btn" 
+                  [class.active]="selectedTypes.length > 0"
+                  (click)="clearTypeFilter()">Cancella Filtri</button>
+          <span class="selection-info">{{ selectedTypes.length }} tipo(i) selezionato(i)</span>
+        </div>
+      </div>
+    }
   </section>
