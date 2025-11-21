@@ -5,7 +5,7 @@
     <h1 class="types-title">Tipi</h1>
 
     <img
-      src="materials/energy-banner.png"
+      src="/materials/types/energy-banner.png"
       alt="Sfere dei tipi Pokémon"
       class="energy-hero"
     />
@@ -16,7 +16,7 @@
     @for (type of types; track type.name) {
       <div class="type-card type-{{ type.name }}">
         <img
-          [src]="getTypeIcon(type.name)"
+          src="/materials/types/icons/{{type.name}}.svg"
           class="type-icon"
           [alt]="type.label || type.name"
         />
