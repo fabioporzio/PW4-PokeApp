@@ -2,14 +2,27 @@
     text-decoration: none;
 }
 
-.global-container {
+.home-container {
     background: rgba(19, 19, 19, 1);
     /* background: radial-gradient(164.12% 104.95% at 45.45% 45.85%, #131313 6.78%, #585858 100%); */
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: -1000;
 }
 
 .top-background-image {
     position: absolute;
     right: 0;
+    z-index: 0;
+    background: none;
+}
+
+.bottom-background-image {
+    position: absolute;
+    left: 0;
+    bottom: 0;
     z-index: 0;
     background: none;
 }
@@ -80,7 +93,7 @@
     height: 175px;
     flex-shrink: 0;
 
-    background-image: url("/materials/pokeball-background.png");
+    background-image: url("/materials/pokedex/pokemon-card-pokeball-background.png");
     background-size: contain;
 
     display: flex;

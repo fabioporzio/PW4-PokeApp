@@ -1,5 +1,10 @@
+<section class="home-container">
+    <img class="top-background-image" src="/materials/pokedex/top-pokedex-background.png" alt="">
+    <img class="bottom-background-image" src="/materials/pokedex/bottom-pokedex-background.png" alt="">
+</section>
+
+
 <div class="global-container">
-    <img class="top-background-image" src="/materials/pokedex-background.png" alt="">
     <header>
         <app-nav-bar></app-nav-bar>
         <h1 class="title">Pokedex</h1>
@@ -9,7 +14,7 @@
             (scrolled)="loadMorePokemonCards()">
             <app-search-bar></app-search-bar>
 
-            <div class="pokemon-list">
+            <section class="pokemon-list">
                 @for (pokemon of pokemonCards; track $index) {
                 <a class="link" routerLink="/pokemon/{{ pokemon.name }}">
                     <app-div-glass class="variant-pokemon-card">
@@ -33,7 +38,7 @@
                     </app-div-glass>
                 </a>
                 }
-            </div>
+            </section>
         </div>
     </main>
 </div>
