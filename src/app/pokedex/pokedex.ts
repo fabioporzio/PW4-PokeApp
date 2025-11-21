@@ -18,11 +18,23 @@ export class Pokedex {
 
   offset = 0;
   limit = 40;
+  initialOffset = 0;
+  initialLimit = 40;
 
   pokemonCards: PokemonCard[] = [];
+  initialPokemonCards: PokemonCard[] = [];
+  searchTerm: string = '';
+  isSearching: boolean = false;
+
   async ngOnInit() {
-    this.pokemonCards = await this.pokemonService.getPokemonCards(this.offset, this.limit);
+    await this.loadInitialPokemon();
+  }
+
+  async loadInitialPokemon() {
+    this.pokemonCards = await this.pokemonService.getPokemonCards(this.initialOffset, this.initialLimit);
     this.pokemonCards = this.pokemonCards.sort((a, b) => a.id - b.id)
+    this.initialPokemonCards = [...this.pokemonCards];
+    this.offset = this.initialOffset;
     console.log(this.pokemonCards);
   }
 
@@ -46,11 +58,29 @@ export class Pokedex {
   }
 
   async loadMorePokemonCards() {
+    if (this.isSearching) {
+      return;
+    }
     this.offset += 40;
     let newPokemonCards: PokemonCard[] = [];
     newPokemonCards = await this.pokemonService.getPokemonCards(this.offset, this.limit);
     newPokemonCards = newPokemonCards.sort((a, b) => a.id - b.id)
     console.log(this.pokemonCards)
     this.pokemonCards = [...this.pokemonCards, ...newPokemonCards]
+  }
+
+  async onSearchChange(searchTerm: string) {
+    this.searchTerm = searchTerm.toLowerCase().trim();
+    
+    if (!this.searchTerm) {
+      // Quando la ricerca è vuota, ricarica come all'inizio
+      this.isSearching = false;
+      await this.loadInitialPokemon();
+      return;
+    }
+
+    // Usa l'API per cercare tra tutti i Pokemon
+    this.isSearching = true;
+    this.pokemonCards = await this.pokemonService.searchPokemon(this.searchTerm);
   }
 }

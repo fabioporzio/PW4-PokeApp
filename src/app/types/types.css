@@ -22,22 +22,241 @@ main {
   display: flex;
   justify-content: center;
   align-items: center;
+  position: relative;
 }
 
 #type-selector-container {
-  width: 32vw;
-  height: 340px;
-  /*outline: 1px solid #7F7F7F;*/
+  width: 24vw; /* Ridotto da 32vw per renderlo più stretto */
+  height: 100%;
+  max-height: calc(100vh - 89.26px);
+  padding: 20px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: auto;
+  position: relative;
+  /* Nascondi la scrollbar */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE e Edge */
+  /* Ottimizzazioni per scroll fluido */
+  -webkit-overflow-scrolling: touch;
+  will-change: scroll-position;
+}
+
+/* Indicatore visivo del punto di selezione (snap point) */
+#type-selector-container::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  right: 8px;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(255, 255, 255, 0.3) 30%, 
+    rgba(255, 255, 255, 0.5) 50%, 
+    rgba(255, 255, 255, 0.3) 70%, 
+    transparent 100%);
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+  border-radius: 1px;
+}
+
+#type-selector-container:hover::after {
+  opacity: 0.7;
+}
+
+/* Nascondi la scrollbar per WebKit (Chrome, Safari) */
+#type-selector-container::-webkit-scrollbar {
+  display: none;
+}
+
+#types-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  /* Aggiungi padding in alto e in basso per permettere di scrollare e centrare il primo e l'ultimo elemento */
+  padding-top: calc((100vh - 89.26px) / 2 - 60px);
+  padding-bottom: calc((100vh - 89.26px) / 2 - 60px);
+  min-height: 100%;
+}
+
+/* Animazione di entrata per gli elementi della lista */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 0.7;
+    transform: translateX(0);
+  }
+}
+
+.arrow-button {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: white;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 10;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.arrow-button.arrow-up {
+  top: 20px;
+}
+
+.arrow-button.arrow-down {
+  bottom: 20px;
+}
+
+.arrow-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateX(-50%) scale(1.15);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.arrow-button:active {
+  transform: translateX(-50%) scale(0.9);
+}
+
+.arrow-button:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 2px;
+}
+
+.arrow-button svg {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.arrow-button:hover svg {
+  transform: scale(1.1);
+}
+
+.arrow-button.arrow-up:hover svg {
+  transform: translateY(-2px) scale(1.1);
+}
+
+.arrow-button.arrow-down:hover svg {
+  transform: translateY(2px) scale(1.1);
+}
+
+.type-item {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Ridotto da 12px */
+  padding: 10px 14px; /* Ridotto da 12px 18px per renderlo più stretto */
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 12px;
+  position: relative;
+  opacity: 0.7;
+  animation: slideInLeft 0.4s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+.type-item:nth-child(1) { animation-delay: 0.05s; }
+.type-item:nth-child(2) { animation-delay: 0.1s; }
+.type-item:nth-child(3) { animation-delay: 0.15s; }
+.type-item:nth-child(4) { animation-delay: 0.2s; }
+.type-item:nth-child(5) { animation-delay: 0.25s; }
+.type-item:nth-child(n+6) { animation-delay: 0.3s; }
+
+.type-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%) scaleY(0);
+  width: 3px;
+  height: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.4) 100%);
+  border-radius: 0 3px 3px 0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.type-item:hover {
+  transform: translateX(8px);
+  opacity: 0.9;
+  /* Stile glassmorphism per hover */
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.type-item.selected {
+  transform: translateX(12px);
+  opacity: 1;
+  /* Stile glassmorphism per selected */
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.type-item.selected::before {
+  transform: translateY(-50%) scaleY(1);
+  height: 60%;
+}
+
+.type-item.selected .type-name {
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.type-item.selected .type-icon-small {
+  transform: scale(1.1);
+  filter: drop-shadow(0 2px 8px rgba(255, 255, 255, 0.3));
+}
+
+.type-icon-small {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.type-name {
+  color: #FFF;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 150%;
+  text-transform: capitalize;
 }
 
 #type-parent-container {
   position: relative;
   width: 68vw;
   height: 100%;
-}
-
-#type-icon-container {
-
 }
 
 #bg-pokeball {
@@ -54,6 +273,8 @@ main {
   top: 186px;
   left: 502px;
   width: 320px;
+  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: fadeInScale 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 #type-icon {
@@ -61,4 +282,18 @@ main {
   top: 286px;
   left: 598px;
   width: 120px;
+  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: fadeInScale 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }

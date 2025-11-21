@@ -232,6 +232,47 @@ export class PokemonService {
         return abilities;
     }
 
+  async searchPokemon(searchTerm: string): Promise<PokemonCard[]> {
+    try {
+      // Prova a cercare per nome o ID esatto
+      const response = await fetch(this.baseUrl + "/" + searchTerm.toLowerCase());
+      if (response.ok) {
+        const data = await response.json();
+        return [this.mapToPokemonCard(data)];
+      }
+    } catch (error) {
+      console.log('Ricerca esatta fallita, cerco per match parziale');
+    }
+    
+    // Se la ricerca esatta fallisce, cerca tutti i Pokemon e filtra
+    try {
+      const response = await fetch(this.baseUrl + "?limit=1025");
+      const data = await response.json();
+      
+      const filteredResults = data.results.filter((p: any) => {
+        const name = p.name.toLowerCase();
+        const id = p.url.split('/').filter((s: string) => s).pop();
+        return name.includes(searchTerm.toLowerCase()) || id?.includes(searchTerm);
+      });
+
+      // Limita a 20 risultati per performance
+      const limitedResults = filteredResults.slice(0, 20);
+      
+      const pokemonCards: PokemonCard[] = [];
+      for (const pokemon of limitedResults) {
+        const res = await fetch(pokemon.url);
+        const details = await res.json();
+        pokemonCards.push(this.mapToPokemonCard(details));
+      }
+
+      return pokemonCards.sort((a, b) => a.id - b.id);
+    } catch (error) {
+      console.error('Errore durante la ricerca:', error);
+      return [];
+    }
+  }
+
+
     async getPokemon(name: string): Promise<Pokemon> {
         const response = await fetch(this.baseUrl + "/" + name);
         const data = await response.json();
@@ -248,7 +289,7 @@ export class PokemonService {
             id: pokemon.id,
             name: pokemon.name,
             types: types,
-            spriteUrl: pokemon.sprites.other['official-artwork'].front_default
+            spriteUrl: pokemon.sprites.other['home'].front_default
         };
 
         return mappedPokemonCard;
@@ -266,7 +307,7 @@ export class PokemonService {
             cryUrl: pokemon.cries.latest,
             height: pokemon.height,
             weight: pokemon.weight,
-            spriteUrl: pokemon.sprites.other['official-artwork'].front_default,
+            spriteUrl: pokemon.sprites.other['home'].front_default,
             hp: pokemon.stats[0].base_stat,
             attack: pokemon.stats[1].base_stat,
             defense: pokemon.stats[2].base_stat,

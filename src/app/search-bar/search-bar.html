@@ -17,6 +17,12 @@
           />
         </div>
       </div>
-      <input type="text" name="Pokémon" id="app-search-bar">
+      <input 
+        type="text" 
+        name="Pokémon" 
+        id="app-search-bar" 
+        [(ngModel)]="searchTerm" 
+        (ngModelChange)="onSearchChange()" 
+        placeholder="Cerca Pokemon per nome o numero...">
     </app-div-glass>
   </section>

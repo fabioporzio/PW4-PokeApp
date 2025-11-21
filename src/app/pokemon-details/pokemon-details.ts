@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { PokemonService } from '../services/pokemon-service';
 import { Pokemon } from '../models/pokemon';
 import { NavBar } from '../nav-bar/nav-bar';
@@ -8,7 +8,7 @@ import { Ability } from '../models/ability';
 
 @Component({
   selector: 'app-pokemon-details',
-  imports: [NavBar],
+  imports: [NavBar, RouterLink],
   templateUrl: './pokemon-details.html',
   styleUrl: './pokemon-details.css',
 })

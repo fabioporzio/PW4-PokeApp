@@ -2,13 +2,32 @@
 <div id="type-page-bg"></div>
 
 <main>
-  <div id="type-selector-container"></div>
+  <div #typeSelectorContainer id="type-selector-container">
+    <ul #typesList id="types-list">
+      <li 
+        *ngFor="let type of types" 
+        class="type-item"
+        [class.selected]="isSelected(type)"
+        (click)="selectType(type)">
+        <img [src]="getTypeIconPath(type.name)" [alt]="type.name" class="type-icon-small">
+        <span class="type-name">{{ type.name }}</span>
+      </li>
+    </ul>
+  </div>
   <section id="type-parent-container">
     <img src="/materials/pokeball-bg.png" alt="Pokeball background image" id="bg-pokeball">
     <div id="type-container">
       <div id="type-icon-container">
-        <img src="/materials/types-backgrounds/grass-background.png" alt="Type icon background" id="type-icon-bg">
-        <img src="/materials/grass-type.svg" alt="Type icon" id="type-icon">
+        <img 
+          *ngIf="selectedType"
+          [src]="getTypeBackground(selectedType.name)" 
+          [alt]="selectedType.name + ' background'" 
+          id="type-icon-bg">
+        <img 
+          *ngIf="selectedType"
+          [src]="getTypeIconSvg(selectedType.name)" 
+          [alt]="selectedType.name + ' icon'" 
+          id="type-icon">
       </div>
     </div>
   </section>

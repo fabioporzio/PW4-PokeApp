@@ -1,4 +1,52 @@
-<app-nav-bar></app-nav-bar>
-<p>pokemon-details works!</p>
-<h1>{{pokemon.name}}</h1>
-<img src="{{pokemon.spriteUrl}}" alt="{{pokemon.name}}'s sprite">
+
+<div class="super-poke-container">
+    
+    <div class="super-duper-container">
+        <div class="super-left">
+            <img class="pokemon-img-back" src="{{pokemon.spriteUrl}}" alt="{{pokemon.name}}'s sprite">
+
+        </div>
+
+        <div class="super-right"></div>
+    </div>
+<div class="blur-container">
+    <app-nav-bar id="nav"></app-nav-bar>
+    <div class="container-pokemon-details">
+
+        <div class="left">
+            
+            <div class="header-pokemon-details">
+                
+                <button [routerLink]="'/pokedex'" class="button-previus">
+                    <img class="arrow-icon" src="/materials/arrow-icon.svg">
+                </button>
+                <h2 class="id-poke">#{{pokemon.id}}</h2>
+            </div>
+            <div class="layout-poke">
+                <div class="element-frame1">
+                    @if (pokemon.types != undefined) {
+                    @if (pokemon.types[0].name === 'grass') {
+                        <img id="{{pokemon.types[0].name}}1" src="/materials/{{pokemon.types[0].name}}1.png">
+                    <img id="{{pokemon.types[0].name}}2" src="/materials/{{pokemon.types[0].name}}2.png">
+                    <img id="{{pokemon.types[0].name}}3" src="/materials/{{pokemon.types[0].name}}3.png">
+                    }
+                    @else if (pokemon.types[0].name != 'grass') {
+                    <img id="{{pokemon.types[0].name}}1" src="/materials/{{pokemon.types[0].name}}1.png">
+                    <img id="{{pokemon.types[0].name}}2" src="/materials/{{pokemon.types[0].name}}2.png">
+                    }
+
+                    }
+
+                </div>
+                <img src="/materials/poke-ball-big.png" class="ball">
+                <img class="pokemon-img-front" src="{{pokemon.spriteUrl}}" alt="{{pokemon.name}}'s sprite">
+            </div>
+        </div>
+        <div class="right">
+            <div class="header-det">
+                <h1 class="poke-name">{{pokemon.name}}</h1>
+            </div>
+        </div>
+    </div>
+    </div>
+</div>
