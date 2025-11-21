@@ -1,0 +1,80 @@
+.dashboard-page {
+  box-sizing: border-box;
+  width: 83.4rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+  gap: 1.8rem;
+  color: #ffffff;
+}
+
+.kpi-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+}
+
+.kpi-row app-div-glass {
+  flex: 1 1 calc(50% - 0.7rem);
+  min-width: 240px;
+}
+
+.kpi-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.kpi-card h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.kpi-value {
+  font-size: 2.2rem;
+  font-weight: 700;
+}
+
+.charts-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.charts-grid app-div-glass {
+  flex: 1 1 calc(33.333% - 0.95rem);
+  min-width: 260px;
+}
+
+.chart-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.chart-card h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+
+.chart {
+  flex: 1;
+  width: 100%;
+  min-height: 220px;
+}
+
+.chart canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.loading {
+  width: 100%;
+  padding: 3rem 0;
+  text-align: center;
+  font-size: 1.1rem;
+  color: #e5e7eb;
+}
