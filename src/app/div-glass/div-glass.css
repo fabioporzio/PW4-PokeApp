@@ -1,6 +1,6 @@
 .glass-card {
-
   height: 10rem;
+  width: 83.1rem;
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -26,19 +26,6 @@
       transparent,
       rgba(255, 255, 255, 0.8),
       transparent);
-}
-
-.glass-card::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 1px;
-  height: 100%;
-  background: linear-gradient(180deg,
-      rgba(255, 255, 255, 0.8),
-      transparent,
-      rgba(255, 255, 255, 0.3));
 }
 
 :host(app-div-glass.variant-pokedex) .glass-card {
@@ -152,11 +139,12 @@
 }
 
 :host(app-div-glass.variant-dashboard) .glass-card {
-  width: 100%;
-  height: 100rem;
+  width: 81.8rem;
+  height: 70rem;
+  margin-bottom: 4rem;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   cursor: pointer;
   color: #FFF !important;
   text-align: center !important;

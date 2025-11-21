@@ -3,10 +3,11 @@ import { RouterLink } from '@angular/router';
 import { NavBar } from "../nav-bar/nav-bar";
 import { DivGlass } from "../div-glass/div-glass";
 import { PokemonService } from '../services/pokemon-service';
+import { Dashboard } from "../dashboard/dashboard";
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, NavBar, DivGlass],
+  imports: [RouterLink, NavBar, DivGlass, Dashboard],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })

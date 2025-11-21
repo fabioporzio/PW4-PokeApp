@@ -1,9 +1,8 @@
 import { Component } from '@angular/core';
-import { ɵEmptyOutletComponent } from "@angular/router";
 
 @Component({
   selector: 'app-div-glass',
-  imports: [ɵEmptyOutletComponent],
+  imports: [],
   templateUrl: './div-glass.html',
   styleUrl: './div-glass.css',
 })

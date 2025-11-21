@@ -12,7 +12,7 @@
     <main>
         <div class="infinite-scroll" infiniteScroll [infiniteScrollDistance]="0.5" [infiniteScrollThrottle]="300"
             (scrolled)="loadMorePokemonCards()">
-            <app-search-bar></app-search-bar>
+            <app-search-bar (searchChange)="onSearchChange($event)"></app-search-bar>
 
             <section class="pokemon-list">
                 @for (pokemon of pokemonCards; track $index) {
