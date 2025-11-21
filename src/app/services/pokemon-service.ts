@@ -7,6 +7,7 @@ import { Type } from '../models/type';
 import { PokemonCard } from '../models/pokemonCard';
 import { firstValueFrom } from 'rxjs';
 import { EvolutionChainElement } from '../models/evolution-chain';
+import { LevelMove } from '../models/move';
 
 
 @Injectable({
@@ -178,6 +179,58 @@ export class PokemonService {
         return evolutionChain;
     }
 
+    async getPokemonMoves(name: string):  Promise<{ [key: string]: Array<string> }> {
+        const response = await fetch(this.baseUrl + "/" + name);
+        const data = await response.json();
+
+        const eggMoves: Array<string> = [];
+        const levelMoves: Array<LevelMove> = [];
+        const machineMoves: Array<string> = [];
+
+        for (const move of data.moves) {
+            if (move.version_group_details[move.version_group_details.length - 1].version_group.name === "scarlet-violet") {
+                if (move.version_group_details[move.version_group_details.length - 1].move_learn_method.name === "machine") {
+                    machineMoves.push(move.move.name);
+                }
+                else if (move.version_group_details[move.version_group_details.length - 1].move_learn_method.name === "egg") {
+                    eggMoves.push(move.move.name)
+                }
+                else {
+                    const learnedAt = move.version_group_details[move.version_group_details.length - 1].level_learned_at;
+                    const moveName = move.move.name;
+                    levelMoves.push({
+                        name: moveName,
+                        learnedAt: learnedAt
+                    })
+                }
+            }
+            else {
+                continue;
+            }
+        }
+
+        const moves: { [key: string]: Array<any> } = {};
+        moves["eggMoves"] = eggMoves;
+        moves["machineMoves"] = machineMoves;
+        moves["levelMoves"] = levelMoves;
+
+        return moves;
+    }
+
+    async getPokemonAbilities(name: string): Promise<Ability[]> {
+        const response = await fetch(this.baseUrl + "/" + name);
+        const data = await response.json();
+
+        const abilities: Ability[] = [];
+        for (const ability of data.abilities) {
+            abilities.push({
+                name: ability.ability.name,
+                isHidden: ability.is_hidden
+            })
+        }
+
+        return abilities;
+    }
 
     async getPokemon(name: string): Promise<Pokemon> {
         const response = await fetch(this.baseUrl + "/" + name);
