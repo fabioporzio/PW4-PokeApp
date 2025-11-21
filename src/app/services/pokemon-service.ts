@@ -6,172 +6,263 @@ import { Ability } from '../models/ability';
 import { Type } from '../models/type';
 import { PokemonCard } from '../models/pokemonCard';
 import { firstValueFrom } from 'rxjs';
+import { EvolutionChainElement } from '../models/evolution-chain';
 
 
 @Injectable({
-  providedIn: 'root',
+    providedIn: 'root',
 })
 export class PokemonService {
-  private readonly baseUrl = "https://pokeapi.co/api/v2/pokemon";
-  private readonly typesUrl = 'https://pokeapi.co/api/v2/type?limit=100';
+    private readonly baseUrl = "https://pokeapi.co/api/v2/pokemon";
+    private readonly typesUrl = 'https://pokeapi.co/api/v2/type?limit=100';
 
-  async getPokemonCards(offset: number, limit: number): Promise<PokemonCard[]> {
-    const url = this.baseUrl + "?offset=" + offset + "&limit=" + limit;
-    const response = await fetch(url);
-    const data = await response.json();
+    async getPokemonCards(offset: number, limit: number): Promise<PokemonCard[]> {
+        const url = this.baseUrl + "?offset=" + offset + "&limit=" + limit;
+        const response = await fetch(url);
+        const data = await response.json();
 
-    const pokemonCards: PokemonCard[] = [];
-    for (const pokemon of data.results) {
-      const res = await fetch(pokemon.url);
-      const details = await res.json();
-      pokemonCards.push(this.mapToPokemonCard(details));
+        const pokemonCards: PokemonCard[] = [];
+        for (const pokemon of data.results) {
+            const res = await fetch(pokemon.url);
+            const details = await res.json();
+            pokemonCards.push(this.mapToPokemonCard(details));
+        }
+
+        return pokemonCards;
     }
 
-    return pokemonCards;
-  }
+    async getShapesStatistics(): Promise<{ [key: string]: number }> {
+        const url = "https://pokeapi.co/api/v2/pokemon-shape/";
+        const response = await fetch(url);
+        const data = await response.json();
 
-  async getShapesStatistics(): Promise<{ [key: string]: number }> {
-    const url = "https://pokeapi.co/api/v2/pokemon-shape/";
-    const response = await fetch(url);
-    const data = await response.json();
+        const shapesStats: { [key: string]: number } = {};
+        for (const shape of data.results) {
 
-    const shapesStats: { [key: string]: number } = {};
-    for (const shape of data.results) {
-      
-    const res = await fetch(url + shape.name);
-    const shapesData = await res.json();
-    const numberOfPokemonByShape = shapesData.pokemon_species.length
+            const res = await fetch(url + shape.name);
+            const shapesData = await res.json();
+            const numberOfPokemonByShape = shapesData.pokemon_species.length
 
 
-      shapesStats[shape.name] = numberOfPokemonByShape;
+            shapesStats[shape.name] = numberOfPokemonByShape;
+        }
+
+        return shapesStats
     }
 
-    return shapesStats
-  }
+    async getTypesStatistics(): Promise<{ [key: string]: number }> {
+        const url = "https://pokeapi.co/api/v2/type/";
+        const response = await fetch(url);
+        const data = await response.json();
 
-  async getTypesStatistics(): Promise<{ [key: string]: number }> {
-    const url = "https://pokeapi.co/api/v2/type/";
-    const response = await fetch(url);
-    const data = await response.json();
+        const typesStats: { [key: string]: number } = {};
+        for (const type of data.results) {
 
-    const typesStats: { [key: string]: number } = {};
-    for (const type of data.results) {
-      
-    const res = await fetch(url + type.name);
-    const typesData = await res.json();
-    const numberOfPokemonByType = typesData.pokemon.length
+            const res = await fetch(url + type.name);
+            const typesData = await res.json();
+            const numberOfPokemonByType = typesData.pokemon.length
 
 
-      typesStats[type.name] = numberOfPokemonByType;
+            typesStats[type.name] = numberOfPokemonByType;
+        }
+
+        return typesStats
     }
 
-    return typesStats
-  }
+    async getColorsStatitics(): Promise<{ [key: string]: number }> {
+        const url = "https://pokeapi.co/api/v2/pokemon-color/";
+        const response = await fetch(url);
+        const data = await response.json();
 
-  async getColorsStatitics(): Promise<{ [key: string]: number }> {
-    const url = "https://pokeapi.co/api/v2/pokemon-color/";
-    const response = await fetch(url);
-    const data = await response.json();
+        const colorsStats: { [key: string]: number } = {};
+        for (const color of data.results) {
 
-    const colorsStats: { [key: string]: number } = {};
-    for (const color of data.results) {
-      
-    const res = await fetch(url + color.name);
-    const colorsData = await res.json();
-    const numberOfPokemonByColor = colorsData.pokemon_species.length
+            const res = await fetch(url + color.name);
+            const colorsData = await res.json();
+            const numberOfPokemonByColor = colorsData.pokemon_species.length
 
 
-      colorsStats[color.name] = numberOfPokemonByColor;
+            colorsStats[color.name] = numberOfPokemonByColor;
+        }
+
+        return colorsStats
     }
 
-    return colorsStats
-  }
+    async getEvolutionChain(name: string): Promise<EvolutionChainElement[]> {
+        const url = "https://pokeapi.co/api/v2/pokemon-species/" + name;
+        const response = await fetch(url);
+        const data = await response.json();
+
+        const evolutionUrl = data.evolution_chain.url;
+        const evolutionReponse = await fetch(evolutionUrl);
+        const evolutionData = await evolutionReponse.json();
+
+        const evolutionChain: EvolutionChainElement[] = [];
+
+        let stage = 1;
+        const pokemonName = evolutionData.chain.species.name;
+        const evolutionMethod = null;
+        const evolutionMethodDetails = null;
+        const evolutionElement: EvolutionChainElement = {
+            pokemonName: pokemonName,
+            evolutionMethod: evolutionMethod,
+            evolutionMethodDetails: evolutionMethodDetails,
+            stage: stage
+        };
+        evolutionChain.push(evolutionElement);
+
+        stage += 1;
+        if (evolutionData.chain.evolves_to.length > 0) {
+            for (const evolution of evolutionData.chain.evolves_to) {
+                
+                const pokemonName = evolution.species.name;
+                const evolutionMethod = evolution.evolution_details[0].trigger.name;
+
+                let evolutionMethodDetails: any = null;
+                switch (evolutionMethod) {
+                    case "level-up":
+                        evolutionMethodDetails = evolution.evolution_details[0].min_level;
+                        break;
+                    case "trade":
+                        evolutionMethodDetails = evolution.evolution_details[0].held_item.name;
+                        break;
+                    case "use-item":
+                        evolutionMethodDetails = evolution.evolution_details[0].item.name;
+                        break;
+                    default:
+                        evolutionMethodDetails = "Special";
+                }
+
+                const evolutionElement: EvolutionChainElement = {
+                    pokemonName: pokemonName,
+                    evolutionMethod: evolutionMethod,
+                    evolutionMethodDetails: evolutionMethodDetails,
+                    stage: stage
+                };
+                evolutionChain.push(evolutionElement);
+
+                stage += 1;
+                if (evolutionData.chain.evolves_to[0].evolves_to.length > 0) {
+                    for (const evolution of evolutionData.chain.evolves_to[0].evolves_to) {
+                        
+                        const pokemonName = evolution.species.name;
+                        const evolutionMethod = evolution.evolution_details[0].trigger.name;
+
+                        let evolutionMethodDetails: any = null;
+                        switch (evolutionMethod) {
+                            case "level-up":
+                                evolutionMethodDetails = evolution.evolution_details[0].min_level;
+                                break;
+                            case "trade":
+                                evolutionMethodDetails = evolution.evolution_details[0].held_item.name;
+                                break;
+                            case "use-item":
+                                evolutionMethodDetails = evolution.evolution_details[0].item.name;
+                                break;
+                            default:
+                                evolutionMethodDetails = "Special";
+                        }
+
+                        const evolutionElement: EvolutionChainElement = {
+                            pokemonName: pokemonName,
+                            evolutionMethod: evolutionMethod,
+                            evolutionMethodDetails: evolutionMethodDetails,
+                            stage: stage
+                        };
+                        evolutionChain.push(evolutionElement);
+                    }
+                }
+            }
+        }
+
+        return evolutionChain;
+    }
 
 
-  async getPokemon(name: string): Promise<Pokemon> {
-    const response = await fetch(this.baseUrl+ "/" + name);
-    const data = await response.json();
+    async getPokemon(name: string): Promise<Pokemon> {
+        const response = await fetch(this.baseUrl + "/" + name);
+        const data = await response.json();
 
-    const pokemon: Pokemon = this.mapToPokemon(data);
-    
-    return pokemon;
-  }
+        const pokemon: Pokemon = this.mapToPokemon(data);
 
-  mapToPokemonCard(pokemon: any): PokemonCard {
-    const types: Type[] = this.mapToType(pokemon.types);
+        return pokemon;
+    }
 
-    const mappedPokemonCard : PokemonCard = {
-      id: pokemon.id,
-      name: pokemon.name,
-      types: types,
-      spriteUrl: pokemon.sprites.other['official-artwork'].front_default
-    };
+    mapToPokemonCard(pokemon: any): PokemonCard {
+        const types: Type[] = this.mapToType(pokemon.types);
 
-    return mappedPokemonCard;
-  }
+        const mappedPokemonCard: PokemonCard = {
+            id: pokemon.id,
+            name: pokemon.name,
+            types: types,
+            spriteUrl: pokemon.sprites.other['official-artwork'].front_default
+        };
 
-  mapToPokemon(pokemon: any): Pokemon {
-    const abilities: Ability[] = this.mapToAbility(pokemon.abilities);
-    const types: Type[] = this.mapToType(pokemon.types);
+        return mappedPokemonCard;
+    }
 
-    const mappedPokemon: Pokemon = {
-      id: pokemon.id,
-      name: pokemon.name,
-      abilities: abilities,
-      types: types,
-      cryUrl: pokemon.cries.latest,
-      height: pokemon.height,
-      weight: pokemon.weight,
-      spriteUrl: pokemon.sprites.other['official-artwork'].front_default,
-      hp: pokemon.stats[0].base_stat,
-      attack: pokemon.stats[1].base_stat,
-      defense: pokemon.stats[2].base_stat,
-      specialAttack: pokemon.stats[3].base_stat,
-      specialDefense: pokemon.stats[4].base_stat,
-      speed: pokemon.stats[5].base_stat
-    };
+    mapToPokemon(pokemon: any): Pokemon {
+        const abilities: Ability[] = this.mapToAbility(pokemon.abilities);
+        const types: Type[] = this.mapToType(pokemon.types);
 
-    return mappedPokemon;
-  }
-  
-  mapToAbility(abilities: any): Ability[] {
-    const mappedAbilities: Ability[] = [];
+        const mappedPokemon: Pokemon = {
+            id: pokemon.id,
+            name: pokemon.name,
+            abilities: abilities,
+            types: types,
+            cryUrl: pokemon.cries.latest,
+            height: pokemon.height,
+            weight: pokemon.weight,
+            spriteUrl: pokemon.sprites.other['official-artwork'].front_default,
+            hp: pokemon.stats[0].base_stat,
+            attack: pokemon.stats[1].base_stat,
+            defense: pokemon.stats[2].base_stat,
+            specialAttack: pokemon.stats[3].base_stat,
+            specialDefense: pokemon.stats[4].base_stat,
+            speed: pokemon.stats[5].base_stat
+        };
 
-    abilities.forEach((ability: any) => {
-      mappedAbilities.push({
-        name: ability.ability.name,
-        isHidden: ability.is_hidden
-      })
-    });
+        return mappedPokemon;
+    }
 
-    return mappedAbilities;
-  }
+    mapToAbility(abilities: any): Ability[] {
+        const mappedAbilities: Ability[] = [];
 
-  private http = inject(HttpClient);
+        abilities.forEach((ability: any) => {
+            mappedAbilities.push({
+                name: ability.ability.name,
+                isHidden: ability.is_hidden
+            })
+        });
 
-  async getTypes(): Promise<Type[]> {
-    const response = await firstValueFrom(
-      this.http.get<{ results: { name: string; url: string }[] }>(this.typesUrl)
-    );
+        return mappedAbilities;
+    }
 
-    return response.results.map((t) => ({
-      name: t.name,
-      iconUrl: t.url,
-      label: t.name,
-    }));
-  }
+    private http = inject(HttpClient);
 
-  mapToType(types: any): Type[] {
-    const mappedTypes: Type[] = [];
+    async getTypes(): Promise<Type[]> {
+        const response = await firstValueFrom(
+            this.http.get<{ results: { name: string; url: string }[] }>(this.typesUrl)
+        );
 
-    types.forEach((type: any) => {
-      mappedTypes.push({
-        name: type.type.name,
-        iconUrl: type.type.url,
-        label: type.type.name
-      })
-    })
+        return response.results.map((t) => ({
+            name: t.name,
+            iconUrl: t.url,
+            label: t.name,
+        }));
+    }
 
-    return mappedTypes;
-  }
+    mapToType(types: any): Type[] {
+        const mappedTypes: Type[] = [];
+
+        types.forEach((type: any) => {
+            mappedTypes.push({
+                name: type.type.name,
+                iconUrl: type.type.url,
+                label: type.type.name
+            })
+        })
+
+        return mappedTypes;
+    }
 }
