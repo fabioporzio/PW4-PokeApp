@@ -3,6 +3,11 @@
   overflow: hidden;
 }
 
+#navbar {
+  position: relative;
+  z-index: 1;
+}
+
 #type-page-bg {
   position: absolute;
   top: 0;
@@ -14,6 +19,7 @@
     #131313 20%,
     #53A45F 100%
   );
+  transition: background 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 main {
@@ -22,13 +28,11 @@ main {
   display: flex;
   justify-content: center;
   align-items: center;
-  position: relative;
 }
 
 #type-selector-container {
-  width: 24vw; /* Ridotto da 32vw per renderlo più stretto */
-  height: 100%;
-  max-height: calc(100vh - 89.26px);
+  width: 32vw;
+  height: 800px;
   padding: 20px;
   overflow-y: auto;
   overflow-x: hidden;
@@ -239,7 +243,10 @@ main {
   width: 32px;
   height: 32px;
   object-fit: contain;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              filter 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
 }
 
@@ -251,12 +258,21 @@ main {
   font-weight: 600;
   line-height: 150%;
   text-transform: capitalize;
+  transition: font-weight 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              text-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-#type-parent-container {
+#type-container {
   position: relative;
   width: 68vw;
   height: 100%;
+}
+
+/* Transizioni fluide per tutte le immagini nel container */
+#type-container img {
+  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              filter 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 #bg-pokeball {
@@ -266,6 +282,9 @@ main {
   width: 640px;
   rotate: 40deg;
   opacity: 30%;
+  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              filter 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 #type-icon-bg {
@@ -273,18 +292,134 @@ main {
   top: 186px;
   left: 502px;
   width: 320px;
-  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), 
+              transform 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              filter 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              width 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
   animation: fadeInScale 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-#type-icon {
+.type-icon {
   position: absolute;
   top: 286px;
   left: 598px;
   width: 120px;
-  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), 
+              transform 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              filter 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              width 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
   animation: fadeInScale 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+}
+
+#fire-icon {
+  top: 264px;
+  left: 600px;
+}
+
+#water-icon {
+  top: 252px;
+  left: 602px;
+}
+
+#thunder-icon,
+#electric-icon {
+  transform: scale(0.8);
+  top: 260px;
+  left: 600px;
+}
+
+.extras {
+  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), 
+              transform 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              filter 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              width 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              height 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              top 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              left 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              bottom 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: fadeInScale 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#grass-e-1 {
+  position: absolute;
+  top: -90px;
+}
+
+#grass-e-2 {
+  position: absolute;
+  top: -100px;
+  left: 60px;
+}
+
+#grass-e-3 {
+  position: absolute;
+  top: 500px;
+  left: 120px;
+}
+
+#fire-e-1 {
+  position: absolute;
+  top: -90px;
+  left: 232px;
+}
+
+#fire-e-2 {
+  position: absolute;
+  top: 160px;
+  left: 68px;
+}
+
+#water-e-1 {
+  position: absolute;
+  top: -90px;
+  left: 432px;
+}
+
+#water-e-2 {
+  position: absolute;
+  top: 256px;
+  left: 56px;
+}
+
+#thunder-e-1,
+#electric-e-1 {
+  position: absolute;
+  top: -280px;
+  left: 524px;
+}
+
+#thunder-e-2,
+#electric-e-2 {
+  position: absolute;
+  bottom: 0;
+  left: 160px;
+}
+
+#psychic-e-1 {
+  position: absolute;
+  top: -104px;
+  left: 308px;
+}
+
+#psychic-e-2 {
+  position: absolute;
+  bottom: 0;
+  left: -180px;
+}
+
+#details-btn {
+  position: absolute;
+  top: 455px;
+  left: 596px;
+  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+              transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#details-btn:hover {
+  transform: scale(1.05);
 }
 
 @keyframes fadeInScale {

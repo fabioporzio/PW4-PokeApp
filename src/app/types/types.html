@@ -1,5 +1,6 @@
-<app-nav-bar></app-nav-bar>
-<div id="type-page-bg"></div>
+<app-nav-bar id="navbar"></app-nav-bar>
+
+<div id="type-page-bg" [ngStyle]="getBackgroundStyle()"></div>
 
 <main>
   <div #typeSelectorContainer id="type-selector-container">
@@ -14,21 +15,41 @@
       </li>
     </ul>
   </div>
-  <section id="type-parent-container">
+
+  <section id="type-container">
     <img src="/materials/pokeball-bg.png" alt="Pokeball background image" id="bg-pokeball">
-    <div id="type-container">
-      <div id="type-icon-container">
-        <img 
-          *ngIf="selectedType"
-          [src]="getTypeBackground(selectedType.name)" 
-          [alt]="selectedType.name + ' background'" 
-          id="type-icon-bg">
-        <img 
-          *ngIf="selectedType"
-          [src]="getTypeIconSvg(selectedType.name)" 
-          [alt]="selectedType.name + ' icon'" 
-          id="type-icon">
-      </div>
-    </div>
+
+    <img 
+      *ngIf="selectedType"
+      [src]="getTypeBackground(selectedType.name)" 
+      [alt]="selectedType.name + ' background'" 
+      id="type-icon-bg">
+
+    <img 
+      *ngIf="selectedType"
+      [src]="getTypeIconSvg(selectedType.name)" 
+      [alt]="selectedType.name + ' icon'" 
+      class="type-icon"
+      [id]="selectedType.name + '-icon'">
+
+    <img 
+      *ngIf="selectedType && getTypeExtrasPath(selectedType.name, 1)"
+      [src]="getTypeExtrasPath(selectedType.name, 1)" 
+      class="extras"
+      [id]="selectedType.name + '-e-1'">
+
+    <img 
+      *ngIf="selectedType && getTypeExtrasPath(selectedType.name, 2)"
+      [src]="getTypeExtrasPath(selectedType.name, 2)" 
+      class="extras"
+      [id]="selectedType.name + '-e-2'">
+
+    <img 
+      *ngIf="selectedType && getTypeExtrasPath(selectedType.name, 3)"
+      [src]="getTypeExtrasPath(selectedType.name, 3)" 
+      class="extras"
+      [id]="selectedType.name + '-e-3'">
+
+    <app-div-glass class="variant-button" id="details-btn">Details</app-div-glass>
   </section>
 </main>
