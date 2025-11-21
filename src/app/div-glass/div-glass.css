@@ -167,3 +167,14 @@
   border-radius: 24px;
   background-color: #ffffff5e;
 }
+
+:host(app-div-glass.variant-button) .glass-card {
+  width: fit-content;
+  height: fit-content;
+  padding: 6px 20px;
+  border-radius: 24px;
+  font-size: 24px;
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.00);
+  cursor: pointer;
+}

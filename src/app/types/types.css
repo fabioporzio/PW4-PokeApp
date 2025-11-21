@@ -3,16 +3,49 @@
   overflow: hidden;
 }
 
+#navbar {
+  position: relative;
+  z-index: 1;
+}
+
 #type-page-bg {
   position: absolute;
   top: 0;
   z-index: -1;
   width: 100%;
   height: 100vh;
+  /* grass
   background: radial-gradient(
     120% 136% at 36% 56%,
     #131313 20%,
     #53A45F 100%
+  );
+  */
+  /* fire
+  background: radial-gradient(
+    120% 136% at 36% 56%,
+    #131313 20%,
+    #DB8E46 100%
+  );
+  */
+  /* water
+  background: radial-gradient(
+    120% 136% at 36% 56%,
+    #131313 20%,
+    #3396CD 100%
+  );
+  */
+  /* psychic
+  background: radial-gradient(
+    120% 136% at 36% 56%,
+    #131313 20%,
+    #F4DC5A 100%
+  );
+  */
+  background: radial-gradient(
+    120% 136% at 36% 56%,
+    #131313 20%,
+    #672763 100%
   );
 }
 
@@ -27,17 +60,12 @@ main {
 #type-selector-container {
   width: 32vw;
   height: 340px;
-  /*outline: 1px solid #7F7F7F;*/
 }
 
-#type-parent-container {
+#type-container {
   position: relative;
   width: 68vw;
   height: 100%;
-}
-
-#type-icon-container {
-
 }
 
 #bg-pokeball {
@@ -56,9 +84,102 @@ main {
   width: 320px;
 }
 
-#type-icon {
+.type-icon {
   position: absolute;
   top: 286px;
   left: 598px;
   width: 120px;
+}
+
+#fire-icon {
+  top: 264px;
+  left: 600px;
+}
+
+#water-icon {
+  top: 252px;
+  left: 602px;
+}
+
+#thunder-icon {
+  transform: scale(0.8);
+  top: 260px;
+  left: 600px;
+}
+
+#grass-e-1 {
+  position: absolute;
+  top: -90px;
+}
+
+#grass-e-2 {
+  position: absolute;
+  top: -100px;
+  left: 60px;
+}
+
+#grass-e-3 {
+  position: absolute;
+  top: 500px;
+  left: 120px;
+}
+
+#fire-e-1 {
+  position: absolute;
+  top: -90px;
+  left: 232px;
+}
+
+#fire-e-2 {
+  position: absolute;
+  top: 160px;
+  left: 68px;
+}
+
+#water-e-1 {
+  position: absolute;
+  top: -90px;
+  left: 432px;
+}
+
+#water-e-2 {
+  position: absolute;
+  top: 256px;
+  left: 56px;
+}
+
+#thunder-e-1 {
+  position: absolute;
+  top: -280px;
+  left: 524px;
+}
+
+#thunder-e-2 {
+  position: absolute;
+  bottom: 0;
+  left: 160px;
+}
+
+#psychic-e-1 {
+  position: absolute;
+  top: -120px;
+  left: 432px;
+}
+
+#psychic-e-1 {
+  position: absolute;
+  top: -104px;
+  left: 308px;
+}
+
+#psychic-e-2 {
+  position: absolute;
+  bottom: 0;
+  left: -180px;
+}
+
+#details-btn {
+  position: absolute;
+  top: 455px;
+  left: 596px;
 }

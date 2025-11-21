@@ -2,12 +2,12 @@ import { Component, OnInit, inject } from '@angular/core';
 import { PokemonService } from '../services/pokemon-service';
 import { Type } from '../models/type';
 import { NavBar } from '../nav-bar/nav-bar';
-import { SearchBar } from "../search-bar/search-bar";
+import { DivGlass } from "../div-glass/div-glass";
 
 @Component({
   selector: 'app-types',
   standalone: true,
-  imports: [NavBar, SearchBar],
+  imports: [NavBar, DivGlass],
   templateUrl: './types.html',
   styleUrl: './types.css',
 })
