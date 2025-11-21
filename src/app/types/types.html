@@ -1,15 +1,34 @@
-<app-nav-bar id="navbar"></app-nav-bar>
+<app-nav-bar></app-nav-bar>
 <div id="type-page-bg"></div>
 
 <main>
-  <div id="type-selector-container"></div>
-  <section id="type-container">
+  <div #typeSelectorContainer id="type-selector-container">
+    <ul #typesList id="types-list">
+      <li 
+        *ngFor="let type of types" 
+        class="type-item"
+        [class.selected]="isSelected(type)"
+        (click)="selectType(type)">
+        <img [src]="getTypeIconPath(type.name)" [alt]="type.name" class="type-icon-small">
+        <span class="type-name">{{ type.name }}</span>
+      </li>
+    </ul>
+  </div>
+  <section id="type-parent-container">
     <img src="/materials/pokeball-bg.png" alt="Pokeball background image" id="bg-pokeball">
-    <img src="/materials/types/shades/psychic.svg" alt="Type icon background" id="type-icon-bg">
-    <img src="/materials/types/icons/psychic.svg" alt="Type icon" class="type-icon" id="psychic-icon">
-    <img src="/materials/types/extras/psychic-1.svg" class="extras" id="psychic-e-1">
-    <img src="/materials/types/extras/psychic-2.svg" class="extras" id="psychic-e-2">
-    <!-- <img src="/materials/types/extras/grass-3.svg" class="extras" id="grass-e-3"> -->
-    <app-div-glass class="variant-button" id="details-btn">Details</app-div-glass>
+    <div id="type-container">
+      <div id="type-icon-container">
+        <img 
+          *ngIf="selectedType"
+          [src]="getTypeBackground(selectedType.name)" 
+          [alt]="selectedType.name + ' background'" 
+          id="type-icon-bg">
+        <img 
+          *ngIf="selectedType"
+          [src]="getTypeIconSvg(selectedType.name)" 
+          [alt]="selectedType.name + ' icon'" 
+          id="type-icon">
+      </div>
+    </div>
   </section>
 </main>
