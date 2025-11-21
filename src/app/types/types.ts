@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { PokemonService } from '../services/pokemon-service';
 import { Type } from '../models/type';
 import { NavBar } from '../nav-bar/nav-bar';
+import { DivGlass } from '../div-glass/div-glass';
 
 @Component({
   selector: 'app-types',
   standalone: true,
-  imports: [NavBar, CommonModule],
+  imports: [NavBar, CommonModule, DivGlass],
   templateUrl: './types.html',
   styleUrl: './types.css',
 })
@@ -226,12 +227,56 @@ export class Types implements OnInit, AfterViewInit, OnDestroy {
 
   /** Path dell'icona per ogni tipo (per la visualizzazione grande) */
   getTypeIconSvg(name: string): string {
-    // Usa le PNG per tutti i tipi dato che sono disponibili
-    return `/materials/types-icons/${name}.png`;
+    // Mappa "electric" a "thunder" per i file
+    const fileName = name === 'electric' ? 'thunder' : name;
+    return `/materials/types/icons/${fileName}.svg`;
   }
 
   /** Path del background per ogni tipo */
   getTypeBackground(name: string): string {
-    return `/materials/pokedex/types-backgrounds/${name}-background.png`;
+    return `/materials/types/shades/${name}.svg`;
+  }
+
+  /** Path degli elementi extra per ogni tipo */
+  getTypeExtrasPath(name: string, index: number): string | null {
+    const extrasMap: Record<string, number[]> = {
+      grass: [1, 2, 3],
+      fire: [1, 2],
+      water: [1, 2],
+      electric: [1, 2],
+      psychic: [1, 2],
+    };
+
+    const availableExtras = extrasMap[name];
+    if (!availableExtras || !availableExtras.includes(index)) {
+      return null;
+    }
+
+    // Mappa "electric" a "thunder" per i file
+    const fileName = name === 'electric' ? 'thunder' : name;
+    return `/materials/types/extras/${fileName}-${index}.svg`;
+  }
+
+  /** Stile del background dinamico basato sul tipo selezionato */
+  getBackgroundStyle(): { [key: string]: string } {
+    if (!this.selectedType) {
+      return {
+        background: 'radial-gradient(120% 136% at 36% 56%, #131313 20%, #672763 100%)'
+      };
+    }
+
+    const backgroundColors: Record<string, string> = {
+      grass: '#53A45F',
+      fire: '#DB8E46',
+      water: '#3396CD',
+      psychic: '#F4DC5A',
+      electric: '#F4DC5A',
+    };
+
+    const color = backgroundColors[this.selectedType.name] || '#672763';
+
+    return {
+      background: `radial-gradient(120% 136% at 36% 56%, #131313 20%, ${color} 100%)`
+    };
   }
 }
