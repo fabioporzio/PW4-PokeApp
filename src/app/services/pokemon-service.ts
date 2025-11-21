@@ -236,7 +236,7 @@ export class PokemonService {
             id: pokemon.id,
             name: pokemon.name,
             types: types,
-            spriteUrl: pokemon.sprites.other['official-artwork'].front_default
+            spriteUrl: pokemon.sprites.other['home'].front_default
         };
 
         return mappedPokemonCard;
@@ -254,7 +254,7 @@ export class PokemonService {
             cryUrl: pokemon.cries.latest,
             height: pokemon.height,
             weight: pokemon.weight,
-            spriteUrl: pokemon.sprites.other['official-artwork'].front_default,
+            spriteUrl: pokemon.sprites.other['home'].front_default,
             hp: pokemon.stats[0].base_stat,
             attack: pokemon.stats[1].base_stat,
             defense: pokemon.stats[2].base_stat,
