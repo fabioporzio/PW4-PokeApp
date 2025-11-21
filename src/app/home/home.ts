@@ -4,10 +4,11 @@ import { NavBar } from "../nav-bar/nav-bar";
 import { DivGlass } from "../div-glass/div-glass";
 import { PokemonService } from '../services/pokemon-service';
 import { Dashboard } from "../dashboard/dashboard";
+import { Footer } from '../footer/footer';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, NavBar, DivGlass, Dashboard],
+  imports: [RouterLink, NavBar, DivGlass, Dashboard,Footer],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
