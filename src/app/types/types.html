@@ -1,27 +1,15 @@
 <app-nav-bar></app-nav-bar>
-<div class="types-page">
-  <!-- HERO: titolo + immagine sfere -->
-  <section class="types-hero">
-    <h1 class="types-title">Tipi</h1>
+<div id="type-page-bg"></div>
 
-    <img
-      src="/materials/types/energy-banner.png"
-      alt="Sfere dei tipi Pokémon"
-      class="energy-hero"
-    />
-  </section>
-  <app-search-bar></app-search-bar>
-  <!-- GRIGLIA TIPI -->
-  <section class="types-grid">
-    @for (type of types; track type.name) {
-      <div class="type-card type-{{ type.name }}">
-        <img
-          src="/materials/types/icons/{{type.name}}.svg"
-          class="type-icon"
-          [alt]="type.label || type.name"
-        />
-        <p>{{ type.label || type.name }}</p>
+<main>
+  <div id="type-selector-container"></div>
+  <section id="type-parent-container">
+    <img src="/materials/pokeball-bg.png" alt="Pokeball background image" id="bg-pokeball">
+    <div id="type-container">
+      <div id="type-icon-container">
+        <img src="/materials/types-backgrounds/grass-background.png" alt="Type icon background" id="type-icon-bg">
+        <img src="/materials/grass-type.svg" alt="Type icon" id="type-icon">
       </div>
-    }
+    </div>
   </section>
-</div>
+</main>

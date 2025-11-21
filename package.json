@@ -29,9 +29,9 @@
     "@angular/forms": "20.3.13",
     "@angular/platform-browser": "20.3.13",
     "@angular/router": "20.3.13",
-    "@primeuix/themes": "1.2.5",
-    "primeng": "20.3.0",
+    "@primeuix/themes": "^1.2.5",
     "ngx-infinite-scroll": "20.0.0",
+    "primeng": "^20.3.0",
     "rxjs": "7.8.1",
     "tslib": "2.3.0",
     "zone.js": "0.15.0"
@@ -50,4 +50,3 @@
     "typescript": "5.9.2"
   }
 }
-
