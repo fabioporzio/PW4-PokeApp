@@ -1,6 +1,5 @@
-
 <div class="super-poke-container">
-    
+
     <div class="super-duper-container">
         <div class="super-left">
             <img class="pokemon-img-back" src="{{pokemon.spriteUrl}}" alt="{{pokemon.name}}'s sprite">
@@ -9,44 +8,79 @@
 
         <div class="super-right"></div>
     </div>
-<div class="blur-container">
-    <app-nav-bar id="nav"></app-nav-bar>
-    <div class="container-pokemon-details">
+    <div class="blur-container">
+        <app-nav-bar id="nav"></app-nav-bar>
+        <div class="container-pokemon-details">
 
-        <div class="left">
-            
-            <div class="header-pokemon-details">
-                
-                <button [routerLink]="'/pokedex'" class="button-previus">
-                    <img class="arrow-icon" src="/materials/arrow-icon.svg">
-                </button>
-                <h2 class="id-poke">#{{pokemon.id}}</h2>
-            </div>
-            <div class="layout-poke">
-                <div class="element-frame1">
-                    @if (pokemon.types != undefined) {
-                    @if (pokemon.types[0].name === 'grass') {
-                        <img id="{{pokemon.types[0].name}}1" src="/materials/{{pokemon.types[0].name}}1.png">
-                    <img id="{{pokemon.types[0].name}}2" src="/materials/{{pokemon.types[0].name}}2.png">
-                    <img id="{{pokemon.types[0].name}}3" src="/materials/{{pokemon.types[0].name}}3.png">
-                    }
-                    @else if (pokemon.types[0].name != 'grass') {
-                    <img id="{{pokemon.types[0].name}}1" src="/materials/{{pokemon.types[0].name}}1.png">
-                    <img id="{{pokemon.types[0].name}}2" src="/materials/{{pokemon.types[0].name}}2.png">
-                    }
+            <div class="left">
 
-                    }
+                <div class="header-pokemon-details">
 
+                    <button [routerLink]="'/pokedex'" class="button-previus">
+                        <img class="arrow-icon" src="/materials/arrow-icon.svg">
+                    </button>
+                    <h2 class="id-poke">#{{pokemon.id}}</h2>
                 </div>
-                <img src="/materials/poke-ball-big.png" class="ball">
-                <img class="pokemon-img-front" src="{{pokemon.spriteUrl}}" alt="{{pokemon.name}}'s sprite">
+                <div class="layout-poke">
+                    <div class="element-frame1">
+                        @if (pokemon.types != undefined) {
+                        @if (pokemon.types[0].name === 'grass') {
+                        <img id="{{pokemon.types[0].name}}1" src="/materials/{{pokemon.types[0].name}}1.png">
+                        <img id="{{pokemon.types[0].name}}2" src="/materials/{{pokemon.types[0].name}}2.png">
+                        <img id="{{pokemon.types[0].name}}3" src="/materials/{{pokemon.types[0].name}}3.png">
+                        }
+                        @else if (pokemon.types[0].name != 'grass') {
+                        <img id="{{pokemon.types[0].name}}1" src="/materials/{{pokemon.types[0].name}}1.png">
+                        <img id="{{pokemon.types[0].name}}2" src="/materials/{{pokemon.types[0].name}}2.png">
+                        }
+
+                        }
+
+                    </div>
+                    <img src="/materials/poke-ball-big.png" class="ball">
+                    <img class="pokemon-img-front" src="{{pokemon.spriteUrl}}" alt="{{pokemon.name}}'s sprite">
+                </div>
+            </div>
+            <div class="right">
+                <div class="header-det">
+                    <h1 class="poke-name">{{pokemon.name}}</h1>
+                    <div class="poke-type-container">
+                        @for (type of pokemon.types; track $index) {
+                        <div class="container{{$index}}">
+                            <img class="pokemon-type" id="poke-icon{{$index}}"
+                                src="/materials/types-icons/{{ type.name }}.png">
+                            <h4 id="type-text{{$index}}">{{type.name}}</h4>
+                        </div>
+                        }
+                    </div>
+                    <div class="description-container">
+                        <h3>description pokemon</h3>
+                    </div>
+                    <div class="w-h-container">
+                        <div class="w-container">
+                            <div class="w-header">
+                            <img src="/materials/weight-icon.svg">
+                            <h4>{{pokemon.weight}} g</h4>
+                            </div>
+                            <div class="w-text">
+                                <h4>Weight</h4>
+                            </div>
+                        </div>
+                        <div class="separator">
+                            <img src="/materials/separator.svg">
+                        </div>
+                        <div class="h-container">
+                            <div class="h-header">
+                                <img src="/materials/height-icon.svg">
+                                <h4>{{pokemon.height}} dm</h4>
+                            </div>
+                            <div class="h-text">
+                                <h4>Height</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-        <div class="right">
-            <div class="header-det">
-                <h1 class="poke-name">{{pokemon.name}}</h1>
-            </div>
-        </div>
-    </div>
     </div>
 </div>

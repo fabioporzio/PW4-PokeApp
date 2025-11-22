@@ -330,3 +330,55 @@
 .button-previus:active {
     transform: scale(0.95);
 }
+.poke-type-container{
+    padding :12px;
+    display:flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+.container1,
+.container0{
+    display: flex;
+    flex-direction: row;
+    border: 2px solid;
+    border-radius: 24px;
+    align-items: center;
+    padding: 10px;
+}
+#poke-icon0,
+#poke-icon1{
+    width: 31px;
+    height: 31px;
+
+}
+.types{
+    display: flex;
+    flex-direction: row;
+    border: 2px solid;
+    border-radius: 8px;
+}
+.w-h-container{
+    padding:20px;
+    display: flex;
+    flex-direction: row;
+    gap: 100px;
+    justify-content: center;
+}
+.w-container,
+.h-container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.w-text,
+.h-text{
+    color:#444444;
+}
+.w-header,
+.h-header{
+    display: flex;
+    flex-direction: row;
+    gap:8px;
+}
