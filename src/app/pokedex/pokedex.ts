@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PokemonCard } from '../models/pokemonCard';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { NavBar } from '../nav-bar/nav-bar';
 import { PokemonService } from '../services/pokemon-service';
 import { InfiniteScrollDirective } from 'ngx-infinite-scroll';
@@ -17,58 +17,84 @@ import { Type } from '../models/type';
 })
 export class Pokedex {
   private readonly pokemonService = inject(PokemonService);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router)
 
   offset = 0;
   limit = 40;
   initialOffset = 0;
   initialLimit = 40;
 
-  pokemonCards: PokemonCard[] = [];
-  initialPokemonCards: PokemonCard[] = [];
-  searchTerm: string = '';
+  displayedPokemonCards: PokemonCard[] = [];
+  loadedPokemonCards: PokemonCard[] = [];
   isSearching: boolean = false;
-
-  // Proprietà per il filtro tipi
-  allTypes: Type[] = [];
-  filteredPokemonList: PokemonCard[] = []; // Lista completa dei Pokémon filtrati
-  displayOffset: number = 0; // Offset per l'infinite scroll client-side
-  displayLimit: number = 40; // Numero di Pokémon da mostrare per volta
   isFiltering: boolean = false;
+  searchedValue: string = "";
+  allTypes: Type[] = [];
+
 
   async ngOnInit() {
-    await this.loadInitialPokemon();
-    await this.loadAllTypes();
+    this.route.queryParams.subscribe(async params => {
+      const paramValue = params["search"] || "";
+      this.searchedValue = paramValue;
+      console.log('Query Param:', paramValue)
+
+      const typesFilter = params["types"] || ""
+      console.log(typesFilter);
+
+      if (paramValue && !typesFilter) {
+        this.isSearching = true;
+
+        await this.loadAllTypes();
+
+        this.seachByPartialName(paramValue);
+      }
+      else if (typesFilter && !paramValue) {
+        this.isFiltering = true;
+
+        await this.loadAllTypes();
+
+        const splittedTypes = typesFilter.split(",")
+        this.filterByTypes(splittedTypes);
+      }
+      else if (paramValue && typesFilter) {
+        this.isFiltering = true;
+        this.isSearching = true;
+        await this.loadAllTypes();
+
+        const splittedTypes = typesFilter.split(",")
+        this.filterByTypesAndName(splittedTypes, paramValue)
+      }
+      else {
+        this.isSearching = false;
+        this.isFiltering = false;
+
+        await this.displayInitialPokemons();
+        await this.loadAllTypes();
+        const cache = localStorage.getItem("pokemonList")
+        if (!cache) {
+          await this.pokemonService.getAllPokemonCards();
+        }
+      }
+    });
   }
 
   async loadAllTypes() {
     this.allTypes = await this.pokemonService.getTypes();
     // Filtra solo i 18 tipi principali (esclude unknown, shadow e stellar)
-    const validTypes = ['normal', 'fire', 'water', 'electric', 'grass', 'ice', 
-                        'fighting', 'poison', 'ground', 'flying', 'psychic', 'bug', 
-                        'rock', 'ghost', 'dragon', 'dark', 'steel', 'fairy'];
+    const validTypes = ['normal', 'fire', 'water', 'electric', 'grass', 'ice',
+      'fighting', 'poison', 'ground', 'flying', 'psychic', 'bug',
+      'rock', 'ghost', 'dragon', 'dark', 'steel', 'fairy'];
     this.allTypes = this.allTypes.filter(type => validTypes.includes(type.name));
   }
 
-  async loadInitialPokemon() {
-    this.pokemonCards = await this.pokemonService.getPokemonCards(this.initialOffset, this.initialLimit);
-    this.pokemonCards = this.pokemonCards.sort((a, b) => a.id - b.id)
-    this.initialPokemonCards = [...this.pokemonCards];
+  async displayInitialPokemons() {
+    this.loadedPokemonCards = await this.pokemonService.getPokemonCards(this.initialOffset, this.initialLimit);
+    this.loadedPokemonCards = this.loadedPokemonCards.sort((a, b) => a.id - b.id)
+    this.loadedPokemonCards = [...this.loadedPokemonCards];
     this.offset = this.initialOffset;
-    console.log(this.pokemonCards);
-  }
-
-  async loadNext() {
-    this.offset += 40;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    this.pokemonCards = await this.pokemonService.getPokemonCards(this.offset, this.limit);
-    console.log(this.pokemonCards)
-  }
-
-  async loadPrevious() {
-    this.offset -= 40;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    this.pokemonCards = await this.pokemonService.getPokemonCards(this.offset, this.limit);
-    console.log(this.pokemonCards)
+    this.displayedPokemonCards = this.loadedPokemonCards;
+    console.log(this.displayedPokemonCards);
   }
 
   capitalizeFirstLetter(name: string): string {
@@ -78,69 +104,210 @@ export class Pokedex {
 
   async loadMorePokemonCards() {
     if (this.isSearching || this.isFiltering) {
-      // Se stiamo filtrando, usa l'infinite scroll client-side
-      if (this.isFiltering) {
-        this.loadMoreFromFilteredList();
-      }
       return;
     }
+
     this.offset += 40;
     let newPokemonCards: PokemonCard[] = [];
     newPokemonCards = await this.pokemonService.getPokemonCards(this.offset, this.limit);
     newPokemonCards = newPokemonCards.sort((a, b) => a.id - b.id)
-    console.log(this.pokemonCards)
-    this.pokemonCards = [...this.pokemonCards, ...newPokemonCards]
+    console.log(this.loadedPokemonCards)
+    this.loadedPokemonCards = [...this.loadedPokemonCards, ...newPokemonCards]
+    this.displayedPokemonCards = [...this.displayedPokemonCards, ...newPokemonCards]
   }
 
-  // Infinite scroll client-side per i Pokémon filtrati
-  loadMoreFromFilteredList() {
-    this.displayOffset += this.displayLimit;
-    const nextBatch = this.filteredPokemonList.slice(
-      this.displayOffset, 
-      this.displayOffset + this.displayLimit
-    );
-    this.pokemonCards = [...this.pokemonCards, ...nextBatch];
-  }
-
-  async onSearchChange(searchTerm: string) {
-    this.searchTerm = searchTerm.toLowerCase().trim();
+  onSearchChange(searchedValue: string) {
     
-    if (!this.searchTerm) {
-      // Quando la ricerca è vuota, ricarica come all'inizio
-      this.isSearching = false;
-      await this.loadInitialPokemon();
-      return;
-    }
+    if (searchedValue) {
+      const input = searchedValue.toLowerCase().trim();
 
-    // Usa l'API per cercare tra tutti i Pokemon
-    this.isSearching = true;
-    this.pokemonCards = await this.pokemonService.searchPokemon(this.searchTerm);
+      this.router.navigate(['/pokedex'], {
+        queryParams: input ? { search: input } : {},
+        queryParamsHandling: 'merge'
+      });
+    }
+    else {
+      this.router.navigate(['/pokedex'], {
+        queryParams: { search: null },
+        queryParamsHandling: 'merge'
+      });
+    }
   }
 
-  // Gestisce gli eventi di filtro tipo emessi dalla SearchBar
-  async onTypeFilterChange(selectedTypes: string[]) {
+  async seachByPartialName(searchedValue: string) {
+    const input = searchedValue.toLowerCase().trim();
+
+    if (input) {
+      this.isSearching = true;
+
+      if (localStorage.getItem("pokemonList") === null) {
+
+        this.pokemonService.loadPokemonCardsFromJson().subscribe(cards => {
+          console.log(cards);
+          const searchedPokemon: PokemonCard[] = cards.filter(p =>
+            p.name.includes(input)
+          );
+          this.displayedPokemonCards = searchedPokemon;
+        });
+        console.log(this.displayedPokemonCards)
+      }
+      else {
+        const cachedPokemons: PokemonCard[] = JSON.parse(localStorage.getItem("pokemonList")!);
+        const searchedPokemon: PokemonCard[] = cachedPokemons.filter(p =>
+          p.name.includes(input)
+        );
+        this.displayedPokemonCards = searchedPokemon;
+      }
+
+    }
+    else {
+      this.isSearching = false;
+      this.displayedPokemonCards = this.loadedPokemonCards;
+    }
+  }
+
+  onTypeFilterChange(selectedTypes: string[]) {
+    console.log(selectedTypes)
+
+    if (selectedTypes.length > 0) {
+      const types = selectedTypes.map(type => type.toLowerCase().trim());
+
+      const typesParam = types.join(',');
+      this.router.navigate(['/pokedex'], {
+        queryParams: typesParam ? { types: typesParam } : {},
+        queryParamsHandling: 'merge'
+      });
+    }
+    else {
+      this.router.navigate(['/pokedex'], {
+        queryParams: { types: null },
+        queryParamsHandling: 'merge'
+      });
+    }
+  }
+
+  async filterByTypes(selectedTypes: string[]) {
     if (selectedTypes.length === 0) {
-      // Nessun filtro, ricarica la lista iniziale
+
       this.isFiltering = false;
-      this.filteredPokemonList = [];
-      this.displayOffset = 0;
-      await this.loadInitialPokemon();
+      this.displayedPokemonCards = this.loadedPokemonCards;
       return;
     }
+    else {
+      this.isFiltering = true;
 
-    this.isFiltering = true;
-    this.isSearching = false;
-    this.displayOffset = 0;
+      if (localStorage.getItem("pokemonList") === null) {
+        this.pokemonService.loadPokemonCardsFromJson().subscribe(cards => {
 
-    if (selectedTypes.length === 1) {
-      // Logica OR: un solo tipo - mostra tutti i Pokémon con quel tipo
-      this.filteredPokemonList = await this.pokemonService.getPokemonByType(selectedTypes[0]);
-    } else {
-      // Logica AND: due tipi - mostra solo i Pokémon con ENTRAMBI i tipi
-      this.filteredPokemonList = await this.pokemonService.getPokemonByMultipleTypes(selectedTypes);
+          let filteredPokemonCards: PokemonCard[] = cards;
+
+          if (selectedTypes.length === 1) {
+            filteredPokemonCards = cards.filter(p => {
+              const pokemonTypeNames = p.types.map(t => t.name);
+              return pokemonTypeNames.includes(selectedTypes[0]);
+            });
+          } else if (selectedTypes.length === 2) {
+            filteredPokemonCards = cards.filter(p => {
+              const pokemonTypeNames = p.types.map(t => t.name);
+              return selectedTypes.every(type => pokemonTypeNames.includes(type));
+            });
+          }
+
+          this.displayedPokemonCards = filteredPokemonCards;
+          console.log(this.displayedPokemonCards);
+        });
+      }
+      else {
+
+        const cachedPokemons: PokemonCard[] = JSON.parse(localStorage.getItem("pokemonList")!);
+        let filteredPokemonCards: PokemonCard[] = [];
+
+        if (selectedTypes.length === 1) {
+          filteredPokemonCards = cachedPokemons.filter(p => {
+            const pokemonTypeNames = p.types.map(t => t.name);
+            return pokemonTypeNames.includes(selectedTypes[0]);
+          });
+        } else if (selectedTypes.length === 2) {
+          filteredPokemonCards = cachedPokemons.filter(p => {
+            const pokemonTypeNames = p.types.map(t => t.name);
+            return selectedTypes.every(type => pokemonTypeNames.includes(type));
+          });
+        }
+
+        this.displayedPokemonCards = filteredPokemonCards;
+        console.log(this.displayedPokemonCards);
+      }
     }
+  }
 
-    // Mostra solo i primi displayLimit Pokémon (infinite scroll client-side)
-    this.pokemonCards = this.filteredPokemonList.slice(0, this.displayLimit);
+  async filterByTypesAndName(selectedTypes: string[], searchedValue: string) {
+
+    if (localStorage.getItem("pokemonList")) {
+      this.pokemonService.loadPokemonCardsFromJson().subscribe(cards => {
+
+        let filteredPokemonCards: PokemonCard[] = cards;
+
+        if (selectedTypes.length === 1) {
+          const filteredPokemonCardsByType = cards.filter(card => {
+            const pokemonTypeNames = card.types.map(type => type.name);
+            return pokemonTypeNames.includes(selectedTypes[0]);
+          });
+
+          const filteredPokemonCardsByTypeAndName = filteredPokemonCardsByType.filter(card => {
+            return card.name.includes(searchedValue)
+          })
+
+          filteredPokemonCards = filteredPokemonCardsByTypeAndName;
+        }
+        else if (selectedTypes.length === 2) {
+          const filteredPokemonCardsByType = cards.filter(card => {
+            const pokemonTypeNames = card.types.map(type => type.name);
+            return selectedTypes.every(type => pokemonTypeNames.includes(type));
+          });
+
+          const filteredPokemonCardsByTypeAndName = filteredPokemonCardsByType.filter(card => {
+            return card.name.includes(searchedValue)
+          })
+
+          filteredPokemonCards = filteredPokemonCardsByTypeAndName;
+        }
+
+        this.displayedPokemonCards = filteredPokemonCards;
+        console.log(this.displayedPokemonCards);
+      });
+    }
+    else {
+
+      const cachedPokemons: PokemonCard[] = JSON.parse(localStorage.getItem("pokemonList")!);
+      let filteredPokemonCards: PokemonCard[] = [];
+
+      if (selectedTypes.length === 1) {
+        const filteredPokemonCardsByType = cachedPokemons.filter(card => {
+          const pokemonTypeNames = card.types.map(type => type.name);
+          return pokemonTypeNames.includes(selectedTypes[0]);
+        });
+
+        const filteredPokemonCardsByTypeAndName = filteredPokemonCardsByType.filter(card => {
+          return card.name.includes(searchedValue)
+        })
+
+        filteredPokemonCards = filteredPokemonCardsByTypeAndName;
+      }
+      else if (selectedTypes.length === 2) {
+        const filteredPokemonCardsByType = cachedPokemons.filter(card => {
+          const pokemonTypeNames = card.types.map(type => type.name);
+          return selectedTypes.every(type => pokemonTypeNames.includes(type));
+        });
+
+        const filteredPokemonCardsByTypeAndName = filteredPokemonCardsByType.filter(card => {
+          return card.name.includes(searchedValue)
+        })
+
+        filteredPokemonCards = filteredPokemonCardsByTypeAndName;
+      }
+
+      this.displayedPokemonCards = filteredPokemonCards;
+      console.log(this.displayedPokemonCards);
+    }
   }
 }

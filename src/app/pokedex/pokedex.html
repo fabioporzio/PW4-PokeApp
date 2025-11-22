@@ -13,13 +13,15 @@
         <div class="infinite-scroll" infiniteScroll [infiniteScrollDistance]="0.5" [infiniteScrollThrottle]="300"
             (scrolled)="loadMorePokemonCards()">
             <app-search-bar 
-                [allTypes]="allTypes"
+                [search]="searchedValue"
                 (searchChange)="onSearchChange($event)"
-                (typeFilterChange)="onTypeFilterChange($event)">
+                [allTypes]="allTypes"
+                (typeFilterChange)="onTypeFilterChange($event)"
+            >
             </app-search-bar>
 
             <section class="pokemon-list">
-                @for (pokemon of pokemonCards; track $index) {
+                @for (pokemon of displayedPokemonCards; track $index) {
                 <a class="link" routerLink="/pokemon/{{ pokemon.name }}">
                     <app-div-glass class="variant-pokemon-card">
                         <div class="pokemon-sprite type-{{pokemon.types[0].name}}">

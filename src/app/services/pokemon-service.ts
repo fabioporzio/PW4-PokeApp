@@ -5,7 +5,7 @@ import { Pokemon } from '../models/pokemon';
 import { Ability } from '../models/ability';
 import { Type } from '../models/type';
 import { PokemonCard } from '../models/pokemonCard';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom, Observable } from 'rxjs';
 import { EvolutionChainElement } from '../models/evolution-chain';
 import { LevelMove } from '../models/move';
 
@@ -14,6 +14,7 @@ import { LevelMove } from '../models/move';
     providedIn: 'root',
 })
 export class PokemonService {
+    private readonly http = inject(HttpClient);
     private readonly baseUrl = "https://pokeapi.co/api/v2/pokemon";
     private readonly typesUrl = 'https://pokeapi.co/api/v2/type?limit=100';
 
@@ -30,6 +31,27 @@ export class PokemonService {
         }
 
         return pokemonCards;
+    }
+
+    async getAllPokemonCards(): Promise<PokemonCard[]> {
+        const url = this.baseUrl + "?limit=1328";
+        const response = await fetch(url);
+        const data = await response.json();
+
+        const pokemonCards: PokemonCard[] = [];
+        for (const pokemon of data.results) {
+            const res = await fetch(pokemon.url);
+            const details = await res.json();
+            pokemonCards.push(this.mapToPokemonCard(details));
+        }
+
+        localStorage.setItem("pokemonList", JSON.stringify(pokemonCards))
+
+        return pokemonCards;
+    }
+
+    loadPokemonCardsFromJson(): Observable<PokemonCard[]> {
+        return this.http.get<PokemonCard[]>("/materials/pokedex/pokemon-cards.json")
     }
 
     async getShapesStatistics(): Promise<{ [key: string]: number }> {
@@ -115,7 +137,7 @@ export class PokemonService {
         stage += 1;
         if (evolutionData.chain.evolves_to.length > 0) {
             for (const evolution of evolutionData.chain.evolves_to) {
-                
+
                 const pokemonName = evolution.species.name;
                 const evolutionMethod = evolution.evolution_details[0].trigger.name;
 
@@ -145,7 +167,7 @@ export class PokemonService {
                 stage += 1;
                 if (evolutionData.chain.evolves_to[0].evolves_to.length > 0) {
                     for (const evolution of evolutionData.chain.evolves_to[0].evolves_to) {
-                        
+
                         const pokemonName = evolution.species.name;
                         const evolutionMethod = evolution.evolution_details[0].trigger.name;
 
@@ -179,7 +201,7 @@ export class PokemonService {
         return evolutionChain;
     }
 
-    async getPokemonMoves(name: string):  Promise<{ [key: string]: Array<string> }> {
+    async getPokemonMoves(name: string): Promise<{ [key: string]: Array<string> }> {
         const response = await fetch(this.baseUrl + "/" + name);
         const data = await response.json();
 
@@ -232,47 +254,6 @@ export class PokemonService {
         return abilities;
     }
 
-  async searchPokemon(searchTerm: string): Promise<PokemonCard[]> {
-    try {
-      // Prova a cercare per nome o ID esatto
-      const response = await fetch(this.baseUrl + "/" + searchTerm.toLowerCase());
-      if (response.ok) {
-        const data = await response.json();
-        return [this.mapToPokemonCard(data)];
-      }
-    } catch (error) {
-      console.log('Ricerca esatta fallita, cerco per match parziale');
-    }
-    
-    // Se la ricerca esatta fallisce, cerca tutti i Pokemon e filtra
-    try {
-      const response = await fetch(this.baseUrl + "?limit=1025");
-      const data = await response.json();
-      
-      const filteredResults = data.results.filter((p: any) => {
-        const name = p.name.toLowerCase();
-        const id = p.url.split('/').filter((s: string) => s).pop();
-        return name.includes(searchTerm.toLowerCase()) || id?.includes(searchTerm);
-      });
-
-      // Limita a 20 risultati per performance
-      const limitedResults = filteredResults.slice(0, 20);
-      
-      const pokemonCards: PokemonCard[] = [];
-      for (const pokemon of limitedResults) {
-        const res = await fetch(pokemon.url);
-        const details = await res.json();
-        pokemonCards.push(this.mapToPokemonCard(details));
-      }
-
-      return pokemonCards.sort((a, b) => a.id - b.id);
-    } catch (error) {
-      console.error('Errore durante la ricerca:', error);
-      return [];
-    }
-  }
-
-
     async getPokemon(name: string): Promise<Pokemon> {
         const response = await fetch(this.baseUrl + "/" + name);
         const data = await response.json();
@@ -305,8 +286,8 @@ export class PokemonService {
             abilities: abilities,
             types: types,
             cryUrl: pokemon.cries.latest,
-            height: pokemon.height,
-            weight: pokemon.weight,
+            height: pokemon.height / 10,
+            weight: pokemon.weight / 10,
             spriteUrl: pokemon.sprites.other['home'].front_default,
             hp: pokemon.stats[0].base_stat,
             attack: pokemon.stats[1].base_stat,
@@ -332,8 +313,6 @@ export class PokemonService {
         return mappedAbilities;
     }
 
-    private http = inject(HttpClient);
-
     async getTypes(): Promise<Type[]> {
         const response = await firstValueFrom(
             this.http.get<{ results: { name: string; url: string }[] }>(this.typesUrl)
@@ -358,56 +337,5 @@ export class PokemonService {
         })
 
         return mappedTypes;
-    }
-    
-    async getPokemonByType(typeName: string): Promise<PokemonCard[]> {
-        try {
-            const url = `https://pokeapi.co/api/v2/type/${typeName}`;
-            const response = await fetch(url);
-            const data = await response.json();
-            
-            const pokemonList = data.pokemon;
-            const pokemonCards: PokemonCard[] = [];
-            
-            for (const entry of pokemonList) {
-                const pokemonUrl = entry.pokemon.url;
-                const pokemonId = parseInt(pokemonUrl.split('/').filter((s: string) => s).pop() || '0');
-                
-                if (pokemonId <= 1025) {
-                    const res = await fetch(pokemonUrl);
-                    const details = await res.json();
-                    pokemonCards.push(this.mapToPokemonCard(details));
-                }
-            }
-            
-            return pokemonCards.sort((a, b) => a.id - b.id);
-        } catch (error) {
-            console.error('Errore durante il recupero dei Pokémon per tipo:', error);
-            return [];
-        }
-    }
-
-    async getPokemonByMultipleTypes(typeNames: string[]): Promise<PokemonCard[]> {
-        try {
-            if (typeNames.length === 0) return [];
-            if (typeNames.length === 1) return this.getPokemonByType(typeNames[0]);
-            
-          
-            const typeLists = await Promise.all(
-                typeNames.map(typeName => this.getPokemonByType(typeName))
-            );
-            
-            const firstList = typeLists[0];
-            const intersection = firstList.filter(pokemon => {
-                return typeLists.every(list => 
-                    list.some(p => p.id === pokemon.id)
-                );
-            });
-            
-            return intersection.sort((a, b) => a.id - b.id);
-        } catch (error) {
-            console.error('Errore durante il recupero dei Pokémon per tipi multipli:', error);
-            return [];
-        }
     }
 }

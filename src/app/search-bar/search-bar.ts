@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, OnInit, OnDestroy, HostListener } from '@angular/core';
+import { Component, EventEmitter, Input, Output, OnInit, OnDestroy, HostListener, SimpleChanges } from '@angular/core';
 import { DivGlass } from "../div-glass/div-glass";
 import { MultiSelectModule } from "primeng/multiselect";
 import { FormsModule } from '@angular/forms';
@@ -12,8 +12,10 @@ import { Type } from '../models/type';
   styleUrl: './search-bar.css',
 })
 export class SearchBar {
-  @Input() allTypes: Type[] = [];
+  @Input() search: string = '';
   @Output() searchChange = new EventEmitter<string>();
+
+  @Input() allTypes: Type[] = [];
   @Output() typeFilterChange = new EventEmitter<string[]>();
   
   searchTerm: string = '';
@@ -25,6 +27,12 @@ export class SearchBar {
   onDocumentClick(event: MouseEvent) {
     if (this.isFilterOpen) {
       this.isFilterOpen = false;
+    }
+  }
+
+  ngOnChanges(changes: SimpleChanges) {
+    if (changes["search"]) {
+      this.searchTerm = this.search || "";
     }
   }
 
