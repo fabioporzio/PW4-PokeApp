@@ -5,10 +5,11 @@ import { DivGlass } from "../div-glass/div-glass";
 import { PokemonService } from '../services/pokemon-service';
 import { Dashboard } from "../dashboard/dashboard";
 import { Footer } from '../footer/footer';
+import { HamburgerMenu } from '../hamburger-menu/hamburger-menu';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, NavBar, DivGlass, Dashboard,Footer],
+  imports: [RouterLink, NavBar, DivGlass, Dashboard,Footer,HamburgerMenu],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })

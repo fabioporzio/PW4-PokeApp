@@ -1,6 +1,6 @@
 .dashboard-page {
   box-sizing: border-box;
-  width: 83.4rem;
+  width: 95.4rem;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -54,6 +54,11 @@
   height: 100%;
 }
 
+.chart-card:hover {
+  transform: scale(1.02);
+  transition: 0.3s ease-in-out;
+}
+
 .chart-card h3 {
   font-size: 1.3rem;
   font-weight: 600;
@@ -77,4 +82,75 @@
   text-align: center;
   font-size: 1.1rem;
   color: #e5e7eb;
+}
+
+@media (max-width: 480px) {
+  .dashboard-page {
+    width: 100%;
+    padding: 0 1rem 1.5rem;
+    margin-bottom: 1.5rem;
+    gap: 1rem;
+  }
+
+  .kpi-row {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0.9rem;
+  }
+
+  .kpi-row app-div-glass {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .kpi-card h2 {
+    font-size: 1.1rem;
+  }
+
+  .kpi-value {
+    font-size: 1.6rem;
+  }
+
+  /* Charts una sotto l’altra */
+  .charts-grid {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 1rem;
+  }
+
+  .charts-grid app-div-glass {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .chart-card h3 {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .chart {
+    min-height: 220px;
+  }
+}
+
+@media (max-width: 360px) {
+  .dashboard-page {
+    padding: 0 0.75rem 1.25rem;
+  }
+
+  .kpi-card h2 {
+    font-size: 1rem;
+  }
+
+  .kpi-value {
+    font-size: 1.4rem;
+  }
+
+  .chart-card h3 {
+    font-size: 0.95rem;
+  }
+
+  .chart {
+    min-height: 200px;
+  }
 }

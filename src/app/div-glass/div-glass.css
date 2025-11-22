@@ -174,7 +174,7 @@
   padding: 1.1rem 1.4rem;
   border-radius: 24px;
   cursor: default;
-  overflow: visible;
+  overflow: hidden;
   background: linear-gradient(90deg, rgba(9, 8, 8, 0.16) 11.98%, rgba(63, 139, 194, 0.16) 35.09%
 35.09%
 , rgba(46, 151, 227, 0.16) 60.54%, rgba(0, 149, 255, 0.16) 88.71%);
@@ -204,4 +204,101 @@
   background: linear-gradient(90deg, rgba(9, 8, 8, 0.16) 11.98%, rgba(63, 139, 194, 0.16) 35.09%
 35.09%
 , rgba(46, 151, 227, 0.16) 60.54%, rgba(0, 149, 255, 0.16) 88.71%);
+}
+
+/* DASHBOARD */
+@media (max-width: 480px) {
+  :host(app-div-glass.variant-dashboard) .glass-card {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    margin-bottom: 1.5rem;
+    border-radius: 20px;
+  }
+
+  :host(app-div-glass.variant-dashboard-kpi) .glass-card,
+  :host(app-div-glass.variant-dashboard-chart-lg) .glass-card,
+  :host(app-div-glass.variant-dashboard-chart-sm) .glass-card {
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    margin-top: 0.8rem;
+  }
+
+  :host(app-div-glass.variant-dashboard-kpi) .glass-card {
+    min-height: 95px;
+    max-width: 338px;
+    padding: 1rem 1.1rem;
+  }
+
+  :host(app-div-glass.variant-dashboard-chart-lg) .glass-card {
+    min-height: 230px;
+    max-width: 338px;
+    padding: 1rem 1.1rem 1.2rem;
+  }
+
+  :host(app-div-glass.variant-dashboard-chart-sm) .glass-card {
+    min-height: 210px;
+    max-width: 338px;
+    padding: 0.9rem 1.05rem 1.1rem;
+  }
+}
+
+@media (max-width: 360px) {
+  :host(app-div-glass.variant-dashboard) .glass-card {
+    margin-bottom: 1.25rem;
+    border-radius: 18px;
+  }
+
+  :host(app-div-glass.variant-dashboard-kpi) .glass-card {
+    min-height: 90px;
+    padding: 0.85rem 0.9rem;
+  }
+
+  :host(app-div-glass.variant-dashboard-chart-lg) .glass-card,
+  :host(app-div-glass.variant-dashboard-chart-sm) .glass-card {
+    padding: 0.85rem 0.9rem 1rem;
+    border-radius: 18px;
+  }
+}
+
+/* HOME */
+@media (max-width: 480px) {
+  :host(app-div-glass.variant-pokedex) .glass-card,
+  :host(app-div-glass.variant-types) .glass-card,
+  :host(app-div-glass.variant-moves) .glass-card,
+  :host(app-div-glass.variant-evolutions) .glass-card {
+    width: 100%;
+    height: auto;
+  }
+
+  :host(app-div-glass.variant-pokedex) .glass-card,
+  :host(app-div-glass.variant-evolutions) .glass-card {
+    min-height: 160px;
+    max-width: 324.8px;
+    margin: 0 auto;
+    font-size: 26px !important;
+  }
+
+  :host(app-div-glass.variant-types) .glass-card,
+  :host(app-div-glass.variant-moves) .glass-card {
+    min-height: 130px;
+    min-width: 330px;
+    font-size: 24px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  :host(app-div-glass.variant-pokedex) .glass-card,
+  :host(app-div-glass.variant-evolutions) .glass-card {
+    max-width: 100%;
+    min-height: 150px;
+    font-size: 22px !important;
+  }
+
+  :host(app-div-glass.variant-types) .glass-card,
+  :host(app-div-glass.variant-moves) .glass-card {
+    min-height: 120px;
+    font-size: 20px !important;
+  }
 }

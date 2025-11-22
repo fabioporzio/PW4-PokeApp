@@ -13,3 +13,13 @@ body {
 img {
   user-select: none;
 }
+
+@media (max-width: 480px) {
+  html,
+  body {
+    overflow-x: hidden !important;
+    max-width: 100%;
+    width: 100%;
+    position: relative;
+  }
+}

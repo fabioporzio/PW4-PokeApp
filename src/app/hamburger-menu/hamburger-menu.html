@@ -1,0 +1,54 @@
+<div class="hamburger-wrapper">
+  <button
+    type="button"
+    class="hamburger-btn"
+    (click)="toggleMenu()"
+    [class.is-open]="isOpen"
+    aria-label="Apri menu di navigazione"
+    [attr.aria-expanded]="isOpen"
+  >
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  @if (isOpen) {
+    <div
+      class="menu-backdrop"
+      (click)="closeMenu()"
+    ></div>
+  }
+
+  <nav class="mobile-menu" [class.open]="isOpen">
+
+    <ul class="menu-list">
+      <li>
+        <a
+          routerLink="/"
+          routerLinkActive="active"
+          (click)="closeMenu()"
+        >
+          Home
+        </a>
+      </li>
+      <li>
+        <a
+          routerLink="/pokedex"
+          routerLinkActive="active"
+          (click)="closeMenu()"
+        >
+          Pokedex
+        </a>
+      </li>
+      <li>
+        <a
+          routerLink="/types"
+          routerLinkActive="active"
+          (click)="closeMenu()"
+        >
+          Types
+        </a>
+      </li>
+    </ul>
+  </nav>
+</div>
