@@ -218,6 +218,11 @@ export class PokemonService {
                     evolutionSprite = "prism-scale";
                 }
 
+                if (evolutionDetails.held_item) {
+                    conditions.push("Level up holding " + evolutionDetails.held_item.name);
+                    evolutionSprite = evolutionDetails.held_item.name;
+                }
+
                 if (evolutionDetails.time_of_day === 'day') {
                     conditions.push("(day)");
                 }
