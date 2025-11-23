@@ -33,3 +33,9 @@
     flex-shrink: 0;
     text-decoration: none;
 }
+
+@media (max-width: 480px) {
+    .nav-container {
+        display: none;
+    }
+}
