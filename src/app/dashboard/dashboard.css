@@ -111,7 +111,6 @@
     font-size: 1.6rem;
   }
 
-  /* Charts una sotto l’altra */
   .charts-grid {
     flex-direction: column;
     flex-wrap: nowrap;
@@ -152,5 +151,43 @@
 
   .chart {
     min-height: 200px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .dashboard-page {
+    width: 100%;
+    padding: 0 1.5rem 2rem;
+    margin-bottom: 2rem;
+    gap: 1.5rem;
+    margin-top: 8.4rem
+  }
+
+  .kpi-row {
+    gap: 1.2rem;
+  }
+
+  .kpi-row app-div-glass {
+    flex: 1 1 calc(50% - 0.6rem);
+    min-width: 260px;
+  }
+
+  .charts-grid {
+    gap: 1.2rem;
+  }
+
+  .charts-grid app-div-glass {
+    flex: 1 1 calc(50% - 0.6rem);
+    min-width: 280px;
+  }
+
+  .chart {
+    min-height: 250px;
+  }
+}
+
+@media (max-width: 768px) and (min-width: 481px) {
+  .chart {
+    min-height: 230px;
   }
 }
