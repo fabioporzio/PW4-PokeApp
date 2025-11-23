@@ -8,10 +8,11 @@ import { InfiniteScrollDirective } from 'ngx-infinite-scroll';
 import { DivGlass } from "../div-glass/div-glass";
 import { SearchBar } from '../search-bar/search-bar';
 import { Type } from '../models/type';
+import { HamburgerMenu } from "../hamburger-menu/hamburger-menu";
 
 @Component({
   selector: 'app-pokedex',
-  imports: [CommonModule, RouterLink, NavBar, InfiniteScrollDirective, DivGlass, SearchBar],
+  imports: [CommonModule, RouterLink, NavBar, InfiniteScrollDirective, DivGlass, SearchBar, HamburgerMenu],
   templateUrl: './pokedex.html',
   styleUrl: './pokedex.css',
 })
