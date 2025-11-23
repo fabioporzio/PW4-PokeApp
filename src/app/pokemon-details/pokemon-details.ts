@@ -3,34 +3,54 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { PokemonService } from '../services/pokemon-service';
 import { Pokemon } from '../models/pokemon';
 import { NavBar } from '../nav-bar/nav-bar';
-import { EvolutionChainElement } from '../models/evolution-chain';
+import { EvolutionChain } from '../models/evolution-chain';
 import { Ability } from '../models/ability';
+import { DivGlass } from '../div-glass/div-glass';
 
 @Component({
   selector: 'app-pokemon-details',
-  imports: [NavBar, RouterLink],
+  imports: [NavBar, RouterLink, DivGlass],
   templateUrl: './pokemon-details.html',
   styleUrl: './pokemon-details.css',
 })
 export class PokemonDetails {
   private readonly route = inject(ActivatedRoute);
   private readonly pokemonService = inject(PokemonService)
-  
+
   pokemon: Partial<Pokemon> = {}
-  evolutionChain: EvolutionChainElement[] = []
+  evolutionChain: Partial<EvolutionChain> = {};
   moves: { [key: string]: Array<string> } = {};
   abilities: Ability[] = [];
   async ngOnInit() {
-    const pokemonName = this.route.snapshot.paramMap.get("name");
-    this.pokemon = await this.pokemonService.getPokemon(pokemonName!)
+    this.route.paramMap.subscribe(async params => {
+      const pokemonName = params.get("name");
 
-    this.evolutionChain = await this.pokemonService.getEvolutionChain(pokemonName!);
-    console.log(this.evolutionChain)
+      this.pokemon = await this.pokemonService.getPokemon(pokemonName!);
 
-    this.moves = await this.pokemonService.getPokemonMoves(pokemonName!);
-    console.log(this.moves);
+      this.evolutionChain = await this.pokemonService.getEvolutionChain(pokemonName!);
+      console.log(this.evolutionChain);
 
-    this.abilities = await this.pokemonService.getPokemonAbilities(pokemonName!)
-    console.log(this.abilities)
+      this.moves = await this.pokemonService.getPokemonMoves(pokemonName!);
+      console.log(this.moves);
+
+      this.abilities = await this.pokemonService.getPokemonAbilities(pokemonName!);
+      console.log(this.abilities);
+    });
+
   }
+
+  capitalizeFirstLetter(name: string): string {
+    if (!name) return '';
+    return name.charAt(0).toUpperCase() + name.slice(1);
+  }
+
+  capitalizeAndSplitDashedStrings(name: string): string {
+    if (!name) return '';
+
+    return name
+      .split(/[\s-]+/)
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(' ');
+  }
+
 }

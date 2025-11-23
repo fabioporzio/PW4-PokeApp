@@ -59,8 +59,8 @@
                     <div class="w-h-container">
                         <div class="w-container">
                             <div class="w-header">
-                            <img src="/materials/weight-icon.svg">
-                            <h4>{{pokemon.weight}} g</h4>
+                                <img src="/materials/weight-icon.svg">
+                                <h4>{{pokemon.weight}} g</h4>
                             </div>
                             <div class="w-text">
                                 <h4>Weight</h4>
@@ -83,4 +83,119 @@
             </div>
         </div>
     </div>
+
+    <section class="evolution-chain-section">
+        <h2>Evolution Chain</h2>
+        <div class="evolution-chain-container">
+            <div class="first-stage">
+                <a class="link" routerLink="/pokemon/{{ evolutionChain.firstStage?.pokemonCard?.name }}">
+                    <app-div-glass class="variant-pokemon-card">
+                        <div class="pokemon-sprite type-{{evolutionChain.firstStage?.pokemonCard?.types?.[0]?.name}}">
+                            <img src="{{ evolutionChain.firstStage?.pokemonCard?.spriteUrl }}"
+                                alt="{{ capitalizeFirstLetter(evolutionChain.firstStage?.pokemonCard?.name!) }}'s sprite.">
+                        </div>
+
+                        <div class="pokemon-data">
+                            <div class="pokemon-overview">
+                                <span class="pokemon-number">#{{ evolutionChain.firstStage?.pokemonCard?.id }}</span>
+                                <span class="pokemon-name">{{
+                                    capitalizeFirstLetter(evolutionChain.firstStage?.pokemonCard?.name!) }}</span>
+                            </div>
+                            <div class="pokemon-types">
+                                @for (type of evolutionChain.firstStage?.pokemonCard?.types; track $index) {
+                                <img class="pokemon-type" src="/materials/types-icons/{{ type.name }}.png"
+                                    alt=" {{capitalizeFirstLetter(type.name)}}'s icon.">
+                                }
+                            </div>
+                        </div>
+                    </app-div-glass>
+                </a>
+            </div>
+
+            @if (evolutionChain.secondStages?.length! > 0) {
+            <div class="second-stages">
+                @for (secondStage of evolutionChain.secondStages; track $index) {
+
+                <article class="evolution-details">
+                    <div class="evolution-method">
+                        <p>-></p>
+                        <img class="evolution-sprite" src="materials/pokemon-details/items-icons/{{secondStage.evolutionDetails?.evolutionSprite}}.png">
+                        @for (evolutionSpec of secondStage.evolutionDetails?.evolutionSpecs; track $index) {
+                            <p>{{capitalizeAndSplitDashedStrings(evolutionSpec)}}</p>
+                        }
+                    </div>
+
+
+                    <a class="link" routerLink="/pokemon/{{ secondStage.pokemonCard.name }}">
+                        <app-div-glass class="variant-pokemon-card">
+                            <div class="pokemon-sprite type-{{secondStage.pokemonCard.types[0].name}}">
+                                <img src="{{ secondStage.pokemonCard.spriteUrl }}"
+                                    alt="{{ capitalizeFirstLetter(secondStage.pokemonCard.name) }}'s sprite.">
+                            </div>
+
+                            <div class="pokemon-data">
+                                <div class="pokemon-overview">
+                                    <span class="pokemon-number">#{{ secondStage.pokemonCard.id }}</span>
+                                    <span class="pokemon-name">{{
+                                        capitalizeFirstLetter(secondStage.pokemonCard.name) }}</span>
+                                </div>
+                                <div class="pokemon-types">
+                                    @for (type of secondStage.pokemonCard.types; track $index) {
+                                    <img class="pokemon-type" src="/materials/types-icons/{{ type.name }}.png"
+                                        alt=" {{capitalizeFirstLetter(type.name)}}'s icon.">
+                                    }
+                                </div>
+                            </div>
+                        </app-div-glass>
+                    </a>
+                </article>
+
+                }
+            </div>
+            }
+
+            @if (evolutionChain.thirdStages?.length! > 0) {
+            <div class="second-stages">
+                @for (thirdStage of evolutionChain.thirdStages; track $index) {
+
+                <article class="evolution-details">
+                    <div class="evolution-method">
+                        <p>-></p>
+                        <img src="/materials/pokemon-details/items-icons/{{thirdStage.evolutionDetails?.evolutionSprite}}.png">
+                        @for (evolutionSpec of thirdStage.evolutionDetails?.evolutionSpecs; track $index) {
+                            <p>{{capitalizeAndSplitDashedStrings(evolutionSpec)}}</p>
+                        }
+                    </div>
+
+
+                    <a class="link" routerLink="/pokemon/{{ thirdStage.pokemonCard.name }}">
+                        <app-div-glass class="variant-pokemon-card">
+                            <div class="pokemon-sprite type-{{ thirdStage.pokemonCard.types[0].name }}">
+                                <img src="{{ thirdStage.pokemonCard.spriteUrl }}"
+                                    alt="{{ capitalizeFirstLetter(thirdStage.pokemonCard.name) }}'s sprite.">
+                            </div>
+
+                            <div class="pokemon-data">
+                                <div class="pokemon-overview">
+                                    <span class="pokemon-number">#{{ thirdStage.pokemonCard.id }}</span>
+                                    <span class="pokemon-name">{{
+                                        capitalizeFirstLetter(thirdStage.pokemonCard.name) }}</span>
+                                </div>
+                                <div class="pokemon-types">
+                                    @for (type of thirdStage.pokemonCard.types; track $index) {
+                                    <img class="pokemon-type" src="/materials/types-icons/{{ type.name }}.png"
+                                        alt=" {{capitalizeFirstLetter(type.name)}}'s icon.">
+                                    }
+                                </div>
+                            </div>
+                        </app-div-glass>
+                    </a>
+                </article>
+
+                }
+            </div>
+            }
+
+        </div>
+    </section>
 </div>

@@ -6,7 +6,7 @@ import { Ability } from '../models/ability';
 import { Type } from '../models/type';
 import { PokemonCard } from '../models/pokemonCard';
 import { firstValueFrom, Observable } from 'rxjs';
-import { EvolutionChainElement } from '../models/evolution-chain';
+import { EvolutionChain, EvolutionChainElement, EvolutionDetails } from '../models/evolution-chain';
 import { LevelMove } from '../models/move';
 
 
@@ -111,7 +111,7 @@ export class PokemonService {
         return colorsStats
     }
 
-    async getEvolutionChain(name: string): Promise<EvolutionChainElement[]> {
+    async getEvolutionChain(name: string): Promise<EvolutionChain> {
         const url = "https://pokeapi.co/api/v2/pokemon-species/" + name;
         const response = await fetch(url);
         const data = await response.json();
@@ -120,85 +120,181 @@ export class PokemonService {
         const evolutionReponse = await fetch(evolutionUrl);
         const evolutionData = await evolutionReponse.json();
 
-        const evolutionChain: EvolutionChainElement[] = [];
-
-        let stage = 1;
         const pokemonName = evolutionData.chain.species.name;
-        const evolutionMethod = null;
-        const evolutionMethodDetails = null;
+        const pokemonDetails = await fetch(this.baseUrl + "/" + pokemonName);
+        const pokemonDetailsJson = await pokemonDetails.json();
+        const pokemonCard: PokemonCard = this.mapToPokemonCard(pokemonDetailsJson);
         const evolutionElement: EvolutionChainElement = {
-            pokemonName: pokemonName,
-            evolutionMethod: evolutionMethod,
-            evolutionMethodDetails: evolutionMethodDetails,
-            stage: stage
+            pokemonCard: pokemonCard,
+            evolutionDetails: null,
         };
-        evolutionChain.push(evolutionElement);
 
-        stage += 1;
+        const evolutionChain: EvolutionChain = {
+            firstStage: evolutionElement,
+            secondStages: null,
+            thirdStages: null
+        }
+
         if (evolutionData.chain.evolves_to.length > 0) {
+            const secondStages: EvolutionChainElement[] = [];
             for (const evolution of evolutionData.chain.evolves_to) {
 
                 const pokemonName = evolution.species.name;
-                const evolutionMethod = evolution.evolution_details[0].trigger.name;
+                if (evolution.evolution_details[evolution.evolution_details.length - 1]) {
+                    const evolutionDetails = evolution.evolution_details[evolution.evolution_details.length - 1];
 
-                let evolutionMethodDetails: any = null;
-                switch (evolutionMethod) {
-                    case "level-up":
-                        evolutionMethodDetails = evolution.evolution_details[0].min_level;
-                        break;
-                    case "trade":
-                        evolutionMethodDetails = evolution.evolution_details[0].held_item.name;
-                        break;
-                    case "use-item":
-                        evolutionMethodDetails = evolution.evolution_details[0].item.name;
-                        break;
-                    default:
-                        evolutionMethodDetails = "Special";
+                    console.log(evolutionDetails)
+                    const evolutionMethodDetails: EvolutionDetails = this.getEvolutionDetails(evolutionDetails)
+
+                    console.log(this.baseUrl + "/" + pokemonName)
+                    const response = await fetch(this.baseUrl + "/" + pokemonName);
+                    const data = await response.json();
+
+                    const pokemonCard: PokemonCard = this.mapToPokemonCard(data);
+
+                    const evolutionElement: EvolutionChainElement = {
+                        pokemonCard: pokemonCard,
+                        evolutionDetails: evolutionMethodDetails,
+                    };
+                    secondStages.push(evolutionElement);
                 }
 
-                const evolutionElement: EvolutionChainElement = {
-                    pokemonName: pokemonName,
-                    evolutionMethod: evolutionMethod,
-                    evolutionMethodDetails: evolutionMethodDetails,
-                    stage: stage
-                };
-                evolutionChain.push(evolutionElement);
 
-                stage += 1;
                 if (evolutionData.chain.evolves_to[0].evolves_to.length > 0) {
+                    const thirdStages: EvolutionChainElement[] = [];
                     for (const evolution of evolutionData.chain.evolves_to[0].evolves_to) {
 
                         const pokemonName = evolution.species.name;
-                        const evolutionMethod = evolution.evolution_details[0].trigger.name;
+                        if (evolution.evolution_details[evolution.evolution_details.length - 1]) {
+                            const evolutionDetails = evolution.evolution_details[evolution.evolution_details.length - 1];
+                            console.log(evolutionDetails)
 
-                        let evolutionMethodDetails: any = null;
-                        switch (evolutionMethod) {
-                            case "level-up":
-                                evolutionMethodDetails = evolution.evolution_details[0].min_level;
-                                break;
-                            case "trade":
-                                evolutionMethodDetails = evolution.evolution_details[0].held_item.name;
-                                break;
-                            case "use-item":
-                                evolutionMethodDetails = evolution.evolution_details[0].item.name;
-                                break;
-                            default:
-                                evolutionMethodDetails = "Special";
+                            let evolutionMethodDetails: EvolutionDetails = this.getEvolutionDetails(evolutionDetails)
+
+                            const response = await fetch(this.baseUrl + "/" + pokemonName);
+                            const data = await response.json();
+
+                            const pokemonCard: PokemonCard = this.mapToPokemonCard(data);
+
+                            const evolutionElement: EvolutionChainElement = {
+                                pokemonCard: pokemonCard,
+                                evolutionDetails: evolutionMethodDetails
+                            };
+                            thirdStages.push(evolutionElement);
                         }
 
-                        const evolutionElement: EvolutionChainElement = {
-                            pokemonName: pokemonName,
-                            evolutionMethod: evolutionMethod,
-                            evolutionMethodDetails: evolutionMethodDetails,
-                            stage: stage
-                        };
-                        evolutionChain.push(evolutionElement);
                     }
+                    evolutionChain.thirdStages = thirdStages;
                 }
             }
+            evolutionChain.secondStages = secondStages;
         }
 
         return evolutionChain;
+    }
+
+    getEvolutionDetails(evolutionDetails: any): EvolutionDetails {
+        let conditions: string[] = [];
+        let evolutionSprite = null;
+        switch (evolutionDetails.trigger.name) {
+            case "level-up":
+                if (evolutionDetails.min_level) {
+                    conditions.push("Level " + evolutionDetails.min_level);
+                    evolutionSprite = "rare-candy";
+                }
+
+                if (evolutionDetails.min_happiness) {
+                    conditions.push("Friendship");
+                    evolutionSprite = "soothe-bell";
+                }
+
+                if (evolutionDetails.min_affection) {
+                    conditions.push("Friendship");
+                    evolutionSprite = "soothe-bell";
+                }
+
+                if (evolutionDetails.min_beauty) {
+                    conditions.push("Beauty");
+                    evolutionSprite = "prism-scale";
+                }
+
+                if (evolutionDetails.time_of_day === 'day') {
+                    conditions.push("(day)");
+                }
+
+                if (evolutionDetails.time_of_day === 'night') {
+                    conditions.push(`(night)`);
+                }
+
+                if (evolutionDetails.needs_overworld_rain) {
+                    conditions.push("(during rain)");
+                }
+
+                if (evolutionDetails.party_type) {
+                    conditions.push("(" + evolutionDetails.party_type.name + " type Pokemon in party)");
+                }
+
+                if (evolutionDetails.party_species) {
+                    conditions.push("(with" + evolutionDetails.party_species.name + " in party)");
+                }
+
+                if (evolutionDetails.known_move) {
+                    conditions.push("(after " + evolutionDetails.known_move.name + " learned)");
+                }
+
+                if (evolutionDetails.known_move_type) {
+                    conditions.push("(after " + evolutionDetails.known_move_type.name + " type move learned)");
+                }
+
+                if (evolutionDetails.relative_physical_stats === 1) {
+                    conditions.push("(Attack > Defense)");
+                }
+
+                if (evolutionDetails.relative_physical_stats === 0) {
+                    conditions.push("(Attack = Defense)");
+                }
+
+                if (evolutionDetails.relative_physical_stats === -1) {
+                    conditions.push("(Attack < Defense)");
+                }
+
+                if (evolutionDetails.turn_upside_down) {
+                    conditions.push("(holding console upside down)");
+                }
+
+                if (conditions.length === 0) {
+                    conditions.push("Level Up");
+                }
+                break;
+            case "trade":
+                if (evolutionDetails.held_item) {
+                    conditions.push("Trade holding " + evolutionDetails.held_item.name);
+                    evolutionSprite = evolutionDetails.held_item.name;
+                }
+                else if (evolutionDetails.trade_species) {
+                    conditions.push("Trade with " + evolutionDetails.trade_species.name);
+                    evolutionSprite = "trade";
+                }
+                else {
+                    conditions.push("Trade");
+                    evolutionSprite = "trade";
+                }
+                break;
+            case "use-item":
+                conditions.push("Use " + evolutionDetails.item.name);
+                evolutionSprite = evolutionDetails.item.name;
+                break;
+            default:
+                conditions.push("Unknown");
+
+        }
+
+        const result: EvolutionDetails = {
+            evolutionSpecs: conditions,
+            evolutionSprite: evolutionSprite
+        }
+
+        return result
     }
 
     async getPokemonMoves(name: string): Promise<{ [key: string]: Array<string> }> {
