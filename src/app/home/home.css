@@ -191,8 +191,189 @@
     padding:40px;
 }
 
-/* HOME */
+@media (max-width: 1024px) and (min-width: 481px) {
+  .navbar {
+    display: none;
+  }
+
+  .hamburger-menu {
+    display: block;
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 1100;
+  }
+
+  .home-container {
+    position: relative;
+    width: 100%;
+    height: 460px;
+    padding: 1.5rem 2rem 0;
+    overflow: visible;
+    z-index: 0;
+  }
+
+  .charizard-hero {
+    width: 820px;
+    height: auto;
+    position: relative;
+    top: -18%;
+    left: 50%;
+    transform: translateX(-50%);
+    object-fit: cover;
+  }
+
+  .ellipse-30 {
+    position: absolute;
+    width: 340px;
+    height: 320px;
+    left: 50%;
+    top: 260px;
+    transform: translateX(-50%);
+  }
+
+  .pokeball {
+    position: absolute;
+    width: 540px;
+    height: 456px;
+    left: 50%;
+    top: 290px;
+    transform: translateX(-50%) rotate(-14.533deg);
+  }
+
+  .group {
+    position: absolute;
+    width: 88%;
+    height: 88%;
+    inset: 6%;
+    overflow: hidden;
+  }
+
+  .ash-hero {
+    position: absolute;
+    width: 480px;
+    height: auto;
+    left: 50%;
+    top: 295px;
+    transform: translateX(-50%);
+    object-fit: cover;
+  }
+
+  .home-content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: 0 2rem 2.5rem;
+    margin-top: -90px;
+  }
+
+  .left-side {
+    display: none;
+  }
+
+  .right-side {
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+    margin-top: 18.8rem;
+  }
+
+  .pokedex-container {
+    position: relative;
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+    height: auto;
+  }
+
+  .pokedex-img {
+    width: 150px;
+    height: 150px;
+    top: -1.6rem;
+    left: 65%;
+  }
+
+  .double-container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 1rem;
+    width: 100%;
+    max-width: 538.4px;
+    margin: 0 auto;
+  }
+
+  .double-container-left,
+  .double-container-right {
+    width: 50%;
+    display: flex;
+  }
+
+  .types-container,
+  .moves-container {
+    position: relative;
+    width: 100%;
+    height: auto;
+  }
+
+  .types-img {
+    top: -4.8rem;
+    left: -20px;
+  }
+
+  .moves-img {
+    width: 130px;
+    height: 130px;
+    top: 24px;
+    left: 60%;
+    transform: translateX(-50%);
+  }
+
+  .evo-container {
+    width: 100%;
+    max-width: 540px;
+    margin: 0.75rem auto 0;
+    height: auto;
+  }
+
+  .evo-img {
+    top: -52px;
+    left: -40px;
+    height: 210px;
+  }
+
+  .dash-container{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding-inline: 2rem;
+    margin-top: -28.4rem;
+  }
+
+  .frame-dash{
+    width: 100%;
+    max-width: 620px;
+    height: auto;
+    min-height: 8.5rem;
+    padding: 1.3rem 1.7rem;
+    border-radius: 22px;
+  }
+}
+
 @media (max-width: 480px) {
+  html,
+  body {
+    overflow-x: hidden !important;
+    max-width: 100%;
+    width: 100%;
+    position: relative;
+  }
 
   .navbar {
     display: none;
@@ -206,7 +387,17 @@
     z-index: 1100;
   }
 
+  .home-container {
+    position: static;
+    width: 100%;
+    height: auto;
+    padding: 1rem 1.5rem 0;
+    z-index: 0;
+    overflow: visible;
+  }
+
   .ellipse-30 {
+    position: absolute;
     width: 300px;
     height: 272px;
     left: 24px;
@@ -214,6 +405,7 @@
   }
 
   .pokeball {
+    position: absolute;
     width: 540px;
     height: 456px;
     left: -28px;
@@ -232,32 +424,32 @@
   }
 
   .ash-hero {
+    position: absolute;
     width: 424px;
     height: 334px;
     left: -20%;
-    top: 9.9%;
+    top: 10.8%;
   }
 
   .charizard-hero {
+    position: relative;
     height: 566px;
     width: 608px;
-    top: -20%;
-    left: -58%;
-    position: relative;
+    top: -44%;
+    left: -50%;
     object-fit: cover;
   }
 
-  .home-container {
-    position: static;
-    height: auto;
-    padding: 1rem 1.5rem;
-  }
-
   .home-content {
+    position: relative;
+    z-index: 10;
+    display: flex;
     flex-direction: column;
     align-items: stretch;
     justify-content: flex-start;
     height: auto;
+    padding: 0 1.5rem 2rem;
+    margin-top: -1.4rem;
   }
 
   .left-side {
@@ -271,8 +463,6 @@
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: stretch;
-    gap: 2rem;
-    margin-top: -1.4rem;
   }
 
   .double-container,
@@ -321,36 +511,14 @@
   }
 
   .moves-img {
-    width: 124px;
-    height: 124px;
-    top: 24px;
-    left: 13.8rem;
-  }
-}
-
-@media (max-width: 360px) {
-  .home-content {
-    padding: 0 1rem 1.25rem;
+    width: 84px;
+    height: 84px;
+    top: -3rem;
+    left: 5.4rem;
   }
 
-  .right-side {
-    gap: 0.8rem;
-  }
-
-  .evo-container {
-    max-width: 100%;
-  }
-
-  .types-container,
-  .moves-container {
-    flex: 0 0 calc(50% - 0.4rem);
-    max-width: calc(50% - 0.4rem);
-  }
-}
-/* DASHBOARD */
-
-@media (max-width: 480px) {
-  .dash-container {
+  /* DASH */
+  .dash-container{
     width: 100%;
     display: flex;
     justify-content: center;
@@ -358,7 +526,7 @@
     margin-top: 2rem;
   }
 
-  .frame-dash {
+  .frame-dash{
     width: 100%;
     max-width: 480px;
     height: auto;
@@ -369,15 +537,110 @@
 }
 
 @media (max-width: 360px) {
-  .dash-container {
+  .home-content {
+    padding: 0 1rem 1.5rem;
+  }
+
+  .right-side {
+    gap: 1rem;
+  }
+
+  .pokedex-container,
+  .types-container,
+  .moves-container,
+  .evo-container {
+    max-width: 100%;
+  }
+
+  .double-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.84rem;
+    padding-right: 18rem;
+  }
+
+  .types-container,
+  .moves-container {
+    max-width: 100%;
+    margin-top: 0.5rem;
+  }
+
+  .dash-container{
     padding-inline: 0.75rem;
     margin-top: 1.5rem;
   }
 
-  .frame-dash {
+  .frame-dash{
     max-width: 100%;
     min-height: 7.5rem;
     padding: 1rem 1.1rem;
     border-radius: 20px;
+  }
+  .types-img{
+    top: -5.4rem;
+    left: -19%;
+  }
+  .moves-img{
+    width: 124px;
+    height: 124px;
+    top: 0rem;
+    left: 12.4rem;
+  }
+}
+
+
+@media (max-width: 1024px) and (min-width: 769px) {
+  .dash-container {
+    margin-top: -35.4rem;
+  }
+}
+@media (max-width: 768px) and (min-width: 713px) {
+  .dash-container {
+    margin-top: -17.4rem;
+  }
+}
+
+@media (max-width: 712px) and (min-width: 601px) {
+  .dash-container {
+    margin-top: -24.4rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .dash-container {
+    margin-top: -8.4rem;
+  }
+}
+
+@media (max-width: 800px) {
+  .charizard-hero {
+    top: 0%;
+    left: 50%;
+  }
+}
+
+@media (max-width: 414px) and (min-width: 401px) {
+  .charizard-hero {
+    left: -44%;
+  }
+}
+
+@media (max-width: 400px) and (min-width: 385px) {
+  .charizard-hero {
+    left: -34%;
+  }
+}
+
+@media (max-width: 384px) {
+  .charizard-hero {
+    left: -30%;
+  }
+}
+
+@media (max-width: 414px) {
+  .ash-hero {
+    margin-top: -0.84rem;
   }
 }

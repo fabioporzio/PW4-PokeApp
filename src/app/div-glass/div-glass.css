@@ -206,7 +206,61 @@
 , rgba(46, 151, 227, 0.16) 60.54%, rgba(0, 149, 255, 0.16) 88.71%);
 }
 
-/* DASHBOARD */
+/* TABLET + LAPTOP PICCOLI (769–1200px) */
+@media (max-width: 1200px) and (min-width: 769px) {
+  :host(app-div-glass.variant-dashboard) .glass-card {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    margin-bottom: 2rem;
+    border-radius: 24px;
+  }
+
+  :host(app-div-glass.variant-dashboard-chart-lg) .glass-card {
+    min-height: 260px;
+  }
+
+  :host(app-div-glass.variant-dashboard-chart-sm) .glass-card {
+    min-height: 220px;
+  }
+}
+
+/* TABLET + SMARTPHONE GRANDI (481–768px) */
+@media (max-width: 768px) and (min-width: 481px) {
+  :host(app-div-glass.variant-dashboard) .glass-card {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    margin-bottom: 2rem;
+    border-radius: 22px;
+  }
+
+  :host(app-div-glass.variant-dashboard-kpi) .glass-card,
+  :host(app-div-glass.variant-dashboard-chart-lg) .glass-card,
+  :host(app-div-glass.variant-dashboard-chart-sm) .glass-card {
+    width: 100%;
+    height: auto;
+    border-radius: 22px;
+    margin-top: 0.8rem;
+  }
+
+  :host(app-div-glass.variant-dashboard-kpi) .glass-card {
+    min-height: 100px;
+    padding: 1rem 1.25rem;
+  }
+
+  :host(app-div-glass.variant-dashboard-chart-lg) .glass-card {
+    min-height: 240px;
+    padding: 1.1rem 1.3rem 1.3rem;
+  }
+
+  :host(app-div-glass.variant-dashboard-chart-sm) .glass-card {
+    min-height: 220px;
+    padding: 1rem 1.2rem 1.2rem;
+  }
+}
+
+/* SMARTPHONE (<=480px) */
 @media (max-width: 480px) {
   :host(app-div-glass.variant-dashboard) .glass-card {
     width: 100%;
@@ -244,6 +298,7 @@
   }
 }
 
+/* SMARTPHONE PICCOLI (<=360px) */
 @media (max-width: 360px) {
   :host(app-div-glass.variant-dashboard) .glass-card {
     margin-bottom: 1.25rem;
@@ -262,7 +317,45 @@
   }
 }
 
-/* HOME */
+@media (max-width: 1200px) and (min-width: 769px) {
+  :host(app-div-glass.variant-pokedex) .glass-card,
+  :host(app-div-glass.variant-evolutions) .glass-card {
+    width: 100%;
+    max-width: 520px;
+    height: 190px;
+    font-size: 30px !important;
+    margin: 0 auto;
+  }
+
+  :host(app-div-glass.variant-types) .glass-card,
+  :host(app-div-glass.variant-moves) .glass-card {
+    width: 100%;
+    max-width: 260px;
+    height: 140px;
+    font-size: 28px !important;
+  }
+}
+
+@media (max-width: 768px) and (min-width: 481px) {
+  :host(app-div-glass.variant-pokedex) .glass-card,
+  :host(app-div-glass.variant-evolutions) .glass-card {
+    width: 100%;
+    max-width: 540px;
+    height: auto;
+    min-height: 180px;
+    margin: 0 auto;
+    font-size: 28px !important;
+  }
+
+  :host(app-div-glass.variant-types) .glass-card,
+  :host(app-div-glass.variant-moves) .glass-card {
+    width: 100%;
+    height: auto;
+    min-height: 140px;
+    font-size: 26px !important;
+  }
+}
+
 @media (max-width: 480px) {
   :host(app-div-glass.variant-pokedex) .glass-card,
   :host(app-div-glass.variant-types) .glass-card,
@@ -283,7 +376,8 @@
   :host(app-div-glass.variant-types) .glass-card,
   :host(app-div-glass.variant-moves) .glass-card {
     min-height: 130px;
-    min-width: 330px;
+    max-width: 330px;
+    margin: 0 auto;
     font-size: 24px !important;
   }
 }
@@ -299,6 +393,50 @@
   :host(app-div-glass.variant-types) .glass-card,
   :host(app-div-glass.variant-moves) .glass-card {
     min-height: 120px;
+    max-width: 100%;
     font-size: 20px !important;
+  }
+}
+
+@media (max-width: 1200px) and (min-width: 769px) {
+  :host(app-div-glass.variant-pokemon-card) .glass-card {
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+    min-height: 230px;
+    margin-right: 18px;
+    margin-left: 18px;
+    margin-bottom: 24px;
+  }
+}
+
+@media (max-width: 768px) and (min-width: 481px) {
+  :host(app-div-glass.variant-pokemon-card) .glass-card {
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+    min-height: 220px;
+    margin-right: 12px;
+    margin-left: 12px;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  :host(app-div-glass.variant-pokemon-card) .glass-card {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    min-height: 220px;
+    margin: 0 auto 18px;
+  }
+}
+
+@media (max-width: 360px) {
+  :host(app-div-glass.variant-pokemon-card) .glass-card {
+    max-width: 100%;
+    min-height: 210px;
+    margin-left: 0;
+    margin-right: 0;
   }
 }
