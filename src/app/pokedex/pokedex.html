@@ -13,12 +13,8 @@
     <main>
         <div class="infinite-scroll" infiniteScroll [infiniteScrollDistance]="0.5" [infiniteScrollThrottle]="300"
             (scrolled)="loadMorePokemonCards()">
-            <app-search-bar class="search-bar"
-                [search]="searchedValue"
-                (searchChange)="onSearchChange($event)"
-                [allTypes]="allTypes"
-                (typeFilterChange)="onTypeFilterChange($event)"
-            >
+            <app-search-bar class="search-bar" [search]="searchedValue" (searchChange)="onSearchChange($event)"
+                [allTypes]="allTypes" (typeFilterChange)="onTypeFilterChange($event)">
             </app-search-bar>
 
             <section class="pokemon-list">
@@ -46,12 +42,17 @@
                 </a>
                 } @empty {
                 <div class="no-results">
-                    
-                        <h2>Nessun Pokémon trovato...</h2>
-                    
+
+                    <h2>Nessun Pokémon trovato...</h2>
+
                 </div>
                 }
             </section>
         </div>
     </main>
+    @if (showScrollTop) {
+    <app-div-glass class="scroll-top-btn variant-scroll-top" (click)="scrollToTop()">
+        <img src="/materials/height-icon.svg" alt="Scroll to top">
+    </app-div-glass>
+    }
 </div>
