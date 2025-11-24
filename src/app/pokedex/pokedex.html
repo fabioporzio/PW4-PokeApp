@@ -18,6 +18,7 @@
                 (searchChange)="onSearchChange($event)"
                 [allTypes]="allTypes"
                 (typeFilterChange)="onTypeFilterChange($event)"
+                (abilityFilterChange)="onAbilityFilterChange($event)"
             >
             </app-search-bar>
 
@@ -47,7 +48,7 @@
                 } @empty {
                 <div class="no-results">
                     
-                        <h2>Nessun Pokémon trovato...</h2>
+                        <h2>No Pokémon found...</h2>
                     
                 </div>
                 }
