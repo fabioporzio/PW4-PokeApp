@@ -43,12 +43,12 @@
             </div>
             <div class="right">
                 <div class="header-det">
-                    <h1 class="poke-name">{{pokemon.name}}</h1>
+                    <h1 class="poke-name">{{capitalizeFirstLetter(pokemon.name)}}</h1>
                     <div class="poke-type-container">
                         @for (type of pokemon.types; track $index) {
-                        <div class="container{{$index}}">
+                        <div class="container{{$index}} type-{{type.name}}2">
                             <img class="pokemon-type" id="poke-icon{{$index}}"
-                                src="/materials/types-icons/{{ type.name }}.png">
+                                src="/materials/types-icons/{{ type.name }}.svg">
                             <h4 id="type-text{{$index}}">{{type.name}}</h4>
                         </div>
                         }
