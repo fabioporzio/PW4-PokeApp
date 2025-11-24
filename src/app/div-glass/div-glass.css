@@ -206,17 +206,6 @@
 , rgba(46, 151, 227, 0.16) 60.54%, rgba(0, 149, 255, 0.16) 88.71%);
 }
 
-:host(app-div-glass.variant-scroll-top) .glass-card {
-  height: 48px;
-  width: 48px;
-  border-radius: 24px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: rgba(0, 0, 0, 0.75) !important;
-
-}
-
 /* TABLET + LAPTOP PICCOLI (769–1200px) */
 @media (max-width: 1200px) and (min-width: 769px) {
   :host(app-div-glass.variant-dashboard) .glass-card {
@@ -372,22 +361,20 @@
   :host(app-div-glass.variant-types) .glass-card,
   :host(app-div-glass.variant-moves) .glass-card,
   :host(app-div-glass.variant-evolutions) .glass-card {
-    width: 100%;
     height: auto;
   }
 
   :host(app-div-glass.variant-pokedex) .glass-card,
   :host(app-div-glass.variant-evolutions) .glass-card {
     min-height: 160px;
-    max-width: 324.8px;
-    margin: 0 auto;
+    max-width: 354px;
     font-size: 26px !important;
   }
 
   :host(app-div-glass.variant-types) .glass-card,
   :host(app-div-glass.variant-moves) .glass-card {
     min-height: 130px;
-    max-width: 330px;
+    width: 354px;
     margin: 0 auto;
     font-size: 24px !important;
   }
@@ -452,44 +439,17 @@
   }
 }
 
-@media (max-width: 768px) {
-  :host(app-div-glass.variant-searchbar) .glass-card {
-    width: 480px;
-  }
-}
 
-@media (max-width: 640px) {
+@media (max-width: 475px) {
   :host(app-div-glass.variant-searchbar) .glass-card {
-    width: 440px;
-  }
-}
-
-@media (max-width: 576px) {
-  :host(app-div-glass.variant-searchbar) .glass-card {
-    width: 420px;
-  }
-}
-
-@media (max-width: 480px) {
-  :host(app-div-glass.variant-searchbar) .glass-card {
-    width: 400px;
-  }
-}
-
-@media (max-width: 432px) {
-  :host(app-div-glass.variant-searchbar) .glass-card {
-    width: 340px;
+    width: 22rem;
+    left: 0rem;
   }
 }
 
 @media (max-width: 360px) {
   :host(app-div-glass.variant-searchbar) .glass-card {
-    width: 320px;
-  }
-}
-
-@media (max-width: 320px) {
-  :host(app-div-glass.variant-searchbar) .glass-card {
-    width: 260px;
+    width: 20.4rem;
+    left: -9.4rem;
   }
 }
