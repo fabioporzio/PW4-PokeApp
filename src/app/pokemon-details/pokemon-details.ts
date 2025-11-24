@@ -54,7 +54,8 @@ export class PokemonDetails {
       .join(' ');
   }
 
-  cleanEnrichedText(flavorText: string) {
+  cleanEnrichedText(flavorText: string | undefined) {
+    if (!flavorText) return "";
     const clean: string = flavorText
       .replace("\n", " ")
       .replace("\f", " ")

@@ -7,7 +7,7 @@ import { Type } from '../models/type';
 import { PokemonCard } from '../models/pokemonCard';
 import { firstValueFrom, Observable } from 'rxjs';
 import { EvolutionChain, EvolutionChainElement, EvolutionDetails } from '../models/evolution-chain';
-import { LevelMove } from '../models/move';
+import { Move } from '../models/move';
 
 
 @Injectable({
@@ -143,10 +143,8 @@ export class PokemonService {
                 if (evolution.evolution_details[evolution.evolution_details.length - 1]) {
                     const evolutionDetails = evolution.evolution_details[evolution.evolution_details.length - 1];
 
-                    console.log(evolutionDetails)
                     const evolutionMethodDetails: EvolutionDetails = this.getEvolutionDetails(evolutionDetails)
 
-                    console.log(this.baseUrl + "/" + pokemonName)
                     const response = await fetch(this.baseUrl + "/" + pokemonName);
                     const data = await response.json();
 
@@ -306,25 +304,59 @@ export class PokemonService {
         const response = await fetch(this.baseUrl + "/" + name);
         const data = await response.json();
 
-        const eggMoves: Array<string> = [];
-        const levelMoves: Array<LevelMove> = [];
-        const machineMoves: Array<string> = [];
+        const eggMoves: Move[] = [];
+        const levelMoves: Move[] = [];
+        const machineMoves: Move[] = [];
 
         for (const move of data.moves) {
-            if (move.version_group_details[move.version_group_details.length - 1].version_group.name === "scarlet-violet") {
+            if (move.version_group_details[move.version_group_details.length - 1]) {
+                
                 if (move.version_group_details[move.version_group_details.length - 1].move_learn_method.name === "machine") {
-                    machineMoves.push(move.move.name);
+                    const moveResponse = await fetch(move.move.url);
+                    const moveData = await moveResponse.json();
+
+                    const machineMove: Move = {
+                        name: move.move.name,
+                        learnedAt: null,
+                        power: moveData.power,
+                        accuracy: moveData.accuracy,
+                        category: moveData.damage_class.name,
+                        type: moveData.type.name
+
+                    }
+                    machineMoves.push(machineMove);
                 }
                 else if (move.version_group_details[move.version_group_details.length - 1].move_learn_method.name === "egg") {
-                    eggMoves.push(move.move.name)
+                    const moveResponse = await fetch(move.move.url);
+                    const moveData = await moveResponse.json();
+
+                    const eggMove: Move = {
+                        name: move.move.name,
+                        learnedAt: null,
+                        power: moveData.power,
+                        accuracy: moveData.accuracy,
+                        category: moveData.damage_class.name,
+                        type: moveData.type.name
+
+                    }
+                    eggMoves.push(eggMove);
                 }
                 else {
                     const learnedAt = move.version_group_details[move.version_group_details.length - 1].level_learned_at;
-                    const moveName = move.move.name;
-                    levelMoves.push({
-                        name: moveName,
-                        learnedAt: learnedAt
-                    })
+                    const moveResponse = await fetch(move.move.url);
+                    const moveData = await moveResponse.json();
+
+                    const levelMove: Move = {
+                        name: move.move.name,
+                        learnedAt: learnedAt,
+                        power: moveData.power,
+                        accuracy: moveData.accuracy,
+                        category: moveData.damage_class.name,
+                        type: moveData.type.name
+
+                    }
+
+                    levelMoves.push(levelMove);
                 }
             }
             else {
