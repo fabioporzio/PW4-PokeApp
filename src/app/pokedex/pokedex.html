@@ -22,37 +22,44 @@
             >
             </app-search-bar>
 
-            <section class="pokemon-list">
-                @for (pokemon of displayedPokemonCards; track $index) {
-                <a class="link" routerLink="/pokemon/{{ pokemon.name }}">
-                    <app-div-glass class="variant-pokemon-card">
-                        <div class="pokemon-sprite type-{{pokemon.types[0].name}}">
-                            <img src="{{ pokemon.spriteUrl }}"
-                                alt="{{ capitalizeFirstLetter(pokemon.name) }}'s sprite.">
-                        </div>
-
-                        <div class="pokemon-data">
-                            <div class="pokemon-overview">
-                                <span class="pokemon-number">#{{ pokemon.id }}</span>
-                                <span class="pokemon-name">{{ capitalizeFirstLetter(pokemon.name) }}</span>
-                            </div>
-                            <div class="pokemon-types">
-                                @for (type of pokemon.types; track $index) {
-                                <img class="pokemon-type" src="/materials/types-icons/{{ type.name }}.png"
-                                    alt=" {{capitalizeFirstLetter(type.name)}}'s icon.">
-                                }
-                            </div>
-                        </div>
-                    </app-div-glass>
-                </a>
-                } @empty {
-                <div class="no-results">
-                    
-                        <h2>No Pokémon found...</h2>
-                    
+            @if (isLoading) {
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                    <p>Loading Pokémon...</p>
                 </div>
-                }
-            </section>
+            } @else {
+                <section class="pokemon-list">
+                    @for (pokemon of displayedPokemonCards; track $index) {
+                    <a class="link" routerLink="/pokemon/{{ pokemon.name }}">
+                        <app-div-glass class="variant-pokemon-card">
+                            <div class="pokemon-sprite type-{{pokemon.types[0].name}}">
+                                <img src="{{ pokemon.spriteUrl }}"
+                                    alt="{{ capitalizeFirstLetter(pokemon.name) }}'s sprite.">
+                            </div>
+
+                            <div class="pokemon-data">
+                                <div class="pokemon-overview">
+                                    <span class="pokemon-number">#{{ pokemon.id }}</span>
+                                    <span class="pokemon-name">{{ capitalizeFirstLetter(pokemon.name) }}</span>
+                                </div>
+                                <div class="pokemon-types">
+                                    @for (type of pokemon.types; track $index) {
+                                    <img class="pokemon-type" src="/materials/types-icons/{{ type.name }}.png"
+                                        alt=" {{capitalizeFirstLetter(type.name)}}'s icon.">
+                                    }
+                                </div>
+                            </div>
+                        </app-div-glass>
+                    </a>
+                    } @empty {
+                    <div class="no-results">
+                        
+                            <h2>No Pokémon found...</h2>
+                        
+                    </div>
+                    }
+                </section>
+            }
         </div>
     </main>
     @if (showScrollTop) {

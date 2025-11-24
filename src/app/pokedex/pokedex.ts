@@ -30,6 +30,7 @@ export class Pokedex {
   loadedPokemonCards: PokemonCard[] = [];
   isSearching: boolean = false;
   isFiltering: boolean = false;
+  isLoading: boolean = false;
   searchedValue: string = "";
   allTypes: Type[] = [];
 
@@ -89,12 +90,14 @@ export class Pokedex {
   }
 
   async displayInitialPokemons() {
+    this.isLoading = true;
     this.loadedPokemonCards = await this.pokemonService.getPokemonCards(this.initialOffset, this.initialLimit);
     this.loadedPokemonCards = this.loadedPokemonCards.sort((a, b) => a.id - b.id)
     this.loadedPokemonCards = [...this.loadedPokemonCards];
     this.offset = this.initialOffset;
     this.displayedPokemonCards = this.loadedPokemonCards;
     console.log(this.displayedPokemonCards);
+    this.isLoading = false;
   }
 
   capitalizeFirstLetter(name: string): string {
@@ -243,14 +246,17 @@ export class Pokedex {
   async onAbilityFilterChange(abilityName: string) {
     if (abilityName) {
       this.isFiltering = true;
+      this.isLoading = true;
       this.displayedPokemonCards = [];
       
       const pokemonByAbility = await this.pokemonService.getPokemonByAbility(abilityName);
       this.displayedPokemonCards = pokemonByAbility.sort((a, b) => a.id - b.id);
       
       console.log(`Showing ${this.displayedPokemonCards.length} Pokémon with ability ${abilityName}`);
+      this.isLoading = false;
     } else {
       this.isFiltering = false;
+      this.isLoading = true;
       this.offset = this.initialOffset;
       this.displayedPokemonCards = [];
       this.loadedPokemonCards = [];
@@ -258,6 +264,7 @@ export class Pokedex {
       const initialCards = await this.pokemonService.getPokemonCards(this.offset, this.limit);
       this.loadedPokemonCards = initialCards.sort((a, b) => a.id - b.id);
       this.displayedPokemonCards = [...this.loadedPokemonCards];
+      this.isLoading = false;
     }
   }
 
