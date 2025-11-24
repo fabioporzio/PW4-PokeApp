@@ -440,3 +440,18 @@
     margin-right: 0;
   }
 }
+
+
+@media (max-width: 475px) {
+  :host(app-div-glass.variant-searchbar) .glass-card {
+    width: 22rem;
+    left: 0rem;
+  }
+}
+
+@media (max-width: 360px) {
+  :host(app-div-glass.variant-searchbar) .glass-card {
+    width: 20.4rem;
+    left: -9.4rem;
+  }
+}

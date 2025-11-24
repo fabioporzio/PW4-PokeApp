@@ -13,7 +13,7 @@
     <main>
         <div class="infinite-scroll" infiniteScroll [infiniteScrollDistance]="0.5" [infiniteScrollThrottle]="300"
             (scrolled)="loadMorePokemonCards()">
-            <app-search-bar 
+            <app-search-bar class="search-bar"
                 [search]="searchedValue"
                 (searchChange)="onSearchChange($event)"
                 [allTypes]="allTypes"
