@@ -6,10 +6,11 @@ import { NavBar } from '../nav-bar/nav-bar';
 import { EvolutionChain } from '../models/evolution-chain';
 import { Ability } from '../models/ability';
 import { DivGlass } from '../div-glass/div-glass';
+import { TabsModule } from 'primeng/tabs';
 
 @Component({
   selector: 'app-pokemon-details',
-  imports: [NavBar, RouterLink, DivGlass],
+  imports: [NavBar, RouterLink, DivGlass, TabsModule],
   templateUrl: './pokemon-details.html',
   styleUrl: './pokemon-details.css',
 })
@@ -21,13 +22,14 @@ export class PokemonDetails {
   evolutionChain: Partial<EvolutionChain> = {};
   moves: { [key: string]: Array<string> } = {};
   abilities: Ability[] = [];
+  audio: any;
   async ngOnInit() {
     this.route.paramMap.subscribe(async params => {
       const pokemonName = params.get("name");
 
       this.pokemon = await this.pokemonService.getPokemon(pokemonName!);
       console.log(this.pokemon)
-
+      this.audio = new Audio(this.pokemon.cryUrl);
       this.evolutionChain = await this.pokemonService.getEvolutionChain(pokemonName!);
       console.log(this.evolutionChain);
 
@@ -39,7 +41,13 @@ export class PokemonDetails {
     });
 
   }
+  play() {
+    this.audio.play();
+  }
 
+  pause() {
+    this.audio.pause();
+  }
   capitalizeFirstLetter(name: string | undefined): string {
     if (!name) return '';
     return name.charAt(0).toUpperCase() + name.slice(1);

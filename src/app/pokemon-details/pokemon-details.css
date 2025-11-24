@@ -107,24 +107,25 @@ a {
 }
 
 #psychic1 {
-    position: absolute;
-    /* width: 929px; */
-    /* height: 415px; */
-    left: 229px;
-    top: -244px;
+        position: absolute;
+    left: 297px;
+    top: -467px;
     filter: blur(-11.5px);
-    width: 943.164px;
-    height: 481.089px;
-    transform: rotate(-28.751deg);
+    /* width: 943.164px; */
+    /* height: 481.089px; */
+    /* transform: rotate(-159.751deg); */
+    width: 713.385px;
+    height: 713.385px;
 }
 
 #psychic2 {
-    position: absolute;
+        position: absolute;
     flex-shrink: 0;
-    top: 313px;
-    width: 428.633px;
-    height: 339.768px;
-    /* filter: blur(3.5px); */
+    /* top: 313px; */
+    /* width: 428.633px; */
+    /* height: 339.768px; */
+    height: 769.516px;
+    left: -368px;
 }
 
 #grass1 {
@@ -150,17 +151,16 @@ a {
 }
 
 #poison1 {
-    position: absolute;
-    top: -208px;
-    /* filter: blur(2px); */
-    left: 44px;
+        position: absolute;
+    top: -225px;
+    left: 496px;
 }
 
 #poison2 {
     position: absolute;
-    transform: rotate(390deg);
-    left: -25px;
-    top: 81px;
+    /* transform: rotate(390deg); */
+    left: -256px;
+    top: 138px;
 }
 
 #normal1 {
@@ -294,13 +294,13 @@ a {
 }
 
 #bug1 {
-        position: absolute;
+    position: absolute;
     top: -254px;
     left: 648px;
 }
 
 #bug2 {
-        position: absolute;
+    position: absolute;
     left: -229px;
     top: 147px;
 }
@@ -345,7 +345,8 @@ a {
     position: relative;
     z-index: 100;
     width: 64%;
-    justify-content: center;
+    justify-content: flex-start;
+    padding-left: 126px;
 }
 
 .header-det {
@@ -414,6 +415,7 @@ a {
     display: flex;
     flex-direction: column;
     flex-direction: end;
+    padding: 20px;
 }
 
 #nav {
@@ -907,4 +909,46 @@ a {
 
 .description-container {
     padding: 40px;
+}
+
+.shiny-icon {
+    width: 38.283px;
+height: 37px;
+}
+
+.button-next{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap:40px;
+    z-index: 1000;
+}
+.arrow-icon-next{
+    transform: rotate(180deg);
+    cursor: pointer;
+}
+.arrow-icon-previus{
+    cursor:pointer;
+}
+::ng-deep .p-tablist-tab-list {
+    position: relative !important;
+   justify-content: center !important;
+    display: flex !important;
+    border-width: var(--p-tabs-tablist-border-width);
+    gap: 50px !important;
+    border: none !important;
+        padding: 34px !important;
+}
+::ng-deep .p-tab{
+    border:none !important;
+    color:#FFFFFF80 !important;
+
+}
+::ng-deep .p-tab-active{
+    color:white !important;
+}
+.hed{
+    display: flex;
+    flex-direction:row;
+    gap: 10px;
 }

@@ -215,6 +215,10 @@
   align-items: center;
   background: rgba(0, 0, 0, 0.75) !important;
 }
+:host(app-div-glass.variant-p-table) .glass-card {
+  width: auto;
+  height: auto;
+}
 
 /* TABLET + LAPTOP PICCOLI (769–1200px) */
 @media (max-width: 1200px) and (min-width: 769px) {
