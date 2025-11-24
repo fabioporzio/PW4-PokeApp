@@ -84,11 +84,6 @@
         </div>
     </div>
 
-    <section class="moves-section">
-        <h2>Moves</h2>
-
-    </section>
-
     <section class="evolution-chain-section">
         <h2>Evolution Chain</h2>
         <div class="evolution-chain-container">
@@ -124,9 +119,10 @@
                 <article class="evolution-details">
                     <div class="evolution-method">
                         <p>-></p>
-                        <img class="evolution-sprite" src="materials/pokemon-details/items-icons/{{secondStage.evolutionDetails?.evolutionSprite}}.png">
+                        <img class="evolution-sprite"
+                            src="materials/pokemon-details/items-icons/{{secondStage.evolutionDetails?.evolutionSprite}}.png">
                         @for (evolutionSpec of secondStage.evolutionDetails?.evolutionSpecs; track $index) {
-                            <p>{{capitalizeAndSplitDashedStrings(evolutionSpec)}}</p>
+                        <p>{{capitalizeAndSplitDashedStrings(evolutionSpec)}}</p>
                         }
                     </div>
 
@@ -166,9 +162,10 @@
                 <article class="evolution-details">
                     <div class="evolution-method">
                         <p>-></p>
-                        <img src="/materials/pokemon-details/items-icons/{{thirdStage.evolutionDetails?.evolutionSprite}}.png" class="evolution-sprite">
+                        <img src="/materials/pokemon-details/items-icons/{{thirdStage.evolutionDetails?.evolutionSprite}}.png"
+                            class="evolution-sprite">
                         @for (evolutionSpec of thirdStage.evolutionDetails?.evolutionSpecs; track $index) {
-                            <p>{{capitalizeAndSplitDashedStrings(evolutionSpec)}}</p>
+                        <p>{{capitalizeAndSplitDashedStrings(evolutionSpec)}}</p>
                         }
                     </div>
 

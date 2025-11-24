@@ -1,6 +1,5 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { PokemonList } from '../models/PokemonListResponse';
 import { Pokemon } from '../models/pokemon';
 import { Ability } from '../models/ability';
 import { Type } from '../models/type';
@@ -300,7 +299,7 @@ export class PokemonService {
         return result
     }
 
-    async getPokemonMoves(name: string): Promise<{ [key: string]: Array<string> }> {
+    async getPokemonMoves(name: string): Promise<{ [key: string]: Move[] }> {
         const response = await fetch(this.baseUrl + "/" + name);
         const data = await response.json();
 
