@@ -333,6 +333,12 @@
     .link {
         margin: 0 32px;
     }
+    .top-background-image {
+        opacity: 0.4;
+    }
+    .bottom-background-image {
+        opacity: 0.4;
+    }
 }
 
 @media (max-width: 992px) {

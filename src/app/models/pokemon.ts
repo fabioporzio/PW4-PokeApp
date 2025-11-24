@@ -4,6 +4,9 @@ import { Type } from "./type";
 export interface Pokemon {
     id: number;
     name: string;
+    description: string;
+    color: string;
+    shape: string;
     abilities: Ability[];
     types: Type[];
     cryUrl: string;
