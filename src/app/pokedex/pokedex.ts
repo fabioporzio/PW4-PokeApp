@@ -82,7 +82,6 @@ export class Pokedex {
 
   async loadAllTypes() {
     this.allTypes = await this.pokemonService.getTypes();
-    // Filtra solo i 18 tipi principali (esclude unknown, shadow e stellar)
     const validTypes = ['normal', 'fire', 'water', 'electric', 'grass', 'ice',
       'fighting', 'poison', 'ground', 'flying', 'psychic', 'bug',
       'rock', 'ghost', 'dragon', 'dark', 'steel', 'fairy'];
@@ -238,6 +237,27 @@ export class Pokedex {
         this.displayedPokemonCards = filteredPokemonCards;
         console.log(this.displayedPokemonCards);
       }
+    }
+  }
+
+  async onAbilityFilterChange(abilityName: string) {
+    if (abilityName) {
+      this.isFiltering = true;
+      this.displayedPokemonCards = [];
+      
+      const pokemonByAbility = await this.pokemonService.getPokemonByAbility(abilityName);
+      this.displayedPokemonCards = pokemonByAbility.sort((a, b) => a.id - b.id);
+      
+      console.log(`Showing ${this.displayedPokemonCards.length} Pokémon with ability ${abilityName}`);
+    } else {
+      this.isFiltering = false;
+      this.offset = this.initialOffset;
+      this.displayedPokemonCards = [];
+      this.loadedPokemonCards = [];
+      
+      const initialCards = await this.pokemonService.getPokemonCards(this.offset, this.limit);
+      this.loadedPokemonCards = initialCards.sort((a, b) => a.id - b.id);
+      this.displayedPokemonCards = [...this.loadedPokemonCards];
     }
   }
 
