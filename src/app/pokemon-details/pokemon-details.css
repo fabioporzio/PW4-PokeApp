@@ -334,6 +334,7 @@ a {
 .button-previus:active {
     transform: scale(0.95);
 }
+
 .poke-type-container{
     padding :12px;
     display:flex;
@@ -341,6 +342,7 @@ a {
     align-items: center;
     gap: 8px;
 }
+
 .container1,
 .container0{
     display: flex;
@@ -350,6 +352,7 @@ a {
     align-items: center;
     padding: 10px;
 }
+
 #poke-icon0,
 #poke-icon1{
     width: 31px;
@@ -362,6 +365,7 @@ a {
     border: 2px solid;
     border-radius: 8px;
 }
+
 .w-h-container{
     padding:20px;
     display: flex;
@@ -369,6 +373,7 @@ a {
     gap: 100px;
     justify-content: center;
 }
+
 .w-container,
 .h-container{
     display: flex;
@@ -376,10 +381,12 @@ a {
     justify-content: center;
     align-items: center;
 }
+
 .w-text,
 .h-text{
     color:#444444;
 }
+
 .w-header,
 .h-header{
     display: flex;
