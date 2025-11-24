@@ -494,3 +494,7 @@
     opacity: 1;
   }
 }
+
+.filter-icon {
+    z-index: 3;
+}
