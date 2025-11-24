@@ -361,22 +361,20 @@
   :host(app-div-glass.variant-types) .glass-card,
   :host(app-div-glass.variant-moves) .glass-card,
   :host(app-div-glass.variant-evolutions) .glass-card {
-    width: 100%;
     height: auto;
   }
 
   :host(app-div-glass.variant-pokedex) .glass-card,
   :host(app-div-glass.variant-evolutions) .glass-card {
     min-height: 160px;
-    max-width: 324.8px;
-    margin: 0 auto;
+    max-width: 354px;
     font-size: 26px !important;
   }
 
   :host(app-div-glass.variant-types) .glass-card,
   :host(app-div-glass.variant-moves) .glass-card {
     min-height: 130px;
-    max-width: 330px;
+    width: 354px;
     margin: 0 auto;
     font-size: 24px !important;
   }

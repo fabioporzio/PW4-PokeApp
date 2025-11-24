@@ -7,7 +7,7 @@ import { Type } from '../models/type';
 import { PokemonCard } from '../models/pokemonCard';
 import { firstValueFrom, Observable } from 'rxjs';
 import { EvolutionChain, EvolutionChainElement, EvolutionDetails } from '../models/evolution-chain';
-import { LevelMove } from '../models/move';
+import { Move } from '../models/move';
 
 
 @Injectable({
@@ -147,10 +147,8 @@ export class PokemonService {
                 if (evolution.evolution_details[evolution.evolution_details.length - 1]) {
                     const evolutionDetails = evolution.evolution_details[evolution.evolution_details.length - 1];
 
-                    console.log(evolutionDetails)
                     const evolutionMethodDetails: EvolutionDetails = this.getEvolutionDetails(evolutionDetails)
 
-                    console.log(this.baseUrl + "/" + pokemonName)
                     const response = await fetch(this.baseUrl + "/" + pokemonName);
                     const data = await response.json();
 
@@ -310,25 +308,59 @@ export class PokemonService {
         const response = await fetch(this.baseUrl + "/" + name);
         const data = await response.json();
 
-        const eggMoves: Array<string> = [];
-        const levelMoves: Array<LevelMove> = [];
-        const machineMoves: Array<string> = [];
+        const eggMoves: Move[] = [];
+        const levelMoves: Move[] = [];
+        const machineMoves: Move[] = [];
 
         for (const move of data.moves) {
-            if (move.version_group_details[move.version_group_details.length - 1].version_group.name === "scarlet-violet") {
+            if (move.version_group_details[move.version_group_details.length - 1]) {
+                
                 if (move.version_group_details[move.version_group_details.length - 1].move_learn_method.name === "machine") {
-                    machineMoves.push(move.move.name);
+                    const moveResponse = await fetch(move.move.url);
+                    const moveData = await moveResponse.json();
+
+                    const machineMove: Move = {
+                        name: move.move.name,
+                        learnedAt: null,
+                        power: moveData.power,
+                        accuracy: moveData.accuracy,
+                        category: moveData.damage_class.name,
+                        type: moveData.type.name
+
+                    }
+                    machineMoves.push(machineMove);
                 }
                 else if (move.version_group_details[move.version_group_details.length - 1].move_learn_method.name === "egg") {
-                    eggMoves.push(move.move.name)
+                    const moveResponse = await fetch(move.move.url);
+                    const moveData = await moveResponse.json();
+
+                    const eggMove: Move = {
+                        name: move.move.name,
+                        learnedAt: null,
+                        power: moveData.power,
+                        accuracy: moveData.accuracy,
+                        category: moveData.damage_class.name,
+                        type: moveData.type.name
+
+                    }
+                    eggMoves.push(eggMove);
                 }
                 else {
                     const learnedAt = move.version_group_details[move.version_group_details.length - 1].level_learned_at;
-                    const moveName = move.move.name;
-                    levelMoves.push({
-                        name: moveName,
-                        learnedAt: learnedAt
-                    })
+                    const moveResponse = await fetch(move.move.url);
+                    const moveData = await moveResponse.json();
+
+                    const levelMove: Move = {
+                        name: move.move.name,
+                        learnedAt: learnedAt,
+                        power: moveData.power,
+                        accuracy: moveData.accuracy,
+                        category: moveData.damage_class.name,
+                        type: moveData.type.name
+
+                    }
+
+                    levelMoves.push(levelMove);
                 }
             }
             else {
@@ -360,10 +392,15 @@ export class PokemonService {
     }
 
     async getPokemon(name: string): Promise<Pokemon> {
-        const response = await fetch(this.baseUrl + "/" + name);
-        const data = await response.json();
+        const pokemonDetails = await fetch(this.baseUrl + "/" + name);
+        const pokemonDetailsData = await pokemonDetails.json();
 
-        const pokemon: Pokemon = this.mapToPokemon(data);
+        const pokemonSpecieUrl = "https://pokeapi.co/api/v2/pokemon-species/" + name;
+        const pokemonSpecieDetails = await fetch(pokemonSpecieUrl);
+        const pokemonSpecieData = await pokemonSpecieDetails.json();
+
+
+        const pokemon: Pokemon = this.mapToPokemon(pokemonDetailsData, pokemonSpecieData);
 
         return pokemon;
     }
@@ -381,25 +418,38 @@ export class PokemonService {
         return mappedPokemonCard;
     }
 
-    mapToPokemon(pokemon: any): Pokemon {
-        const abilities: Ability[] = this.mapToAbility(pokemon.abilities);
-        const types: Type[] = this.mapToType(pokemon.types);
+    mapToPokemon(pokemondetails: any, pokemonSpecie: any): Pokemon {
+        const abilities: Ability[] = this.mapToAbility(pokemondetails.abilities);
+        const types: Type[] = this.mapToType(pokemondetails.types);
+
+        let description: string = "";
+        for (let i = pokemonSpecie.flavor_text_entries.length - 1; i >= 0; i--) {
+            const entry = pokemonSpecie.flavor_text_entries[i];
+
+            if (entry.language.name === "en") {
+                description = entry.flavor_text;
+                break;
+            }
+        }
 
         const mappedPokemon: Pokemon = {
-            id: pokemon.id,
-            name: pokemon.name,
+            id: pokemondetails.id,
+            name: pokemondetails.name,
+            description: description,
+            color: pokemonSpecie.color.name,
+            shape: pokemonSpecie.shape.name,
             abilities: abilities,
             types: types,
-            cryUrl: pokemon.cries.latest,
-            height: pokemon.height / 10,
-            weight: pokemon.weight / 10,
-            spriteUrl: pokemon.sprites.other['home'].front_default,
-            hp: pokemon.stats[0].base_stat,
-            attack: pokemon.stats[1].base_stat,
-            defense: pokemon.stats[2].base_stat,
-            specialAttack: pokemon.stats[3].base_stat,
-            specialDefense: pokemon.stats[4].base_stat,
-            speed: pokemon.stats[5].base_stat
+            cryUrl: pokemondetails.cries.latest,
+            height: pokemondetails.height / 10,
+            weight: pokemondetails.weight / 10,
+            spriteUrl: pokemondetails.sprites.other['home'].front_default,
+            hp: pokemondetails.stats[0].base_stat,
+            attack: pokemondetails.stats[1].base_stat,
+            defense: pokemondetails.stats[2].base_stat,
+            specialAttack: pokemondetails.stats[3].base_stat,
+            specialDefense: pokemondetails.stats[4].base_stat,
+            speed: pokemondetails.stats[5].base_stat
         };
 
         return mappedPokemon;

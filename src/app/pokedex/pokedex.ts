@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, HostListener, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PokemonCard } from '../models/pokemonCard';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -117,7 +117,7 @@ export class Pokedex {
   }
 
   onSearchChange(searchedValue: string) {
-    
+
     if (searchedValue) {
       const input = searchedValue.toLowerCase().trim();
 
@@ -330,5 +330,16 @@ export class Pokedex {
       this.displayedPokemonCards = filteredPokemonCards;
       console.log(this.displayedPokemonCards);
     }
+  }
+
+  showScrollTop: boolean = false;
+
+  @HostListener('window:scroll')
+  onScroll() {
+    this.showScrollTop = window.scrollY > 300;
+  }
+
+  scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 }

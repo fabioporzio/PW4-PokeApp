@@ -80,12 +80,11 @@
 
   .mobile-menu {
     position: fixed;
+    inset: 0; 
     top: 0;
     left: 80px;
     right: 0;
     padding: 0.9rem 1.2rem 1.1rem;
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 12px;
     box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
@@ -112,14 +111,6 @@
     margin-bottom: 0.8rem;
   }
 
-  .menu-title {
-    font-size: 0.9rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    opacity: 0.9;
-  }
-
   .close-btn {
     border: none;
     background: transparent;
@@ -128,15 +119,15 @@
     cursor: pointer;
     padding: 0.1rem;
   }
+}
 
   .menu-list {
-    list-style: none;
-    margin: 0 0 0.8rem;
+    margin: 2.2rem 0 0;
     padding: 0;
+    list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 0.45rem;
-    width: 16.4rem;
+    gap: 1rem;
   }
 
   .menu-list li {
@@ -146,27 +137,51 @@
   .menu-list a {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 0.55rem 0.75rem;
-    border-radius: 12px;
+    gap: 0.7rem;
+
+    width: 100%;
+    padding: 0.95rem 1.2rem;
+
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 14px;
+
+    box-shadow:
+      0 8px 28px rgba(0, 0, 0, 0.27),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: #ffffff;
     text-decoration: none;
-    font-size: 0.95rem;
-    color: #fdfdfd;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+
     transition:
-      border-color 0.15s ease,
-      transform 0.15s ease;
+      transform 0.15s ease,
+      box-shadow 0.25s ease;
   }
 
   .menu-list a:hover {
-    background: rgba(255, 255, 255, 0.06);
-    border-color: rgba(255, 255, 255, 0.18);
-    transform: translateY(-1px);
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateX(4px);
+    box-shadow:
+      0 12px 34px rgba(0, 0, 0, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  }
+
+  .menu-list a:active {
+    transform: scale(0.97);
+    opacity: 0.85;
   }
 
   .menu-list a.active {
-    background: rgba(255, 255, 255, 0.12);
-    border-color: rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.20);
+    border-color: rgba(255, 255, 255, 0.45);
+    box-shadow:
+      0 14px 40px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.55);
   }
-}
+

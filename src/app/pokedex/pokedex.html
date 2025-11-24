@@ -55,4 +55,9 @@
             </section>
         </div>
     </main>
+    @if (showScrollTop) {
+    <app-div-glass class="scroll-top-btn variant-scroll-top" (click)="scrollToTop()">
+        <img src="/materials/height-icon.svg" alt="Scroll to top">
+    </app-div-glass>
+    }
 </div>
