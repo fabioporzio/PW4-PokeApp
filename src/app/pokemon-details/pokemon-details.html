@@ -1,0 +1,206 @@
+<div class="super-poke-container">
+
+    <div class="super-duper-container">
+        <div class="super-left">
+            <img class="pokemon-img-back" src="{{pokemon.spriteUrl}}" alt="{{pokemon.name}}'s sprite">
+
+        </div>
+
+        <div class="super-right"></div>
+    </div>
+    <div class="blur-container">
+        <app-nav-bar id="nav"></app-nav-bar>
+        <div class="container-pokemon-details">
+
+            <div class="left">
+
+                <div class="header-pokemon-details">
+
+                    <button [routerLink]="'/pokedex'" class="button-previus">
+                        <img class="arrow-icon" src="/materials/arrow-icon.svg">
+                    </button>
+                    <h2 class="id-poke">#{{pokemon.id}}</h2>
+                </div>
+                <div class="layout-poke">
+                    <div class="element-frame1">
+                        @if (pokemon.types != undefined) {
+                        @if (pokemon.types[0].name === 'grass') {
+                        <img id="{{pokemon.types[0].name}}1" src="/materials/{{pokemon.types[0].name}}1.png">
+                        <img id="{{pokemon.types[0].name}}2" src="/materials/{{pokemon.types[0].name}}2.png">
+                        <img id="{{pokemon.types[0].name}}3" src="/materials/{{pokemon.types[0].name}}3.png">
+                        }
+                        @else if (pokemon.types[0].name != 'grass') {
+                        <img id="{{pokemon.types[0].name}}1" src="/materials/{{pokemon.types[0].name}}1.png">
+                        <img id="{{pokemon.types[0].name}}2" src="/materials/{{pokemon.types[0].name}}2.png">
+                        }
+
+                        }
+
+                    </div>
+                    <img src="/materials/poke-ball-big.png" class="ball">
+                    <img class="pokemon-img-front" src="{{pokemon.spriteUrl}}" alt="{{pokemon.name}}'s sprite">
+                </div>
+            </div>
+            <div class="right">
+                <div class="header-det">
+                    <h1 class="poke-name">{{pokemon.name}}</h1>
+                    <div class="poke-type-container">
+                        @for (type of pokemon.types; track $index) {
+                        <div class="container{{$index}}">
+                            <img class="pokemon-type" id="poke-icon{{$index}}"
+                                src="/materials/types-icons/{{ type.name }}.png">
+                            <h4 id="type-text{{$index}}">{{type.name}}</h4>
+                        </div>
+                        }
+                    </div>
+                    <div class="description-container">
+                        <h3>{{ cleanEnrichedText(pokemon.description)}}</h3>
+                    </div>
+                    <div class="w-h-container">
+                        <div class="w-container">
+                            <div class="w-header">
+                                <img src="/materials/weight-icon.svg">
+                                <h4>{{pokemon.weight}} g</h4>
+                            </div>
+                            <div class="w-text">
+                                <h4>Weight</h4>
+                            </div>
+                        </div>
+                        <div class="separator">
+                            <img src="/materials/separator.svg">
+                        </div>
+                        <div class="h-container">
+                            <div class="h-header">
+                                <img src="/materials/height-icon.svg">
+                                <h4>{{pokemon.height}} dm</h4>
+                            </div>
+                            <div class="h-text">
+                                <h4>Height</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="moves-section">
+        <h2>Moves</h2>
+
+    </section>
+
+    <section class="evolution-chain-section">
+        <h2>Evolution Chain</h2>
+        <div class="evolution-chain-container">
+            <div class="first-stage">
+                <a class="link" routerLink="/pokemon/{{ evolutionChain.firstStage?.pokemonCard?.name }}">
+                    <app-div-glass class="variant-pokemon-card">
+                        <div class="pokemon-sprite type-{{evolutionChain.firstStage?.pokemonCard?.types?.[0]?.name}}">
+                            <img src="{{ evolutionChain.firstStage?.pokemonCard?.spriteUrl }}"
+                                alt="{{ capitalizeFirstLetter(evolutionChain.firstStage?.pokemonCard?.name!) }}'s sprite.">
+                        </div>
+
+                        <div class="pokemon-data">
+                            <div class="pokemon-overview">
+                                <span class="pokemon-number">#{{ evolutionChain.firstStage?.pokemonCard?.id }}</span>
+                                <span class="pokemon-name">{{
+                                    capitalizeFirstLetter(evolutionChain.firstStage?.pokemonCard?.name!) }}</span>
+                            </div>
+                            <div class="pokemon-types">
+                                @for (type of evolutionChain.firstStage?.pokemonCard?.types; track $index) {
+                                <img class="pokemon-type" src="/materials/types-icons/{{ type.name }}.png"
+                                    alt=" {{capitalizeFirstLetter(type.name)}}'s icon.">
+                                }
+                            </div>
+                        </div>
+                    </app-div-glass>
+                </a>
+            </div>
+
+            @if (evolutionChain.secondStages?.length! > 0) {
+            <div class="second-stages">
+                @for (secondStage of evolutionChain.secondStages; track $index) {
+
+                <article class="evolution-details">
+                    <div class="evolution-method">
+                        <p>-></p>
+                        <img class="evolution-sprite" src="materials/pokemon-details/items-icons/{{secondStage.evolutionDetails?.evolutionSprite}}.png">
+                        @for (evolutionSpec of secondStage.evolutionDetails?.evolutionSpecs; track $index) {
+                            <p>{{capitalizeAndSplitDashedStrings(evolutionSpec)}}</p>
+                        }
+                    </div>
+
+
+                    <a class="link" routerLink="/pokemon/{{ secondStage.pokemonCard.name }}">
+                        <app-div-glass class="variant-pokemon-card">
+                            <div class="pokemon-sprite type-{{secondStage.pokemonCard.types[0].name}}">
+                                <img src="{{ secondStage.pokemonCard.spriteUrl }}"
+                                    alt="{{ capitalizeFirstLetter(secondStage.pokemonCard.name) }}'s sprite.">
+                            </div>
+
+                            <div class="pokemon-data">
+                                <div class="pokemon-overview">
+                                    <span class="pokemon-number">#{{ secondStage.pokemonCard.id }}</span>
+                                    <span class="pokemon-name">{{
+                                        capitalizeFirstLetter(secondStage.pokemonCard.name) }}</span>
+                                </div>
+                                <div class="pokemon-types">
+                                    @for (type of secondStage.pokemonCard.types; track $index) {
+                                    <img class="pokemon-type" src="/materials/types-icons/{{ type.name }}.png"
+                                        alt=" {{capitalizeFirstLetter(type.name)}}'s icon.">
+                                    }
+                                </div>
+                            </div>
+                        </app-div-glass>
+                    </a>
+                </article>
+
+                }
+            </div>
+            }
+
+            @if (evolutionChain.thirdStages?.length! > 0) {
+            <div class="second-stages">
+                @for (thirdStage of evolutionChain.thirdStages; track $index) {
+
+                <article class="evolution-details">
+                    <div class="evolution-method">
+                        <p>-></p>
+                        <img src="/materials/pokemon-details/items-icons/{{thirdStage.evolutionDetails?.evolutionSprite}}.png" class="evolution-sprite">
+                        @for (evolutionSpec of thirdStage.evolutionDetails?.evolutionSpecs; track $index) {
+                            <p>{{capitalizeAndSplitDashedStrings(evolutionSpec)}}</p>
+                        }
+                    </div>
+
+
+                    <a class="link" routerLink="/pokemon/{{ thirdStage.pokemonCard.name }}">
+                        <app-div-glass class="variant-pokemon-card">
+                            <div class="pokemon-sprite type-{{ thirdStage.pokemonCard.types[0].name }}">
+                                <img src="{{ thirdStage.pokemonCard.spriteUrl }}"
+                                    alt="{{ capitalizeFirstLetter(thirdStage.pokemonCard.name) }}'s sprite.">
+                            </div>
+
+                            <div class="pokemon-data">
+                                <div class="pokemon-overview">
+                                    <span class="pokemon-number">#{{ thirdStage.pokemonCard.id }}</span>
+                                    <span class="pokemon-name">{{
+                                        capitalizeFirstLetter(thirdStage.pokemonCard.name) }}</span>
+                                </div>
+                                <div class="pokemon-types">
+                                    @for (type of thirdStage.pokemonCard.types; track $index) {
+                                    <img class="pokemon-type" src="/materials/types-icons/{{ type.name }}.png"
+                                        alt=" {{capitalizeFirstLetter(type.name)}}'s icon.">
+                                    }
+                                </div>
+                            </div>
+                        </app-div-glass>
+                    </a>
+                </article>
+
+                }
+            </div>
+            }
+
+        </div>
+    </section>
+</div>

@@ -1,0 +1,58 @@
+<app-hamburger-menu class="hamburger-menu"></app-hamburger-menu>
+<app-nav-bar class="navbar"></app-nav-bar>
+<section class="home-container">
+  <!-- Background + main shapes -->
+
+
+  <!-- Images -->
+  <img class="charizard-hero" src="/materials/home/charizard.png" />
+  <div class="ellipse-30"></div>
+  <div class="pokeball">
+    <img class="group" src="/materials/home/pokeball.svg" />
+  </div>
+  <img class="ash-hero" src="/materials/home/ash.png" />
+</section>
+
+
+<section class="home-content">
+  <div class="left-side"></div>
+  <div class="right-side">
+    <div class="pokedex-container">
+      <img class="pokedex-img" src="/materials/home/pokedex-icon.png">
+      <app-div-glass routerLink="/pokedex" class="variant-pokedex">
+        <p>Pokedex</p>
+      </app-div-glass>
+    </div>
+    <div class="double-container">
+      <div class="double-container-left">
+        <div class="types-container">
+          <img src="/materials/home/types-icon.png" class="types-img">
+          <app-div-glass routerLink="/types" class="variant-types">
+            <p>Types</p>
+          </app-div-glass>
+        </div>
+      </div>
+      <div class="double-container-right">
+        <div class="moves-container">
+          <app-div-glass routerLink="/moves" class="variant-moves">
+            <p>Moves</p>
+          </app-div-glass>
+          <img src="/materials/home/charizard-icon.png" class="moves-img">
+        </div>
+      </div>
+    </div>
+    <div class="evo-container">
+      <img src="/materials/home/evolutions-icon.png" class="evo-img">
+      <app-div-glass routerLink="/evolutions" class="variant-evolutions">
+        <p>Evolutions</p>
+      </app-div-glass>
+    </div>
+  </div>
+</section>
+<section class="dashboard">
+  <div class="dash-container">
+    <app-dashboard></app-dashboard>
+  </div>
+</section>
+<app-footer></app-footer>
+

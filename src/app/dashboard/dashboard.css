@@ -1,0 +1,193 @@
+.dashboard-page {
+  box-sizing: border-box;
+  width: 95.4rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+  gap: 1.8rem;
+  color: #ffffff;
+}
+
+.kpi-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+}
+
+.kpi-row app-div-glass {
+  flex: 1 1 calc(50% - 0.7rem);
+  min-width: 240px;
+}
+
+.kpi-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.kpi-card h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.kpi-value {
+  font-size: 2.2rem;
+  font-weight: 700;
+}
+
+.charts-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.charts-grid app-div-glass {
+  flex: 1 1 calc(33.333% - 0.95rem);
+  min-width: 260px;
+}
+
+.chart-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.chart-card:hover {
+  transform: scale(1.02);
+  transition: 0.3s ease-in-out;
+}
+
+.chart-card h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+
+.chart {
+  flex: 1;
+  width: 100%;
+  min-height: 220px;
+}
+
+.chart canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.loading {
+  width: 100%;
+  padding: 3rem 0;
+  text-align: center;
+  font-size: 1.1rem;
+  color: #e5e7eb;
+}
+
+@media (max-width: 480px) {
+  .dashboard-page {
+    width: 100%;
+    padding: 0 1rem 1.5rem;
+    margin-bottom: 1.5rem;
+    gap: 1rem;
+  }
+
+  .kpi-row {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0.9rem;
+  }
+
+  .kpi-row app-div-glass {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .kpi-card h2 {
+    font-size: 1.1rem;
+  }
+
+  .kpi-value {
+    font-size: 1.6rem;
+  }
+
+  .charts-grid {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 1rem;
+  }
+
+  .charts-grid app-div-glass {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .chart-card h3 {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .chart {
+    min-height: 220px;
+  }
+}
+
+@media (max-width: 360px) {
+  .dashboard-page {
+    padding: 0 0.75rem 1.25rem;
+  }
+
+  .kpi-card h2 {
+    font-size: 1rem;
+  }
+
+  .kpi-value {
+    font-size: 1.4rem;
+  }
+
+  .chart-card h3 {
+    font-size: 0.95rem;
+  }
+
+  .chart {
+    min-height: 200px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .dashboard-page {
+    width: 100%;
+    padding: 0 1.5rem 2rem;
+    margin-bottom: 2rem;
+    gap: 1.5rem;
+    margin-top: 8.4rem
+  }
+
+  .kpi-row {
+    gap: 1.2rem;
+  }
+
+  .kpi-row app-div-glass {
+    flex: 1 1 calc(50% - 0.6rem);
+    min-width: 260px;
+  }
+
+  .charts-grid {
+    gap: 1.2rem;
+  }
+
+  .charts-grid app-div-glass {
+    flex: 1 1 calc(50% - 0.6rem);
+    min-width: 280px;
+  }
+
+  .chart {
+    min-height: 250px;
+  }
+}
+
+@media (max-width: 768px) and (min-width: 481px) {
+  .chart {
+    min-height: 230px;
+  }
+}

@@ -1,0 +1,60 @@
+<app-nav-bar id="navbar"></app-nav-bar>
+
+<div id="type-page-bg" [ngStyle]="getBackgroundStyle()"></div>
+
+<main>
+  <div #typeSelectorContainer id="type-selector-container">
+    <ul #typesList id="types-list">
+      <li 
+        *ngFor="let type of types; trackBy: trackByTypeName" 
+        class="type-item"
+        [class.selected]="isSelected(type)"
+        (click)="selectType(type)">
+        <img [src]="getTypeIconPath(type.name)" [alt]="type.name" class="type-icon-small" loading="lazy">
+        <span class="type-name">{{ type.name }}</span>
+      </li>
+    </ul>
+  </div>
+
+  <section id="type-container">
+    <img src="/materials/pokeball-bg.png" alt="Pokeball background image" id="bg-pokeball" loading="eager">
+
+    <img 
+      *ngIf="selectedType"
+      [src]="getTypeBackground(selectedType.name)" 
+      [alt]="selectedType.name + ' background'" 
+      id="type-icon-bg"
+      loading="eager">
+
+    <img 
+      *ngIf="selectedType"
+      [src]="getTypeIconSvg(selectedType.name)" 
+      [alt]="selectedType.name + ' icon'" 
+      class="type-icon"
+      [id]="selectedType.name + '-icon'"
+      loading="eager">
+
+    <img 
+      *ngIf="selectedType && getTypeExtrasPath(selectedType.name, 1)"
+      [src]="getTypeExtrasPath(selectedType.name, 1)" 
+      class="extras"
+      [id]="selectedType.name + '-e-1'"
+      loading="lazy">
+
+    <img 
+      *ngIf="selectedType && getTypeExtrasPath(selectedType.name, 2)"
+      [src]="getTypeExtrasPath(selectedType.name, 2)" 
+      class="extras"
+      [id]="selectedType.name + '-e-2'"
+      loading="lazy">
+
+    <img 
+      *ngIf="selectedType && getTypeExtrasPath(selectedType.name, 3)"
+      [src]="getTypeExtrasPath(selectedType.name, 3)" 
+      class="extras"
+      [id]="selectedType.name + '-e-3'"
+      loading="lazy">
+
+    <app-div-glass class="variant-button" id="details-btn">Details</app-div-glass>
+  </section>
+</main>

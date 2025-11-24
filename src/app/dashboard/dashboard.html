@@ -1,0 +1,62 @@
+<div class="dashboard-page">
+  <section class="kpi-row">
+    <app-div-glass class="variant-dashboard-kpi">
+      <div class="kpi-card">
+        <h2>Total Pokemon</h2>
+        <p class="kpi-value">{{ totalPokemon | number }}</p>
+      </div>
+    </app-div-glass>
+
+    <app-div-glass class="variant-dashboard-kpi">
+      <div class="kpi-card">
+        <h2>Types</h2>
+        <p class="kpi-value">{{ totalTypes }}</p>
+      </div>
+    </app-div-glass>
+  </section>
+
+  <!-- GRAFICI -->
+  <section class="charts-grid">
+    <app-div-glass class="variant-dashboard-chart-lg">
+      <div class="chart-card">
+        <h3>Pokémon For Types</h3>
+        <p-chart
+          type="bar"
+          [data]="typeChartData"
+          [options]="barOptions"
+          styleClass="chart"
+        ></p-chart>
+      </div>
+    </app-div-glass>
+
+    <app-div-glass class="variant-dashboard-chart-sm">
+      <div class="chart-card">
+        <h3>Pokémon For Color</h3>
+        <p-chart
+          type="bar"
+          [data]="colorChartData"
+          [options]="barOptions"
+          styleClass="chart"
+        ></p-chart>
+      </div>
+    </app-div-glass>
+
+    <app-div-glass class="variant-dashboard-chart-sm">
+      <div class="chart-card">
+        <h3>Pokémon For Shapes</h3>
+        <p-chart
+          type="bar"
+          [data]="shapeChartData"
+          [options]="barOptions"
+          styleClass="chart"
+        ></p-chart>
+      </div>
+    </app-div-glass>
+  </section>
+</div>
+
+<ng-template #loadingTpl>
+  <div class="loading">
+    Caricamento dashboard...
+  </div>
+</ng-template>
