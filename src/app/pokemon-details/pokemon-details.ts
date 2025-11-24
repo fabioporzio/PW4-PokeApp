@@ -9,10 +9,11 @@ import { DivGlass } from '../div-glass/div-glass';
 import { Table, TableModule } from 'primeng/table';
 import { Move } from '../models/move';
 import { SelectModule } from 'primeng/select';
+import { TabsModule } from 'primeng/tabs';
 
 @Component({
   selector: 'app-pokemon-details',
-  imports: [NavBar, RouterLink, DivGlass, TableModule, SelectModule],
+  imports: [NavBar, RouterLink, DivGlass, TabsModule, SelectModule, TableModule],
   templateUrl: './pokemon-details.html',
   styleUrl: './pokemon-details.css',
 })
@@ -54,13 +55,14 @@ export class PokemonDetails {
     { name: "Fairy" }
   ];
 
+  audio: any;
   async ngOnInit() {
     this.route.paramMap.subscribe(async params => {
       const pokemonName = params.get("name");
 
       this.pokemon = await this.pokemonService.getPokemon(pokemonName!);
       console.log(this.pokemon)
-
+      this.audio = new Audio(this.pokemon.cryUrl);
       this.evolutionChain = await this.pokemonService.getEvolutionChain(pokemonName!);
       console.log(this.evolutionChain);
 
@@ -72,6 +74,9 @@ export class PokemonDetails {
     });
 
   }
+  play() {
+    this.audio.play();
+  }
 
   filterMovesCategory(value: string | null, filterCallback: (val: any) => void) {
     filterCallback(value); // Updates the table filter
@@ -81,7 +86,10 @@ export class PokemonDetails {
     filterCallback(value); // Updates the table filter
   }
 
-  capitalizeFirstLetter(name: string): string {
+  pause() {
+    this.audio.pause();
+  }
+  capitalizeFirstLetter(name: string | undefined): string {
     if (!name) return '';
     return name.charAt(0).toUpperCase() + name.slice(1);
   }

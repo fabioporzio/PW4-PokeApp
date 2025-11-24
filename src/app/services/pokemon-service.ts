@@ -16,6 +16,10 @@ export class PokemonService {
     private readonly http = inject(HttpClient);
     private readonly baseUrl = "https://pokeapi.co/api/v2/pokemon";
     private readonly typesUrl = 'https://pokeapi.co/api/v2/type?limit=100';
+    private readonly abilitiesUrl = 'https://pokeapi.co/api/v2/ability?limit=1000';
+    
+    // Cache per le abilità
+    private abilitiesCache: any[] | null = null;
 
     async getPokemonCards(offset: number, limit: number): Promise<PokemonCard[]> {
         const url = this.baseUrl + "?offset=" + offset + "&limit=" + limit;
@@ -487,5 +491,45 @@ export class PokemonService {
         })
 
         return mappedTypes;
+    }
+
+    async getAllAbilities(): Promise<{ name: string; url: string }[]> {
+        if (this.abilitiesCache) {
+            return this.abilitiesCache;
+        }
+
+        const response = await fetch(this.abilitiesUrl);
+        const data = await response.json();
+
+        const sortedAbilities = data.results.sort((a: any, b: any) => 
+            a.name.localeCompare(b.name)
+        );
+
+        this.abilitiesCache = sortedAbilities;
+
+        return sortedAbilities;
+    }
+
+    async getPokemonByAbility(abilityName: string): Promise<PokemonCard[]> {
+        try {
+            const abilityUrl = `https://pokeapi.co/api/v2/ability/${abilityName}`;
+            const response = await fetch(abilityUrl);
+            const abilityData = await response.json();
+
+            const pokemonCards: PokemonCard[] = [];
+            
+            const pokemonList = abilityData.pokemon.slice(0, 200);
+            
+            for (const entry of pokemonList) {
+                const pokemonResponse = await fetch(entry.pokemon.url);
+                const pokemonData = await pokemonResponse.json();
+                pokemonCards.push(this.mapToPokemonCard(pokemonData));
+            }
+
+            return pokemonCards;
+        } catch (error) {
+            console.error('Error fetching Pokémon by ability:', error);
+            return [];
+        }
     }
 }

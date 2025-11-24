@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, HostListener, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PokemonCard } from '../models/pokemonCard';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -30,6 +30,7 @@ export class Pokedex {
   loadedPokemonCards: PokemonCard[] = [];
   isSearching: boolean = false;
   isFiltering: boolean = false;
+  isLoading: boolean = false;
   searchedValue: string = "";
   allTypes: Type[] = [];
 
@@ -82,7 +83,6 @@ export class Pokedex {
 
   async loadAllTypes() {
     this.allTypes = await this.pokemonService.getTypes();
-    // Filtra solo i 18 tipi principali (esclude unknown, shadow e stellar)
     const validTypes = ['normal', 'fire', 'water', 'electric', 'grass', 'ice',
       'fighting', 'poison', 'ground', 'flying', 'psychic', 'bug',
       'rock', 'ghost', 'dragon', 'dark', 'steel', 'fairy'];
@@ -90,12 +90,14 @@ export class Pokedex {
   }
 
   async displayInitialPokemons() {
+    this.isLoading = true;
     this.loadedPokemonCards = await this.pokemonService.getPokemonCards(this.initialOffset, this.initialLimit);
     this.loadedPokemonCards = this.loadedPokemonCards.sort((a, b) => a.id - b.id)
     this.loadedPokemonCards = [...this.loadedPokemonCards];
     this.offset = this.initialOffset;
     this.displayedPokemonCards = this.loadedPokemonCards;
     console.log(this.displayedPokemonCards);
+    this.isLoading = false;
   }
 
   capitalizeFirstLetter(name: string): string {
@@ -118,7 +120,7 @@ export class Pokedex {
   }
 
   onSearchChange(searchedValue: string) {
-    
+
     if (searchedValue) {
       const input = searchedValue.toLowerCase().trim();
 
@@ -241,6 +243,31 @@ export class Pokedex {
     }
   }
 
+  async onAbilityFilterChange(abilityName: string) {
+    if (abilityName) {
+      this.isFiltering = true;
+      this.isLoading = true;
+      this.displayedPokemonCards = [];
+      
+      const pokemonByAbility = await this.pokemonService.getPokemonByAbility(abilityName);
+      this.displayedPokemonCards = pokemonByAbility.sort((a, b) => a.id - b.id);
+      
+      console.log(`Showing ${this.displayedPokemonCards.length} Pokémon with ability ${abilityName}`);
+      this.isLoading = false;
+    } else {
+      this.isFiltering = false;
+      this.isLoading = true;
+      this.offset = this.initialOffset;
+      this.displayedPokemonCards = [];
+      this.loadedPokemonCards = [];
+      
+      const initialCards = await this.pokemonService.getPokemonCards(this.offset, this.limit);
+      this.loadedPokemonCards = initialCards.sort((a, b) => a.id - b.id);
+      this.displayedPokemonCards = [...this.loadedPokemonCards];
+      this.isLoading = false;
+    }
+  }
+
   async filterByTypesAndName(selectedTypes: string[], searchedValue: string) {
 
     if (localStorage.getItem("pokemonList")) {
@@ -310,5 +337,16 @@ export class Pokedex {
       this.displayedPokemonCards = filteredPokemonCards;
       console.log(this.displayedPokemonCards);
     }
+  }
+
+  showScrollTop: boolean = false;
+
+  @HostListener('window:scroll')
+  onScroll() {
+    this.showScrollTop = window.scrollY > 300;
+  }
+
+  scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 }

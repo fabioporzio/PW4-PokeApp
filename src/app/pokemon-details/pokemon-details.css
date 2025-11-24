@@ -67,28 +67,34 @@ a {
     height: 767.603px;
     flex-shrink: 0;
     top: -118px;
+    left: -137px;
 }
+
 #electric1 {
     position: absolute;
     width: 800px;
     height: 800px;
-    top: -398px;
-    left: 244px;
+    top: -306px;
+    left: 172px;
+    rotate: deg(-90°);
+    transform: rotate(20.834deg);
 }
 
 #electric2 {
     position: absolute;
-    width: 600px;
-    height: 600px;
+    width: 800px;
+    height: 800px;
     flex-shrink: 0;
-    top: 48px;
-    left: -36px;
+    top: -30px;
+    left: -265px;
+    transform: rotate(37deg);
 }
+
 #water1 {
     position: absolute;
     left: 229px;
-   top: -333px;
-   filter: blur(3.5px);
+    top: -333px;
+    /* filter: blur(3.5px); */
 }
 
 #water2 {
@@ -97,23 +103,31 @@ a {
     top: 313px;
     width: 428.633px;
     height: 339.768px;
-    filter: blur(3.5px);
+    /* filter: blur(3.5px); */
 }
+
 #psychic1 {
-    position: absolute;
-    left: 229px;
-   top: -333px;
-   filter: blur(3.5px);
+        position: absolute;
+    left: 297px;
+    top: -467px;
+    filter: blur(-11.5px);
+    /* width: 943.164px; */
+    /* height: 481.089px; */
+    /* transform: rotate(-159.751deg); */
+    width: 713.385px;
+    height: 713.385px;
 }
 
 #psychic2 {
-    position: absolute;
+        position: absolute;
     flex-shrink: 0;
-    top: 313px;
-    width: 428.633px;
-    height: 339.768px;
-    filter: blur(3.5px);
+    /* top: 313px; */
+    /* width: 428.633px; */
+    /* height: 339.768px; */
+    height: 769.516px;
+    left: -368px;
 }
+
 #grass1 {
     position: absolute;
     left: 415px;
@@ -134,6 +148,174 @@ a {
     top: -171px;
     width: 330.633px;
     height: 279.768px;
+}
+
+#poison1 {
+        position: absolute;
+    top: -225px;
+    left: 496px;
+}
+
+#poison2 {
+    position: absolute;
+    /* transform: rotate(390deg); */
+    left: -256px;
+    top: 138px;
+}
+
+#normal1 {
+    position: absolute;
+    top: -208px;
+    /* filter: blur(2px); */
+    left: 44px;
+}
+
+#normal2 {
+    position: absolute;
+    transform: rotate(390deg);
+    left: -25px;
+    top: 81px;
+}
+
+#dragon1 {
+    position: absolute;
+    position: absolute;
+    transform: rotate(-353.034deg);
+    top: -483px;
+    left: -681px;
+    width: 1518.375px;
+    height: 896.555px;
+}
+
+#dragon2 {
+    position: absolute;
+    width: 1757.469px;
+    height: 1296.057px;
+    transform: rotate(4.467deg);
+    left: -588px;
+}
+
+#rock1 {
+    position: absolute;
+    top: -201px;
+}
+
+#rock2 {
+    position: absolute;
+}
+
+#ice1 {
+    position: absolute;
+    top: -236px;
+    left: 463px;
+}
+
+#ice2 {
+    position: absolute;
+    top: 104px;
+    left: -155px;
+}
+
+#ghost1 {
+    position: absolute;
+    top: -457px;
+    left: -372px;
+}
+
+#ghost2 {
+    position: absolute;
+    transform: rotate(52deg);
+    z-index: -10;
+    left: -240px;
+    top: 145px;
+}
+
+#steel1 {
+    position: absolute;
+    width: 269.994px;
+    height: 389.602px;
+    top: -173px;
+    left: 575px;
+}
+
+#steel2 {
+    width: 339.918px;
+    height: 490.502px;
+    position: absolute;
+    top: 197px;
+    left: -65px;
+}
+
+#flying1 {
+    position: absolute;
+    width: 430.078px;
+    height: 615.393px;
+    transform: rotate(-36.061deg);
+    top: -272px;
+    left: 528px;
+}
+
+#flying2 {
+    position: absolute;
+    width: 754.124px;
+    height: 619.796px;
+    left: -119px;
+}
+
+#fairy1 {
+    position: absolute;
+    width: 528px;
+    height: 550px;
+    top: -365px;
+    left: 394px;
+}
+
+#fairy2 {
+    position: absolute;
+    left: -261px;
+    transform: rotate(33deg);
+    top: 130px;
+}
+
+#dark1 {
+    position: absolute;
+    width: 438px;
+    height: 438px;
+    top: -201px;
+    left: 458px;
+}
+
+#dark2 {
+    position: absolute;
+    width: 668px;
+    height: 520px;
+    top: 244px;
+    left: -183px;
+}
+
+#bug1 {
+    position: absolute;
+    top: -254px;
+    left: 648px;
+}
+
+#bug2 {
+    position: absolute;
+    left: -229px;
+    top: 147px;
+}
+
+#ground1 {
+    position: absolute;
+    top: -377px;
+    left: 269px;
+    width: 715px;
+}
+
+#ground2 {
+    position: absolute;
+    top: 266px;
+    left: -533px;
 }
 
 .layer-back {
@@ -163,7 +345,8 @@ a {
     position: relative;
     z-index: 100;
     width: 64%;
-    justify-content: center;
+    justify-content: flex-start;
+    padding-left: 126px;
 }
 
 .header-det {
@@ -206,7 +389,8 @@ a {
     -webkit-backdrop-filter: blur(60px); */
 
 }
-.blur-container{
+
+.blur-container {
     width: 100%;
     display: flex;
     flex-direction: column;
@@ -218,6 +402,7 @@ a {
     -webkit-backdrop-filter: blur(60px);
     height: 100vh;
 }
+
 .left {
     width: 60%;
     display: flex;
@@ -230,6 +415,7 @@ a {
     display: flex;
     flex-direction: column;
     flex-direction: end;
+    padding: 20px;
 }
 
 #nav {
@@ -266,6 +452,7 @@ a {
         opacity: 0;
         transform: translateX(30px);
     }
+
     to {
         opacity: 1;
         transform: translateX(0);
@@ -277,6 +464,7 @@ a {
         opacity: 0;
         transform: scale(0.8);
     }
+
     to {
         opacity: 1;
         transform: scale(1);
@@ -289,11 +477,13 @@ a {
         transform: scale(0.5);
         filter: blur(10px);
     }
+
     50% {
         opacity: 0.8;
         transform: scale(1.05);
         filter: blur(2px);
     }
+
     100% {
         opacity: 1;
         transform: scale(1);
@@ -305,6 +495,7 @@ a {
     from {
         opacity: 0;
     }
+
     to {
         opacity: 1;
     }
@@ -315,6 +506,7 @@ a {
         opacity: 0;
         transform: translateY(-20px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -335,16 +527,16 @@ a {
     transform: scale(0.95);
 }
 
-.poke-type-container{
-    padding :12px;
-    display:flex;
+.poke-type-container {
+    padding: 24px;
+    display: flex;
     flex-direction: row;
     align-items: center;
     gap: 8px;
 }
 
 .container1,
-.container0{
+.container0 {
     display: flex;
     flex-direction: row;
     border: 2px solid;
@@ -354,20 +546,22 @@ a {
 }
 
 #poke-icon0,
-#poke-icon1{
-    width: 31px;
-    height: 31px;
+#poke-icon1 {
+    width: 20px;
+    height: 20px;
+    padding-right: 4px;
 
 }
-.types{
+
+.types {
     display: flex;
     flex-direction: row;
     border: 2px solid;
     border-radius: 8px;
 }
 
-.w-h-container{
-    padding:20px;
+.w-h-container {
+    padding: 20px;
     display: flex;
     flex-direction: row;
     gap: 100px;
@@ -375,7 +569,7 @@ a {
 }
 
 .w-container,
-.h-container{
+.h-container {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -383,15 +577,15 @@ a {
 }
 
 .w-text,
-.h-text{
-    color:#444444;
+.h-text {
+    color: #444444;
 }
 
 .w-header,
-.h-header{
+.h-header {
     display: flex;
     flex-direction: row;
-    gap:8px;
+    gap: 8px;
 }
 
 .evolution-chain-container {
@@ -441,7 +635,7 @@ a {
     align-items: center;
 }
 
-.pokemon-sprite::before {
+.pokemon-sprite {
     content: "";
     position: absolute;
     top: 24px;
@@ -452,24 +646,77 @@ a {
     z-index: -1;
 }
 
-.type-bug::before { background: #A7B723; }
-.type-dark::before { background: #75574C; }
-.type-dragon::before { background: #7037FF; }
-.type-electric::before { background: #F9CF30; }
-.type-fairy::before { background: #E69EAC; }
-.type-fighting::before { background: #C12239; }
-.type-fire::before { background: #F57D31; }
-.type-flying::before { background: #A891EC; }
-.type-ghost::before { background: #70559B; }
-.type-normal::before { background: #AAA67F; }
-.type-grass::before { background: #5DBF63; }
-.type-ground::before { background: #DEC16B; }
-.type-ice::before { background: #9AD6DF; }
-.type-poison::before { background: #A43E9E; }
-.type-psychic::before { background: #FB5584; }
-.type-rock::before { background: #B69E31; }
-.type-steel::before { background: #B7B9D0; }
-.type-water::before { background: #6493EB; }
+.type-bug {
+    background: #A7B723;
+}
+
+.type-dark {
+    background: #75574C;
+}
+
+.type-dragon {
+    background: #7037FF;
+}
+
+.type-electric {
+    background: #F9CF30;
+}
+
+.type-fairy {
+    background: #E69EAC;
+}
+
+.type-fighting {
+    background: #C12239;
+}
+
+.type-fire {
+    background: #F57D31;
+}
+
+.type-flying {
+    background: #A891EC;
+}
+
+.type-ghost {
+    background: #70559B;
+}
+
+.type-normal {
+    background: #AAA67F;
+}
+
+.type-grass {
+    background: #5DBF63;
+}
+
+.type-ground {
+    background: #DEC16B;
+}
+
+.type-ice {
+    background: #9AD6DF;
+}
+
+.type-poison {
+    background: #A43E9E;
+}
+
+.type-psychic {
+    background: #FB5584;
+}
+
+.type-rock {
+    background: #B69E31;
+}
+
+.type-steel {
+    background: #B7B9D0;
+}
+
+.type-water {
+    background: #6493EB;
+}
 
 .pokemon-sprite {
     width: 175px;
@@ -567,4 +814,141 @@ a {
     flex-shrink: 0;
     margin-left: -8px;
     transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.type-bug2 {
+    color: #A7B723;
+    border-color: #A7B723;
+}
+
+.type-dark2 {
+    color: #75574C;
+    border-color: #75574C;
+}
+
+.type-dragon2 {
+    color: #7037FF;
+    border-color: #7037FF;
+}
+
+.type-electric2 {
+    color: #F9CF30;
+    border-color: #F9CF30;
+}
+
+.type-fairy2 {
+    color: #E69EAC;
+    border-color: #E69EAC;
+}
+
+.type-fighting2 {
+    color: #C12239;
+    border-color: #C12239;
+}
+
+.type-fire2 {
+    color: #F57D31;
+    border-color: #F57D31;
+}
+
+.type-flying2 {
+    color: #A891EC;
+    border-color: #A891EC;
+}
+
+.type-ghost2 {
+    color: #70559B;
+    border-color: #70559B;
+}
+
+.type-normal2 {
+    color: #AAA67F;
+    border-color: #AAA67F;
+}
+
+.type-grass2 {
+    color: #5DBF63;
+    border-color: #5DBF63;
+}
+
+.type-ground2 {
+    color: #DEC16B;
+    border-color: #DEC16B;
+}
+
+.type-ice2 {
+    color: #9AD6DF;
+    border-color: #9AD6DF;
+}
+
+.type-poison2 {
+    color: #A43E9E;
+    border-color: #A43E9E;
+}
+
+.type-psychic2 {
+    color: #FB5584;
+    border-color: #FB5584;
+}
+
+.type-rock2 {
+    color: #B69E31;
+    border-color: #B69E31;
+}
+
+.type-steel2 {
+    color: #B7B9D0;
+    border-color: #B7B9D0;
+}
+
+.type-water2 {
+    color: #6493EB;
+    border-color: #6493EB;
+}
+
+
+.description-container {
+    padding: 40px;
+}
+
+.shiny-icon {
+    width: 38.283px;
+height: 37px;
+}
+
+.button-next{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap:40px;
+    z-index: 1000;
+}
+.arrow-icon-next{
+    transform: rotate(180deg);
+    cursor: pointer;
+}
+.arrow-icon-previus{
+    cursor:pointer;
+}
+::ng-deep .p-tablist-tab-list {
+    position: relative !important;
+   justify-content: center !important;
+    display: flex !important;
+    border-width: var(--p-tabs-tablist-border-width);
+    gap: 50px !important;
+    border: none !important;
+        padding: 34px !important;
+}
+::ng-deep .p-tab{
+    border:none !important;
+    color:#FFFFFF80 !important;
+
+}
+::ng-deep .p-tab-active{
+    color:white !important;
+}
+.hed{
+    display: flex;
+    flex-direction:row;
+    gap: 10px;
 }

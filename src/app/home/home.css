@@ -116,7 +116,7 @@
     position: absolute;
     z-index: 100;
     top: -14%;
-    left: 64%;
+    left: 60%;
 }
 
 .double-container {
@@ -278,8 +278,6 @@
 
   .right-side {
     width: 100%;
-    max-width: 540px;
-    margin: 0 auto;
     display: flex;
     flex-direction: column;
     gap: 1.4rem;
@@ -451,7 +449,6 @@
     justify-content: flex-start;
     height: auto;
     padding: 0 1.5rem 2rem;
-    margin-top: -1.4rem;
   }
 
   .left-side {
@@ -460,11 +457,12 @@
 
   .right-side {
     width: 100%;
+    margin: 0 0 0 -0.8rem;
     display: flex;
-    flex-direction: row;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: stretch;
+    row-gap: 20px;
   }
 
   .double-container,
@@ -504,7 +502,7 @@
     width: 124px;
     height: 124px;
     top: -1.8rem;
-    left: 68%;
+    left: 60%;
   }
 
   .types-img {
@@ -513,10 +511,10 @@
   }
 
   .moves-img {
-    width: 84px;
-    height: 84px;
-    top: -3rem;
-    left: 5.4rem;
+    width: 124px;
+    height: 124px;
+    top: 1.4rem;
+    left: 15.4rem;
   }
 
   /* DASH */
@@ -619,7 +617,7 @@
 @media (max-width: 800px) {
   .charizard-hero {
     top: 0%;
-    left: 50%;
+    left: -37%;
   }
 }
 
