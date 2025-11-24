@@ -452,17 +452,44 @@
   }
 }
 
-
-@media (max-width: 475px) {
+@media (max-width: 768px) {
   :host(app-div-glass.variant-searchbar) .glass-card {
-    width: 22rem;
-    left: 0rem;
+    width: 480px;
+  }
+}
+
+@media (max-width: 640px) {
+  :host(app-div-glass.variant-searchbar) .glass-card {
+    width: 440px;
+  }
+}
+
+@media (max-width: 576px) {
+  :host(app-div-glass.variant-searchbar) .glass-card {
+    width: 420px;
+  }
+}
+
+@media (max-width: 480px) {
+  :host(app-div-glass.variant-searchbar) .glass-card {
+    width: 400px;
+  }
+}
+
+@media (max-width: 432px) {
+  :host(app-div-glass.variant-searchbar) .glass-card {
+    width: 340px;
   }
 }
 
 @media (max-width: 360px) {
   :host(app-div-glass.variant-searchbar) .glass-card {
-    width: 20.4rem;
-    left: -9.4rem;
+    width: 320px;
+  }
+}
+
+@media (max-width: 320px) {
+  :host(app-div-glass.variant-searchbar) .glass-card {
+    width: 260px;
   }
 }
