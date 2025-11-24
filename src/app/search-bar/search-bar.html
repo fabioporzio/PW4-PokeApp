@@ -1,24 +1,11 @@
-  <section class="types-filter-wrapper">
-    <app-div-glass class="variant-searchbar">
-      <div class="filter-bar">
-        <div>
-          <img
-            src="/materials/icons/search-icon.svg"
-            class="filter-icon"
-            alt="Search"
-          />
-        </div>
-        <div>
-          <img
-            src="/materials/icons/filter-icon.svg"
-            class="filter-icon filter-toggle-btn"
-            [class.active]="isFilterOpen"
-            (click)="toggleFilterPanel(); $event.stopPropagation()"
-            alt="Type Filters"
-            title="Filter by Type"
-          />
-        </div>
-      </div>
+<section class="types-filter-wrapper">
+  <app-div-glass class="variant-searchbar">
+    <div class="filter-bar">
+      <img
+        src="/materials/icons/search-icon.svg"
+        class="filter-icon"
+        alt="Search"
+      />
       <input 
         type="text" 
         name="Pokémon" 
@@ -27,9 +14,16 @@
         (ngModelChange)="onSearchChange()" 
         placeholder="Search Pokemon by name or number..."
       >
-    </app-div-glass>
-
-    
+      <img
+        src="/materials/icons/filter-icon.svg"
+        class="filter-icon filter-toggle-btn"
+        [class.active]="isFilterOpen"
+        (click)="toggleFilterPanel(); $event.stopPropagation()"
+        alt="Type Filters"
+        title="Filter by Type"
+      />
+    </div>
+  </app-div-glass>
     @if (isFilterOpen && allTypes.length > 0) {
       <div class="types-filter-panel" 
            (click)="$event.stopPropagation()">
