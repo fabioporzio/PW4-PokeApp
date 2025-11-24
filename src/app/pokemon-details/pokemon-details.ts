@@ -26,6 +26,7 @@ export class PokemonDetails {
       const pokemonName = params.get("name");
 
       this.pokemon = await this.pokemonService.getPokemon(pokemonName!);
+      console.log(this.pokemon)
 
       this.evolutionChain = await this.pokemonService.getEvolutionChain(pokemonName!);
       console.log(this.evolutionChain);
@@ -51,6 +52,15 @@ export class PokemonDetails {
       .split(/[\s-]+/)
       .map(word => word.charAt(0).toUpperCase() + word.slice(1))
       .join(' ');
+  }
+
+  cleanEnrichedText(flavorText: string) {
+    const clean: string = flavorText
+      .replace("\n", " ")
+      .replace("\f", " ")
+      .trim();
+
+    return clean;
   }
 
 }

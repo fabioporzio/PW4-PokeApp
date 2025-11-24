@@ -54,7 +54,7 @@
                         }
                     </div>
                     <div class="description-container">
-                        <h3>description pokemon</h3>
+                        <h3>{{ cleanEnrichedText(pokemon.description!)}}</h3>
                     </div>
                     <div class="w-h-container">
                         <div class="w-container">
@@ -161,7 +161,7 @@
                 <article class="evolution-details">
                     <div class="evolution-method">
                         <p>-></p>
-                        <img src="/materials/pokemon-details/items-icons/{{thirdStage.evolutionDetails?.evolutionSprite}}.png">
+                        <img src="/materials/pokemon-details/items-icons/{{thirdStage.evolutionDetails?.evolutionSprite}}.png" class="evolution-sprite">
                         @for (evolutionSpec of thirdStage.evolutionDetails?.evolutionSpecs; track $index) {
                             <p>{{capitalizeAndSplitDashedStrings(evolutionSpec)}}</p>
                         }
