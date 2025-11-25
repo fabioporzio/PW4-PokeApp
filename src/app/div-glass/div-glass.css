@@ -138,6 +138,22 @@
   background: linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0%, rgba(237, 168, 223, 0.16) 29.33%, rgba(229, 124, 208, 0.16) 60.58%, rgba(224, 102, 200, 0.16) 77.88%, rgba(220, 80, 192, 0.16) 100%);
 }
 
+:host(app-div-glass.variant-type-card) .type-card {
+  width: 1199px;
+  height: 320px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #FFF !important;
+  text-align: center !important;
+  font-size: 32px !important;
+  font-style: normal !important;
+  font-weight: 600 !important;
+  line-height: normal !important;
+  border-radius: 24px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0%, rgba(237, 168, 223, 0.16) 29.33%, rgba(229, 124, 208, 0.16) 60.58%, rgba(224, 102, 200, 0.16) 77.88%, rgba(220, 80, 192, 0.16) 100%);
+}
+
 :host(app-div-glass.variant-dashboard) .glass-card {
   width: 81.8rem;
   height: 70rem;

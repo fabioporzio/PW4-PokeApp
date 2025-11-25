@@ -965,12 +965,9 @@ a {
     display: flex;
     flex-direction: column;
     width: 100%;
-    /* gap: 32px; */
-    gap: 93px;
-    ;
+    gap: 32px;
     align-items: center;
-    /* margin-bottom: 36px; */
-    margin-bottom: 80px;
+    margin-bottom: 36px;
 }
 
 .stat-container {
