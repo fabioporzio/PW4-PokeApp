@@ -1,3 +1,4 @@
+@import "primeicons/primeicons.css";
 a {
     text-decoration: none;
 }
@@ -346,7 +347,8 @@ a {
     z-index: 100;
     width: 64%;
     justify-content: flex-start;
-    padding-left: 126px;
+    padding-left: 136px;
+    padding-top: 40px;
 }
 
 .header-det {
@@ -354,8 +356,6 @@ a {
     flex-direction: column;
     align-items: center;
 }
-
-
 
 .pokemon-img-front {
     width: 454px;
@@ -382,7 +382,7 @@ a {
     width: 100%;
     display: flex;
     flex-direction: row;
-    align-items: center;
+    /* align-items: center; */
     z-index: 1;
     /* background: rgba(0, 0, 0, 0.25);
     backdrop-filter: blur(60px);
@@ -415,7 +415,8 @@ a {
     display: flex;
     flex-direction: column;
     flex-direction: end;
-    padding: 20px;
+    padding: 44px;
+    align-items: center;
 }
 
 #nav {
@@ -516,8 +517,17 @@ a {
 /* Transizioni smooth per gli elementi interattivi */
 .button-previus {
     transition: transform 0.3s ease, opacity 0.3s ease;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
 }
-
+.arrow-back-text{
+    color: white;
+    font-size: 20px;
+}
+.arrow-icon{
+    width: 100px;
+}
 .button-previus:hover {
     transform: scale(1.1);
     opacity: 0.8;
@@ -916,13 +926,18 @@ a {
     height: 37px;
     cursor: pointer;
 }
-
+.shiny-icon:active {
+    color:yellow;
+}
 .button-next {
-    display: flex;
+        display: flex;
     flex-direction: row;
     justify-content: center;
-    gap: 40px;
+    position: absolute;
+    gap: 404px;
     z-index: 1000;
+    top: 410px;
+    left: 139px;
 }
 
 .arrow-icon-next {
@@ -953,11 +968,21 @@ a {
 ::ng-deep .p-tab-active {
     color: white !important;
 }
-
+.sound{
+    position: absolute; 
+    width: 24px;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
 .hed {
     display: flex;
     flex-direction: row;
-    gap: 10px;
+    /* gap: 10px; */
+    /* justify-content: space-between; */
+    width: 100%;
+    justify-content: center;
+    position: relative;
 }
 
 .stats-section {
@@ -966,7 +991,7 @@ a {
     flex-direction: column;
     width: 100%;
     /* gap: 32px; */
-    gap: 93px;
+    gap: 38px;
     ;
     align-items: center;
     /* margin-bottom: 36px; */
@@ -996,7 +1021,7 @@ a {
 
 .stat-bar {
     width: 352.5px;
-    height: 24.87px;
+    height: 10px;
     background-color: rgba(255, 255, 255, 0.08);
     border-radius: 30px;
     overflow: hidden;
@@ -1049,4 +1074,7 @@ a {
 .moves-table tbody tr td {
     background: rgba(100, 100, 100, 0.9); /* colore diverso se vuoi distinguere */
     border-radius: 10px;
+}
+::ng-deep .pi{
+    color: white;
 }
