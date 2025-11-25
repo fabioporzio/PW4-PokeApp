@@ -12,6 +12,7 @@ import { SelectModule } from 'primeng/select';
 import { TabsModule } from 'primeng/tabs';
 import { ProgressBarModule } from 'primeng/progressbar';
 
+
 @Component({
   selector: 'app-pokemon-details',
   imports: [NavBar, RouterLink, DivGlass, TabsModule, SelectModule, TableModule, ProgressBarModule],
@@ -23,7 +24,7 @@ export class PokemonDetails {
 
   private readonly route = inject(ActivatedRoute);
   private readonly pokemonService = inject(PokemonService)
-
+  displayedShinyIcon = "";
   pokemon: Partial<Pokemon> = {}
   evolutionChain: Partial<EvolutionChain> = {};
   moves: { [key: string]: Move[] } = {};
@@ -61,7 +62,7 @@ export class PokemonDetails {
   async ngOnInit() {
     this.route.paramMap.subscribe(async params => {
       const pokemonName = params.get("name");
-
+      this.displayedShinyIcon = "/materials/shiny-icon.svg";
       this.pokemon = await this.pokemonService.getPokemon(pokemonName!);
       console.log(this.pokemon)
       this.audio = new Audio(this.pokemon.cryUrl);
@@ -96,9 +97,12 @@ export class PokemonDetails {
   toggleSprite() {
     if (this.displayedSprite === this.pokemon.spriteUrl) {
       this.displayedSprite = this.pokemon.shinySpriteUrl!;
+      this.displayedShinyIcon = "/materials/shiny-icon-active.svg";
+
     }
     else {
       this.displayedSprite = this.pokemon.spriteUrl!;
+      this.displayedShinyIcon = "/materials/shiny-icon.svg";
     }
   }
 
