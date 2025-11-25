@@ -443,6 +443,7 @@ export class PokemonService {
             height: pokemondetails.height / 10,
             weight: pokemondetails.weight / 10,
             spriteUrl: pokemondetails.sprites.other['home'].front_default,
+            shinySpriteUrl: pokemondetails.sprites.other['home'].front_shiny,
             hp: pokemondetails.stats[0].base_stat,
             attack: pokemondetails.stats[1].base_stat,
             defense: pokemondetails.stats[2].base_stat,
