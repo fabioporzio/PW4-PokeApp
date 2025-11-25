@@ -29,7 +29,7 @@
     right: 0;
     z-index: 0;
     background: none;
-    opacity: 0.4;
+    opacity: 0.3;
 }
 
 .bottom-background-image {
@@ -38,7 +38,7 @@
     bottom: 0;
     z-index: 0;
     background: none;
-    opacity: 0.4;
+    opacity: 0.3;
 }
 
 .title {
