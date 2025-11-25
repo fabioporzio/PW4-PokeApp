@@ -13,6 +13,7 @@ export interface Pokemon {
     height: number;
     weight: number;
     spriteUrl: string;
+    shinySpriteUrl: string;
     hp: number;
     attack: number;
     defense: number;

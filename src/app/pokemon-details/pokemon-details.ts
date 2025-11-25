@@ -10,10 +10,11 @@ import { Table, TableModule } from 'primeng/table';
 import { Move } from '../models/move';
 import { SelectModule } from 'primeng/select';
 import { TabsModule } from 'primeng/tabs';
+import { ProgressBarModule } from 'primeng/progressbar';
 
 @Component({
   selector: 'app-pokemon-details',
-  imports: [NavBar, RouterLink, DivGlass, TabsModule, SelectModule, TableModule],
+  imports: [NavBar, RouterLink, DivGlass, TabsModule, SelectModule, TableModule, ProgressBarModule],
   templateUrl: './pokemon-details.html',
   styleUrl: './pokemon-details.css',
 })
@@ -27,6 +28,7 @@ export class PokemonDetails {
   evolutionChain: Partial<EvolutionChain> = {};
   moves: { [key: string]: Move[] } = {};
   abilities: Ability[] = [];
+  displayedSprite: string = "";
 
   movesCategories = [
     { name: "Physical" },
@@ -63,6 +65,9 @@ export class PokemonDetails {
       this.pokemon = await this.pokemonService.getPokemon(pokemonName!);
       console.log(this.pokemon)
       this.audio = new Audio(this.pokemon.cryUrl);
+      this.displayedSprite = this.pokemon.spriteUrl!;
+      console.log(this.displayedSprite)
+
       this.evolutionChain = await this.pokemonService.getEvolutionChain(pokemonName!);
       console.log(this.evolutionChain);
 
@@ -74,8 +79,35 @@ export class PokemonDetails {
     });
 
   }
+
+  getStatPercentage(value: number): string {
+    const max = 255;
+    const percentage = (value / max) * 100;
+    return percentage + '%';
+  }
+
+  getStatColor(value: number): string {
+    if (value < 60) return '#ff5959';    
+    if (value < 100) return '#f5ac78';   
+    if (value < 150) return '#fae078';   
+    return '#9bcc50'; 
+  }
+
+  toggleSprite() {
+    if (this.displayedSprite === this.pokemon.spriteUrl) {
+      this.displayedSprite = this.pokemon.shinySpriteUrl!;
+    }
+    else {
+      this.displayedSprite = this.pokemon.spriteUrl!;
+    }
+  }
+
   play() {
     this.audio.play();
+  }
+
+  pause() {
+    this.audio.pause();
   }
 
   filterMovesCategory(value: string | null, filterCallback: (val: any) => void) {
@@ -86,9 +118,6 @@ export class PokemonDetails {
     filterCallback(value); // Updates the table filter
   }
 
-  pause() {
-    this.audio.pause();
-  }
   capitalizeFirstLetter(name: string | undefined): string {
     if (!name) return '';
     return name.charAt(0).toUpperCase() + name.slice(1);
