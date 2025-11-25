@@ -1,19 +1,18 @@
-:host {
-  display: none;
-}
-
-@media (max-width: 1024px) {
+@media (max-width: 576px) {
   :host {
     display: block;
     position: fixed;
-    top: 0.9rem;
-    right: 1rem;
+    top: 2.8rem;
+    left: 1.4rem;
     z-index: 4000;
   }
 
   .hamburger-wrapper {
     position: relative;
     z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .hamburger-btn {
@@ -28,8 +27,8 @@
     cursor: pointer;
     position: relative;
     z-index: 3;
-    top: 1rem;
-    left: 1rem;
+    top: 0;
+    left: 0;
   }
 
   .hamburger-btn span {

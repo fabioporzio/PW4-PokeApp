@@ -16,7 +16,7 @@
 
                 <div class="header-pokemon-details">
 
-                    <button [routerLink]="'/pokedex'" class="button-previus">
+                    <button [routerLink]="'/pokedex'" [queryParams]="getPreservedQueryParams()" class="button-previus">
                         <i class="pi pi-angle-left" style="font-size: 2.5rem"></i>
                         <h4 class="arrow-back-text">Back</h4>
                     </button>
@@ -46,18 +46,18 @@
                 @if (pokemon.id) {
                 <div class="button-next">
                     @if (pokemon.id===1) {
-                        <img class="arrow-icon-previus" src="/materials/arrow-icon-shadow.svg">
+                    <img class="arrow-icon-previus" src="/materials/arrow-icon-shadow.svg">
                     }@else {
-                        <img class="arrow-icon-previus" routerLink="/pokemon/{{
-                        pokemon.id-1 }}" src="/materials/arrow-icon.svg">
+                    <img class="arrow-icon-previus" routerLink="/pokemon/{{
+                        pokemon.id-1 }}" [queryParams]="getPreservedQueryParams()" src="/materials/arrow-icon.svg">
                     }
                     @if (pokemon.id===10001) {
-                        <img class="arrow-icon-next" src="/materials/arrow-icon-shadow.svg">
+                    <img class="arrow-icon-next" src="/materials/arrow-icon-shadow.svg">
                     }@else {
-                        <img class="arrow-icon-next" routerLink="/pokemon/{{
-                        pokemon.id+1 }}" src="/materials/arrow-icon.svg">
+                    <img class="arrow-icon-next" routerLink="/pokemon/{{
+                        pokemon.id+1 }}" [queryParams]="getPreservedQueryParams()" src="/materials/arrow-icon.svg">
                     }
-                    
+
                 </div>
                 }
 
@@ -79,9 +79,9 @@
                 <app-div-glass class="variant-p-table">
                     <p-tabs value="0">
                         <p-tablist>
-                            <p-tab value="0">ABOUT</p-tab>
-                            <p-tab value="1">STATS</p-tab>
-                            <p-tab value="2">MOVES</p-tab>
+                            <p-tab value="0">About</p-tab>
+                            <p-tab value="1">Stats</p-tab>
+                            <p-tab value="2">Strengths & <br> Weaknesses</p-tab>
                         </p-tablist>
                         <p-tabpanels>
                             <p-tabpanel value="0">
@@ -182,35 +182,16 @@
                                 </section>
                             </p-tabpanel>
                             <p-tabpanel value="2">
-                                <section class="moves-section">
-                                    <table class="moves-table">
-                                        <thead class="move-table-header">
-                                            <tr>
-                                                <th>LV.</th>
-                                                <th>Name</th>
-                                                <th>Type</th>
-                                                <th>Cat.</th>
-                                                <th>BP</th>
-                                                <th>Acc.</th>
-                                                <th>PP</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            @for (levelMove of moves['levelMoves']; track $index) {
-                                            <tr>
-                                                <td>{{levelMove.learnedAt}}</td>
-                                                <td>{{capitalizeAndSplitDashedStrings(levelMove.name)}}</td>
-                                                <td>{{capitalizeFirstLetter(levelMove.type)}}</td>
-                                                <td><img src="/materials/moves-category/{{levelMove.category}}.svg">
-                                                </td>
-                                                <td>{{levelMove.power}}</td>
-                                                <td>{{levelMove.accuracy}}</td>
-                                                <td>5</td>
-                                            </tr>
-                                            }
-                                        </tbody>
-                                    </table>
-                                </section>
+                                <div class="w-s-container">
+                                    <div class="w-container">
+                                        <h2>Weaknesses</h2>
+                                        <!-- ALGORTIHM TODO -->
+                                    </div>
+                                    <div class="s-container">
+                                        <h2>Strengths</h2>
+                                        <!-- ALGORTIHM TODO -->
+                                    </div>
+                                </div>
                             </p-tabpanel>
                         </p-tabpanels>
                     </p-tabs>
@@ -218,36 +199,79 @@
             </div>
         </div>
     </div>
-    <!-- 
-    <section class="moves-section">
-        <h2>Moves</h2>
 
-    </section> -->
 
-    <!-- <section class="evolution-chain-section">
-                        <h2>Evolution Chain</h2>
-                        <div class="evolution-chain-container">
-                            <div class="first-stage">
-                                <a class="link"
-                                    routerLink="/pokemon/{{ evolutionChain.firstStage?.pokemonCard?.name }}">
+
+
+</div>
+<div class="poke-evo-moves-container">
+    <p-tabs value="1">
+        <p-tablist>
+            <app-div-glass class="variant-section-info">
+                <p-tab class="section-info" value="0">Moves</p-tab>
+                <p-tab class="section-info" value="1">Evolution Line</p-tab>
+                <p-tab class="section-info" value="2">Abilities</p-tab>
+            </app-div-glass>
+        </p-tablist>
+        <p-tabpanels>
+            <p-tabpanel value="1">
+
+                <section class="evolution-chain-section">
+                    <div class="evolution-chain-container">
+                        <div class="first-stage">
+                            <a class="link" routerLink="/pokemon/{{ evolutionChain.firstStage?.pokemonCard?.name }}">
+                                <app-div-glass class="variant-pokemon-card">
+                                    <div
+                                        class="pokemon-sprite type-{{evolutionChain.firstStage?.pokemonCard?.types?.[0]?.name}}">
+                                        <img src="{{ evolutionChain.firstStage?.pokemonCard?.spriteUrl }}"
+                                            alt="{{ capitalizeFirstLetter(evolutionChain.firstStage?.pokemonCard?.name!) }}'s sprite.">
+                                    </div>
+
+                                    <div class="pokemon-data">
+                                        <div class="pokemon-overview">
+                                            <span class="pokemon-number">#{{
+                                                evolutionChain.firstStage?.pokemonCard?.id }}</span>
+                                            <span class="pokemon-name">{{
+                                                capitalizeFirstLetter(evolutionChain.firstStage?.pokemonCard?.name!)
+                                                }}</span>
+                                        </div>
+                                        <div class="pokemon-types">
+                                            @for (type of evolutionChain.firstStage?.pokemonCard?.types; track
+                                            $index) {
+                                            <img class="pokemon-type" src="/materials/types-icons/{{ type.name }}.png"
+                                                alt=" {{capitalizeFirstLetter(type.name)}}'s icon.">
+                                            }
+                                        </div>
+                                    </div>
+                                </app-div-glass>
+                            </a>
+                        </div>
+
+                        @if (evolutionChain.secondStages?.length! > 0) {
+                        <div class="second-stages">
+                            @for (secondStage of evolutionChain.secondStages; track $index) {
+
+                            <article class="evolution-details">
+                                <i class="pi pi-chevron-right" style="font-size: 2rem"></i>
+
+
+
+                                <a class="link" routerLink="/pokemon/{{ secondStage.pokemonCard.name }}">
                                     <app-div-glass class="variant-pokemon-card">
-                                        <div
-                                            class="pokemon-sprite type-{{evolutionChain.firstStage?.pokemonCard?.types?.[0]?.name}}">
-                                            <img src="{{ evolutionChain.firstStage?.pokemonCard?.spriteUrl }}"
-                                                alt="{{ capitalizeFirstLetter(evolutionChain.firstStage?.pokemonCard?.name!) }}'s sprite.">
+                                        <div class="pokemon-sprite type-{{secondStage.pokemonCard.types[0].name}}">
+                                            <img src="{{ secondStage.pokemonCard.spriteUrl }}"
+                                                alt="{{ capitalizeFirstLetter(secondStage.pokemonCard.name) }}'s sprite.">
                                         </div>
 
                                         <div class="pokemon-data">
                                             <div class="pokemon-overview">
-                                                <span class="pokemon-number">#{{
-                                                    evolutionChain.firstStage?.pokemonCard?.id }}</span>
-                                                <span class="pokemon-name">{{
-                                                    capitalizeFirstLetter(evolutionChain.firstStage?.pokemonCard?.name!)
+                                                <span class="pokemon-number">#{{ secondStage.pokemonCard.id
                                                     }}</span>
+                                                <span class="pokemon-name">{{
+                                                    capitalizeFirstLetter(secondStage.pokemonCard.name) }}</span>
                                             </div>
                                             <div class="pokemon-types">
-                                                @for (type of evolutionChain.firstStage?.pokemonCard?.types; track
-                                                $index) {
+                                                @for (type of secondStage.pokemonCard.types; track $index) {
                                                 <img class="pokemon-type"
                                                     src="/materials/types-icons/{{ type.name }}.png"
                                                     alt=" {{capitalizeFirstLetter(type.name)}}'s icon.">
@@ -256,100 +280,108 @@
                                         </div>
                                     </app-div-glass>
                                 </a>
-                            </div>
+                            </article>
 
-                            @if (evolutionChain.secondStages?.length! > 0) {
-                            <div class="second-stages">
-                                @for (secondStage of evolutionChain.secondStages; track $index) {
-
-                                <article class="evolution-details">
-                                    <div class="evolution-method">
-                                        <p>-></p>
-                                        <img class="evolution-sprite"
-                                            src="materials/pokemon-details/items-icons/{{secondStage.evolutionDetails?.evolutionSprite}}.png">
-                                        @for (evolutionSpec of secondStage.evolutionDetails?.evolutionSpecs; track
-                                        $index) {
-                                        <p>{{capitalizeAndSplitDashedStrings(evolutionSpec)}}</p>
-                                        }
-                                    </div>
-
-
-                                    <a class="link" routerLink="/pokemon/{{ secondStage.pokemonCard.name }}">
-                                        <app-div-glass class="variant-pokemon-card">
-                                            <div class="pokemon-sprite type-{{secondStage.pokemonCard.types[0].name}}">
-                                                <img src="{{ secondStage.pokemonCard.spriteUrl }}"
-                                                    alt="{{ capitalizeFirstLetter(secondStage.pokemonCard.name) }}'s sprite.">
-                                            </div>
-
-                                            <div class="pokemon-data">
-                                                <div class="pokemon-overview">
-                                                    <span class="pokemon-number">#{{ secondStage.pokemonCard.id
-                                                        }}</span>
-                                                    <span class="pokemon-name">{{
-                                                        capitalizeFirstLetter(secondStage.pokemonCard.name) }}</span>
-                                                </div>
-                                                <div class="pokemon-types">
-                                                    @for (type of secondStage.pokemonCard.types; track $index) {
-                                                    <img class="pokemon-type"
-                                                        src="/materials/types-icons/{{ type.name }}.png"
-                                                        alt=" {{capitalizeFirstLetter(type.name)}}'s icon.">
-                                                    }
-                                                </div>
-                                            </div>
-                                        </app-div-glass>
-                                    </a>
-                                </article>
-
-                                }
-                            </div>
                             }
-
-                            @if (evolutionChain.thirdStages?.length! > 0) {
-                            <div class="second-stages">
-                                @for (thirdStage of evolutionChain.thirdStages; track $index) {
-
-                                <article class="evolution-details">
-                                    <div class="evolution-method">
-                                        <p>-></p>
-                                        <img src="/materials/pokemon-details/items-icons/{{thirdStage.evolutionDetails?.evolutionSprite}}.png"
-                                            class="evolution-sprite">
-                                        @for (evolutionSpec of thirdStage.evolutionDetails?.evolutionSpecs; track
-                                        $index) {
-                                        <p>{{capitalizeAndSplitDashedStrings(evolutionSpec)}}</p>
-                                        }
-                                    </div>
-
-
-                                    <a class="link" routerLink="/pokemon/{{ thirdStage.pokemonCard.name }}">
-                                        <app-div-glass class="variant-pokemon-card">
-                                            <div class="pokemon-sprite type-{{ thirdStage.pokemonCard.types[0].name }}">
-                                                <img src="{{ thirdStage.pokemonCard.spriteUrl }}"
-                                                    alt="{{ capitalizeFirstLetter(thirdStage.pokemonCard.name) }}'s sprite.">
-                                            </div>
-
-                                            <div class="pokemon-data">
-                                                <div class="pokemon-overview">
-                                                    <span class="pokemon-number">#{{ thirdStage.pokemonCard.id }}</span>
-                                                    <span class="pokemon-name">{{
-                                                        capitalizeFirstLetter(thirdStage.pokemonCard.name) }}</span>
-                                                </div>
-                                                <div class="pokemon-types">
-                                                    @for (type of thirdStage.pokemonCard.types; track $index) {
-                                                    <img class="pokemon-type"
-                                                        src="/materials/types-icons/{{ type.name }}.png"
-                                                        alt=" {{capitalizeFirstLetter(type.name)}}'s icon.">
-                                                    }
-                                                </div>
-                                            </div>
-                                        </app-div-glass>
-                                    </a>
-                                </article>
-
-                                }
-                            </div>
-                            }
-
                         </div>
-                    </section> -->
+                        }
 
+                        @if (evolutionChain.thirdStages?.length! > 0) {
+                        <div class="second-stages">
+                            @for (thirdStage of evolutionChain.thirdStages; track $index) {
+
+                            <article class="evolution-details">
+
+                                <i class="pi pi-chevron-right" style="font-size: 2rem"></i>
+
+
+
+                                <a class="link" routerLink="/pokemon/{{ thirdStage.pokemonCard.name }}">
+                                    <app-div-glass class="variant-pokemon-card">
+                                        <div class="pokemon-sprite type-{{ thirdStage.pokemonCard.types[0].name }}">
+                                            <img src="{{ thirdStage.pokemonCard.spriteUrl }}"
+                                                alt="{{ capitalizeFirstLetter(thirdStage.pokemonCard.name) }}'s sprite.">
+                                        </div>
+
+                                        <div class="pokemon-data">
+                                            <div class="pokemon-overview">
+                                                <span class="pokemon-number">#{{ thirdStage.pokemonCard.id }}</span>
+                                                <span class="pokemon-name">{{
+                                                    capitalizeFirstLetter(thirdStage.pokemonCard.name) }}</span>
+                                            </div>
+                                            <div class="pokemon-types">
+                                                @for (type of thirdStage.pokemonCard.types; track $index) {
+                                                <img class="pokemon-type"
+                                                    src="/materials/types-icons/{{ type.name }}.png"
+                                                    alt=" {{capitalizeFirstLetter(type.name)}}'s icon.">
+                                                }
+                                            </div>
+                                        </div>
+                                    </app-div-glass>
+                                </a>
+                            </article>
+
+                            }
+                        </div>
+                        }
+
+                    </div>
+                </section>
+
+            </p-tabpanel>
+            <p-tabpanel value="0">
+
+                <section class="moves-section">
+                    <table class="moves-table">
+                        <thead class="move-table-header">
+                            <tr>
+                                <th>LV.</th>
+                                <th>Name</th>
+                                <th>Type</th>
+                                <th>Cat.</th>
+                                <th>BP</th>
+                                <th>Acc.</th>
+                                <th>PP</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (levelMove of moves['levelMoves']; track $index) {
+                            <tr>
+                                <td>{{levelMove.learnedAt}}</td>
+                                <td>{{capitalizeAndSplitDashedStrings(levelMove.name)}}</td>
+                                <td>{{capitalizeFirstLetter(levelMove.type)}}</td>
+                                <td><img src="/materials/moves-category/{{levelMove.category}}.svg">
+                                </td>
+                                <td>{{levelMove.power}}</td>
+                                <td>{{levelMove.accuracy}}</td>
+                                <td>5</td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </section>
+
+            </p-tabpanel>
+            <p-tabpanel value="2">
+                <section class="abilities-section">
+                    <table class="abilities-table">
+                        <thead class="abilities-table-header">
+                            <tr>
+                                <th>Number</th>
+                                <th>Name</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (ability of abilities; track $index) {
+                            <tr>
+                                <td>{{$index+1}}</td>
+                                <td>{{ability.name}}</td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </section>
+            </p-tabpanel>
+        </p-tabpanels>
+    </p-tabs>
 </div>

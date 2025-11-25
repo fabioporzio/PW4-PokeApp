@@ -6,8 +6,8 @@
 
 <div class="global-container">
     <header>
-        <app-hamburger-menu class="hamburger-menu"></app-hamburger-menu>
-        <app-nav-bar></app-nav-bar>
+        <app-hamburger-menu class="only-mobile"></app-hamburger-menu>
+        <app-nav-bar class="only-desktop"></app-nav-bar>
         <h1 class="title">Pokedex</h1>
     </header>
     <main>
@@ -19,6 +19,7 @@
                 [allTypes]="allTypes"
                 (typeFilterChange)="onTypeFilterChange($event)"
                 (abilityFilterChange)="onAbilityFilterChange($event)"
+                (clearFiltersClick)="onClearAllFilters()"
             >
             </app-search-bar>
 
@@ -30,7 +31,10 @@
             } @else {
                 <section class="pokemon-list">
                     @for (pokemon of displayedPokemonCards; track $index) {
-                    <a class="link" routerLink="/pokemon/{{ pokemon.name }}">
+                    <a class="link" 
+                       [routerLink]="['/pokemon', pokemon.name]"
+                       [queryParams]="getCurrentQueryParams()"
+                       queryParamsHandling="merge">
                         <app-div-glass class="variant-pokemon-card">
                             <div class="pokemon-sprite type-{{pokemon.types[0].name}}">
                                 <img src="{{ pokemon.spriteUrl }}"

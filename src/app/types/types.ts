@@ -24,7 +24,6 @@ export class Types {
   async ngOnInit() {
     try {
       this.types = await this.pokemonService.getTypes();
-      console.log(this.types)
     } 
     catch (error) {
       console.error('Errore nel caricamento dei tipi', error);

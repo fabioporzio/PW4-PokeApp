@@ -13,6 +13,26 @@ img {
   user-select: none;
 }
 
+@media (max-width: 576px) {
+  .only-mobile {
+    display: block ;
+  }
+
+  .only-desktop {
+    display: none ;
+  }
+}
+
+@media (min-width: 0px) {
+  .only-mobile {
+    display: none ;
+  }
+
+  .only-desktop {
+    display: block ;
+  }
+}
+
 @media (max-width: 1024px) {
   html,
   body {

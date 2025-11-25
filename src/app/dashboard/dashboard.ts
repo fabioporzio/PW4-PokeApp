@@ -36,7 +36,7 @@ export class Dashboard implements OnInit {
         this.totalPokemon = stats.totalPokemon;
         this.totalTypes = stats.totalTypes;
 
-        //BAR: POKÉMON PER TIPO
+        // BAR: POKÉMON PER TIPO
         const typeColors = stats.pokemonPerType.labels.map((name) =>
           this.getTypeColor(name)
         );
@@ -53,7 +53,7 @@ export class Dashboard implements OnInit {
           ],
         };
 
-        //BAR: POKÉMON PER COLORE
+        // BAR: POKÉMON PER COLORE
         const colorColors = stats.pokemonPerColor.labels.map((name) =>
           this.getPokemonColorColor(name)
         );
@@ -70,7 +70,7 @@ export class Dashboard implements OnInit {
           ],
         };
 
-        //BAR: POKÉMON PER FORMA
+        // BAR: POKÉMON PER FORMA
         const shapeColors = stats.pokemonPerShape.labels.map((name) =>
           this.getShapeColor(name)
         );
@@ -95,11 +95,9 @@ export class Dashboard implements OnInit {
       },
     });
   }
-
-  //  OPZIONI GRAFICI – ottimizzate per sfondo scuro / vetro
   private initChartOptions(): void {
-    const axisTickColor = '#9CA3AF';
-    const gridColor = 'rgba(148, 163, 184, 0.25)';
+    const axisTickColor = '#d2dcecff';
+    const gridColor = 'rgba(169, 186, 202, 0.06)';
     const labelColor = '#E5E7EB';
 
     this.barOptions = {
@@ -107,7 +105,7 @@ export class Dashboard implements OnInit {
       maintainAspectRatio: false,
       plugins: {
         legend: {
-         display: false,
+          display: false,
           labels: {
             color: labelColor,
           },
@@ -117,7 +115,7 @@ export class Dashboard implements OnInit {
             label: (ctx: any) => {
               const label = ctx.dataset.label || '';
               const value = ctx.parsed.y ?? ctx.raw;
-              return `${label}: ${value}`;
+              return label ? `${label}: ${value}` : `${value}`;
             },
           },
         },
@@ -132,11 +130,16 @@ export class Dashboard implements OnInit {
           grid: { color: gridColor },
         },
       },
+      elements: {
+        bar: {
+          borderRadius: 8,
+          borderSkipped: false,
+        },
+      },
     };
   }
 
   // Colore ufficiale per ogni tipo
-
   private getTypeColor(typeName: string): string {
     const map: Record<string, string> = {
       normal: '#A8A77A',
@@ -165,7 +168,6 @@ export class Dashboard implements OnInit {
   }
 
   // Colori per le categorie
-
   private getPokemonColorColor(colorName: string): string {
     const map: Record<string, string> = {
       black: '#111827',

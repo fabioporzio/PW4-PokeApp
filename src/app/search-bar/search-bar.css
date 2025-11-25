@@ -37,16 +37,278 @@
   outline: none;
   padding: 0;
   margin: 0 4px;
+  font-family: 'Montserrat', sans-serif;
 }
 
 #app-search-bar:focus {
   outline: none;
 }
 
+#app-search-bar::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* ============================================
+   NUOVO CONTENITORE FILTRI ATTIVI
+   Posizionato SOTTO la Search Bar
+   ============================================ */
+
+.active-filters-display {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  width: 100%;
+  box-sizing: border-box;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Contenitore Glass Unico - Badge Filtri */
+.filter-type-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: auto;
+  height: 32px;
+  padding: 0 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+  
+  /* Effetto Glass dal tema Pokedex */
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1),
+              inset 0 1px 0 rgba(255, 255, 255, 0.5),
+              inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+  
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+/* Badge Abilità - Mostra testo completo */
+.filter-ability-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  height: 32px;
+  padding: 0 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+  
+  /* Effetto Glass dal tema Pokedex */
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1),
+              inset 0 1px 0 rgba(255, 255, 255, 0.5),
+              inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+  
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.filter-ability-chip::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.8),
+      transparent);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Effetto luce superiore - come nella glass-card */
+.filter-type-chip::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.8),
+      transparent);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Icona Tipo - Centrata nel chip compresso */
+.type-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+/* Nome Tipo */
+.type-name-text {
+  color: #FFF;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+/* Iniziale Abilità */
+.ability-initial {
+  color: #FFF;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+/* Nome completo Abilità */
+.ability-name-text {
+  color: #FFF;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+/* Bottone X - Sempre visibile */
+.remove-x-btn {
+  width: 16px;
+  height: 32px;
+  opacity: 1;
+  padding: 0;
+  margin: 0;
+  margin-left: 4px;
+  background: transparent;
+  border: none;
+  color: #FFF;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+/* Bottone X per abilità - sempre visibile */
+.filter-ability-chip .remove-x-btn {
+  width: 16px;
+  opacity: 1;
+  margin-left: 4px;
+}
+
+/* HOVER: Espansione del Contenitore Glass */
+.filter-type-chip:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: scale(1.05);
+}
+
+/* HOVER: Icona Tipo scala leggermente */
+.filter-type-chip:hover .type-icon {
+  transform: scale(1.05);
+}
+
+/* Variante Abilità - Gradiente viola */
+.ability-chip {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0));
+}
+
+.ability-chip:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* ============================================
+   PROTEZIONE MOBILE - Contenitore Filtri Attivi
+   ============================================ */
+
+@media (max-width: 767px) {
+  .active-filters-display {
+    padding: 10px 12px;
+    gap: 6px;
+  }
+
+  .filter-type-chip {
+    height: 28px;
+    padding: 0 8px;
+  }
+
+  .filter-ability-chip {
+    height: 28px;
+    padding: 0 8px;
+  }
+
+  .type-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .type-name-text {
+    font-size: 11px;
+  }
+
+  .ability-name-text {
+    font-size: 11px;
+  }
+
+  .remove-x-btn {
+    width: 14px;
+    font-size: 16px;
+  }
+}
+
+/* ============================================
+   RIMOZIONE VECCHIO CODICE DESKTOP BADGES
+   ============================================ */
+
+/* Rimosso il codice della .filter-badges-container e media query desktop */
+
 .types-filter-wrapper {
   position: relative;
   width: 100%;
-  max-width: 540px;
+  max-width: 512px;
   margin: 0 auto;
 }
 
@@ -54,7 +316,7 @@
   position: absolute;
   top: calc(100% + 12px);
   left: 0;
-  right: 0;
+  width: 100%;
   padding: 20px;
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(60px);
@@ -65,6 +327,7 @@
               inset 0 1px 0 rgba(255, 255, 255, 0.5),
               inset 0 -1px 0 rgba(255, 255, 255, 0.1);
   z-index: 1000;
+  box-sizing: border-box;
   animation: slideDownFade 0.3s ease;
 }
 
@@ -110,7 +373,7 @@
   border: none;
   border-radius: 8px;
   color: #B0B0B0;
-  font-family: Inter, sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -187,12 +450,11 @@
 
 .type-badge span {
   color: #FFF;
-  font-family: Inter, sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 11px;
   font-weight: 600;
   text-align: center;
   text-transform: capitalize;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
   pointer-events: none;
 }
 
@@ -237,7 +499,7 @@
   margin: 15px 0 10px 0;
   padding-bottom: 8px;
   border-bottom: 2px solid rgba(255, 255, 255, 0.25);
-  font-family: Inter, sans-serif;
+  font-family: 'Montserrat', sans-serif;
   letter-spacing: 1px;
   text-transform: uppercase;
 }
@@ -255,7 +517,7 @@
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 10px;
   color: #FFFFFF;
-  font-family: Inter, sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 14px;
   font-weight: 500;
   text-align: left;
@@ -309,7 +571,7 @@
   width: 28px;
   height: 24px;
   color: rgba(255, 255, 255, 0.6);
-  font-family: Inter, sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 11px;
   font-weight: 700;
   cursor: pointer;
@@ -334,9 +596,21 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 18px;
-  padding-top: 15px;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin-bottom: 18px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.global-clear {
+  justify-content: center;
+  margin-top: 12px;
+  padding-top: 12px;
+}
+
+.global-clear-btn {
+  width: 100%;
+  text-align: center;
+  justify-content: center;
 }
 
 .clear-btn {
@@ -346,7 +620,7 @@
   border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 10px;
   color: #FFF;
-  font-family: Inter, sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
@@ -389,30 +663,35 @@
 
 .selection-info {
   color: rgba(255, 255, 255, 0.8);
-  font-family: Inter, sans-serif;
+  font-family: 'Montserrat', sans-serif;
   font-size: 13px;
   font-weight: 600;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 }
 
 @media (max-width: 576px) {
-  .type-badge {
+  /* Regole esistenti per i type-badge nel pannello filtri */
+  .types-container .type-badge {
     padding: 2px 8px 2px 2px;
     width: 96px;
     flex-direction: row;
     gap: 0;
   }
-  .type-badge img {
+  .types-container .type-badge img {
     width: 28px;
     height: 28px;
   }
-  .type-badge span {
+  .types-container .type-badge span {
     font-size: 12px;
+  }
+  
+  /* PROTEZIONE: Assicura che i badge nella search bar siano nascosti */
+  .filter-badges-container {
+    display: none !important;
   }
 }
 
 @media (max-width: 432px) {
-  .type-badge {
+  .types-container .type-badge {
     margin: 0 8px;
   }
   .clear-btn {
@@ -426,13 +705,55 @@
 }
 
 @media (max-width: 360px) {
-  .type-badge {
+  .types-container .type-badge {
     margin: 0 2px;
   }
 }
 
 @media (max-width: 320px) {
-  .type-badge {
+  .types-container .type-badge {
     margin: 0 -2px;
+  }
+}
+
+@media (max-width: 768px) {
+  .active-filters-display {
+    width: 480px;
+  }
+}
+
+@media (max-width: 640px) {
+  .active-filters-display {
+    width: 440px;
+  }
+}
+
+@media (max-width: 576px) {
+  .active-filters-display {
+    width: 420px;
+  }
+}
+
+@media (max-width: 480px) {
+  .active-filters-display {
+    width: 400px;
+  }
+}
+
+@media (max-width: 432px) {
+  .active-filters-display {
+    width: 340px;
+  }
+}
+
+@media (max-width: 360px) {
+  .active-filters-display {
+    width: 320px;
+  }
+}
+
+@media (max-width: 320px) {
+  .active-filters-display {
+    width: 260px;
   }
 }
