@@ -913,6 +913,7 @@ a {
     gap: 50px !important;
     border: none !important;
     padding: 34px !important;
+    align-items: center;
 }
 
 ::ng-deep .p-tab {
@@ -989,7 +990,8 @@ a {
     transition: width 0.4s ease;
 }
 
-.moves-section {
+.moves-section,
+.abilities-section {
     font-size: 14px;
     width: 100%;
     width: 100%;
@@ -1011,21 +1013,30 @@ a {
     width: 90%;
     text-align: center;
 }
-
-.moves-table th{
+.abilities-table{
+    border-collapse: separate;
+    border-spacing: 0 10px;
+    width: 50%;
+    text-align: center;
+}
+.moves-table th,
+.abilities-table th{
     background: rgba(71, 70, 70, 0.447);
 }
 
-.moves-table td {
+.moves-table td ,
+.abilities-table td{
     padding: 10px;
     background: rgba(59, 59, 59, 0.268);
 }
 
 /* Header arrotondato */
-.moves-table thead th:first-child {
+.moves-table thead th:first-child,
+.abilities-table thead th:first-child {
     border-top-left-radius: 10px;
 }
-.moves-table thead th:last-child {
+.moves-table thead th:last-child, 
+.abilities-table thead th:last-child {
     border-top-right-radius: 10px;
 }
 
@@ -1038,8 +1049,32 @@ a {
     z-index: 1;
     position: relative;
 }
+.section-info{
+    color: #FFFFFF80 !important;
+    padding:6px 12px;
+    border-radius: 12px;
+    background-color: none !important;
+}
+.section-info:active{
+    
+background: rgba(217, 217, 217, 0.20);
+}
+.section-info:focus{
+    background: rgba(217, 217, 217, 0.20);
+}
 
-
-
-
+.w-s-container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+}
+.w-container,
+.s-container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 50%;
+    align-items: center;
+}
 

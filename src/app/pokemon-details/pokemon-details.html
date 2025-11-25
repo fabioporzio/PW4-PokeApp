@@ -81,7 +81,7 @@
                         <p-tablist>
                             <p-tab value="0">About</p-tab>
                             <p-tab value="1">Stats</p-tab>
-                            <p-tab value="2">Weakness</p-tab>
+                            <p-tab value="2">Strengths & <br> Weaknesses</p-tab>
                         </p-tablist>
                         <p-tabpanels>
                             <p-tabpanel value="0">
@@ -182,35 +182,16 @@
                                 </section>
                             </p-tabpanel>
                             <p-tabpanel value="2">
-                                <section class="moves-section">
-                                    <table class="moves-table">
-                                        <thead class="move-table-header">
-                                            <tr>
-                                                <th>LV.</th>
-                                                <th>Name</th>
-                                                <th>Type</th>
-                                                <th>Cat.</th>
-                                                <th>BP</th>
-                                                <th>Acc.</th>
-                                                <th>PP</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            @for (levelMove of moves['levelMoves']; track $index) {
-                                            <tr>
-                                                <td>{{levelMove.learnedAt}}</td>
-                                                <td>{{capitalizeAndSplitDashedStrings(levelMove.name)}}</td>
-                                                <td>{{capitalizeFirstLetter(levelMove.type)}}</td>
-                                                <td><img src="/materials/moves-category/{{levelMove.category}}.svg">
-                                                </td>
-                                                <td>{{levelMove.power}}</td>
-                                                <td>{{levelMove.accuracy}}</td>
-                                                <td>5</td>
-                                            </tr>
-                                            }
-                                        </tbody>
-                                    </table>
-                                </section>
+                                <div class="w-s-container">
+                                    <div class="w-container">
+                                        <h2>Weaknesses</h2>
+                                        <!-- ALGORTIHM TODO -->
+                                    </div>
+                                    <div class="s-container">
+                                        <h2>Strengths</h2>
+                                        <!-- ALGORTIHM TODO -->
+                                    </div>
+                                </div>
                             </p-tabpanel>
                         </p-tabpanels>
                     </p-tabs>
@@ -224,14 +205,16 @@
 
 </div>
 <div class="poke-evo-moves-container">
-    <p-tabs value="0">
+    <p-tabs value="1">
         <p-tablist>
-            <p-tab value="0">Evolution Line</p-tab>
-            <p-tab value="1">Moves</p-tab>
-            <p-tab value="2">Abilities</p-tab>
+            <app-div-glass class="variant-section-info">
+                <p-tab class="section-info" value="0">Moves</p-tab>
+                <p-tab class="section-info" value="1">Evolution Line</p-tab>
+                <p-tab class="section-info" value="2">Abilities</p-tab>
+            </app-div-glass>
         </p-tablist>
         <p-tabpanels>
-            <p-tabpanel value="0">
+            <p-tabpanel value="1">
 
                 <section class="evolution-chain-section">
                     <div class="evolution-chain-container">
@@ -269,8 +252,8 @@
                             @for (secondStage of evolutionChain.secondStages; track $index) {
 
                             <article class="evolution-details">
-                                    <i class="pi pi-chevron-right" style="font-size: 2rem"></i>
-                                    
+                                <i class="pi pi-chevron-right" style="font-size: 2rem"></i>
+
 
 
                                 <a class="link" routerLink="/pokemon/{{ secondStage.pokemonCard.name }}">
@@ -308,9 +291,9 @@
                             @for (thirdStage of evolutionChain.thirdStages; track $index) {
 
                             <article class="evolution-details">
- 
-                                    <i class="pi pi-chevron-right" style="font-size: 2rem"></i>
-                                    
+
+                                <i class="pi pi-chevron-right" style="font-size: 2rem"></i>
+
 
 
                                 <a class="link" routerLink="/pokemon/{{ thirdStage.pokemonCard.name }}">
@@ -346,7 +329,7 @@
                 </section>
 
             </p-tabpanel>
-            <p-tabpanel value="1">
+            <p-tabpanel value="0">
 
                 <section class="moves-section">
                     <table class="moves-table">
@@ -380,7 +363,24 @@
 
             </p-tabpanel>
             <p-tabpanel value="2">
-
+                <section class="abilities-section">
+                    <table class="abilities-table">
+                        <thead class="abilities-table-header">
+                            <tr>
+                                <th>Number</th>
+                                <th>Name</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (ability of abilities; track $index) {
+                            <tr>
+                                <td>{{$index+1}}</td>
+                                <td>{{ability.name}}</td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </section>
             </p-tabpanel>
         </p-tabpanels>
     </p-tabs>
