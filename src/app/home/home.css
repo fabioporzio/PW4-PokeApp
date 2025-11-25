@@ -190,18 +190,6 @@
 }
 
 @media (max-width: 1024px) and (min-width: 481px) {
-  .navbar {
-    display: none;
-  }
-
-  .hamburger-menu {
-    display: block;
-    position: fixed;
-    top: 16px;
-    left: 16px;
-    z-index: 1100;
-  }
-
   .home-container {
     position: relative;
     width: 100%;
@@ -371,18 +359,6 @@
     max-width: 100%;
     width: 100%;
     position: relative;
-  }
-
-  .navbar {
-    display: none;
-  }
-
-  .hamburger-menu{
-    display: block;
-    position: fixed;
-    top: 16px;
-    left: 16px;
-    z-index: 1100;
   }
 
   .home-container {
