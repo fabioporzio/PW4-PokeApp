@@ -109,24 +109,19 @@ a {
 
 #psychic1 {
     position: absolute;
-    left: 297px;
-    top: -467px;
+    left: 532px;
+    top: -291px;
     filter: blur(-11.5px);
-    /* width: 943.164px; */
-    /* height: 481.089px; */
-    /* transform: rotate(-159.751deg); */
-    width: 713.385px;
-    height: 713.385px;
+    width: 500px;
+    height: 500px;
+    transform: rotate(45deg);
 }
 
 #psychic2 {
     position: absolute;
     flex-shrink: 0;
-    /* top: 313px; */
-    /* width: 428.633px; */
-    /* height: 339.768px; */
-    height: 769.516px;
-    left: -368px;
+    left: -144px;
+    top: 214px;
 }
 
 #grass1 {
@@ -152,9 +147,10 @@ a {
 }
 
 #poison1 {
-    position: absolute;
-    top: -225px;
-    left: 496px;
+        position: absolute;
+    top: -260px;
+    left: 621px;
+    transform: rotate(21deg);
 }
 
 #poison2 {
@@ -166,43 +162,51 @@ a {
 
 #normal1 {
     position: absolute;
-    top: -208px;
-    /* filter: blur(2px); */
-    left: 44px;
+    top: -293px;
+    left: 264px;
 }
 
 #normal2 {
     position: absolute;
     transform: rotate(390deg);
-    left: -25px;
+    left: 69px;
     top: 81px;
 }
-
+#fighting1{
+        position: absolute;
+    left: 503px;
+    top: -227px;
+}
+#fighting2{
+        position: absolute;
+    top: -152px;
+}
 #dragon1 {
     position: absolute;
-    position: absolute;
-    transform: rotate(-353.034deg);
-    top: -483px;
-    left: -681px;
-    width: 1518.375px;
+    transform: rotate(-224.034deg);
+    top: -606px;
+    left: 244px;
+    width: 995.375px;
     height: 896.555px;
 }
 
 #dragon2 {
     position: absolute;
-    width: 1757.469px;
-    height: 1296.057px;
-    transform: rotate(4.467deg);
-    left: -588px;
+    width: 1475.469px;
+    height: 646.057px;
+    transform: rotate(199.467deg);
+    left: -581px;
+    top: 98px;
 }
 
 #rock1 {
-    position: absolute;
-    top: -201px;
+        position: absolute;
+    top: -277px;
 }
 
 #rock2 {
-    position: absolute;
+        position: absolute;
+    top: -62px;
 }
 
 #ice1 {
@@ -236,14 +240,14 @@ a {
     width: 269.994px;
     height: 389.602px;
     top: -173px;
-    left: 575px;
+        left: 638px;
 }
 
 #steel2 {
     width: 339.918px;
     height: 490.502px;
     position: absolute;
-    top: 197px;
+    top: 163px;
     left: -65px;
 }
 
@@ -252,7 +256,7 @@ a {
     width: 430.078px;
     height: 615.393px;
     transform: rotate(-36.061deg);
-    top: -272px;
+    top: -412px;
     left: 528px;
 }
 
@@ -268,7 +272,7 @@ a {
     width: 528px;
     height: 550px;
     top: -365px;
-    left: 394px;
+    left: 564px;
 }
 
 #fairy2 {
@@ -283,16 +287,17 @@ a {
     width: 438px;
     height: 438px;
     top: -201px;
-    left: 458px;
+    left: 660px;
 }
 
 #dark2 {
     position: absolute;
     width: 668px;
     height: 520px;
-    top: 244px;
+    top: 214px;
     left: -183px;
 }
+
 
 #bug1 {
     position: absolute;
@@ -555,6 +560,20 @@ a {
     padding: 10px;
 }
 
+.container01,
+.container11,
+.container21,
+.container31,
+.container41,
+.container51 {
+    display: flex;
+    flex-direction: row;
+    border: 1px solid;
+    border-radius: 24px;
+    align-items: center;
+    padding: 7px;
+}
+
 #poke-icon0,
 #poke-icon1 {
     width: 20px;
@@ -584,6 +603,7 @@ a {
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    
 }
 
 .w-text,
@@ -684,6 +704,10 @@ a {
     height: 148px;
     flex-shrink: 0;
     transition: transform 0.3s ease;
+}
+.cont{display: grid;
+grid-template-columns: repeat(5, auto); /* 4 per riga */
+    gap: 10px;
 }
 .pokemon-sprite::before {
     content: "";
@@ -1065,16 +1089,33 @@ background: rgba(217, 217, 217, 0.20);
 
 .w-s-container{
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     justify-content: center;
+    align-items: center;
+    width: 100%;
     height: 100%;
 }
-.w-container,
+.w-s-container2{
+   display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%; 
+}
+.w2-container,
 .s-container{
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    width: 80%;
     height: 50%;
-    align-items: center;
+    gap: 10px;
+    padding-bottom: 25px;
 }
-
+#poke-icon11{
+    width: 15px;
+    padding: 2px;
+}
+#type-text11{
+    font-size:12px;
+}
