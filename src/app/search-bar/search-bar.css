@@ -715,3 +715,45 @@
     margin: 0 -2px;
   }
 }
+
+@media (max-width: 768px) {
+  .active-filters-display {
+    width: 480px;
+  }
+}
+
+@media (max-width: 640px) {
+  .active-filters-display {
+    width: 440px;
+  }
+}
+
+@media (max-width: 576px) {
+  .active-filters-display {
+    width: 420px;
+  }
+}
+
+@media (max-width: 480px) {
+  .active-filters-display {
+    width: 400px;
+  }
+}
+
+@media (max-width: 432px) {
+  .active-filters-display {
+    width: 340px;
+  }
+}
+
+@media (max-width: 360px) {
+  .active-filters-display {
+    width: 320px;
+  }
+}
+
+@media (max-width: 320px) {
+  .active-filters-display {
+    width: 260px;
+  }
+}

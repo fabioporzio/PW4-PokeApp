@@ -204,6 +204,7 @@
   align-items: center;
   background: rgba(0, 0, 0, 0.75) !important;
 }
+
 :host(app-div-glass.variant-p-table) .glass-card {
   width: auto;
   height: auto;
@@ -281,6 +282,7 @@
 }
 
 @media (max-width: 1200px) and (min-width: 769px) {
+
   :host(app-div-glass.variant-pokedex) .glass-card,
   :host(app-div-glass.variant-evolutions) .glass-card {
     width: 100%;
@@ -300,6 +302,7 @@
 }
 
 @media (max-width: 768px) and (min-width: 481px) {
+
   :host(app-div-glass.variant-pokedex) .glass-card,
   :host(app-div-glass.variant-evolutions) .glass-card {
     width: 100%;
@@ -320,6 +323,7 @@
 }
 
 @media (max-width: 480px) {
+
   :host(app-div-glass.variant-pokedex) .glass-card,
   :host(app-div-glass.variant-types) .glass-card,
   :host(app-div-glass.variant-moves) .glass-card,
@@ -344,6 +348,7 @@
 }
 
 @media (max-width: 360px) {
+
   :host(app-div-glass.variant-pokedex) .glass-card,
   :host(app-div-glass.variant-evolutions) .glass-card {
     max-width: 100%;
@@ -408,7 +413,6 @@
   }
 }
 
-@media (max-width: 475px) {
 @media (max-width: 640px) {
   :host(app-div-glass.variant-searchbar) .glass-card {
     width: 440px;
@@ -437,7 +441,6 @@
   :host(app-div-glass.variant-searchbar) .glass-card {
     width: 320px;
   }
-}
 }
 
 @media (max-width: 320px) {

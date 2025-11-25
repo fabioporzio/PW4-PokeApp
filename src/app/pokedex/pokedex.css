@@ -29,6 +29,7 @@
     right: 0;
     z-index: 0;
     background: none;
+    opacity: 0.4;
 }
 
 .bottom-background-image {
@@ -37,6 +38,7 @@
     bottom: 0;
     z-index: 0;
     background: none;
+    opacity: 0.4;
 }
 
 .title {
@@ -212,7 +214,6 @@
 
 .pokemon-data>.pokemon-overview>.pokemon-number {
     color: #FFF;
-    font-family: Inter;
     font-size: 12px;
     font-style: normal;
     font-weight: 500;
@@ -352,12 +353,6 @@
     }
     .link {
         margin: 0 32px;
-    }
-    .top-background-image {
-        opacity: 0.4;
-    }
-    .bottom-background-image {
-        opacity: 0.4;
     }
 }
 
