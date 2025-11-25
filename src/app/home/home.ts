@@ -23,9 +23,6 @@ export class Home {
     this.shapesStats = await this.pokemonService.getShapesStatistics();
     this.typesStats = await this.pokemonService.getTypesStatistics();
     this.colorsStats = await this.pokemonService.getColorsStatitics()
-    console.log(this.shapesStats);
-    console.log(this.typesStats);
-    console.log(this.colorsStats)
   }
 
 }

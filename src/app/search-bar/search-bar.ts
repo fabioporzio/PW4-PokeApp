@@ -5,6 +5,8 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Type } from '../models/type';
 import { PokemonService } from '../services/pokemon-service';
+import { FilterStateService, FilterState } from '../services/filter-state-service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-search-bar',
@@ -12,20 +14,24 @@ import { PokemonService } from '../services/pokemon-service';
   templateUrl: './search-bar.html',
   styleUrl: './search-bar.css',
 })
-export class SearchBar {
+export class SearchBar implements OnInit, OnDestroy {
   private readonly pokemonService = inject(PokemonService);
+  private readonly filterStateService = inject(FilterStateService);
+  private filterStateSubscription?: Subscription;
 
   @Input() search: string = '';
   @Output() searchChange = new EventEmitter<string>();
 
   @Input() allTypes: Type[] = [];
   @Output() typeFilterChange = new EventEmitter<string[]>();
-  @Output() abilityFilterChange = new EventEmitter<string>();
+  @Output() abilityFilterChange = new EventEmitter<string[]>();
+  @Output() clearFiltersClick = new EventEmitter<void>();
   
   searchTerm: string = '';
   selectedTypes: string[] = [];
-  selectedAbility: string = '';
+  selectedAbilities: string[] = [];
   isFilterOpen: boolean = false;
+  maxAbilities: number = 6;
 
   activeFilterMode: 'types' | 'abilities' = 'types';
   allAbilities: { name: string; url: string }[] = [];
@@ -39,6 +45,20 @@ export class SearchBar {
     }
   }
 
+  ngOnInit() {
+    this.filterStateSubscription = this.filterStateService.filterState$.subscribe(
+      (filterState: FilterState) => {
+        
+        this.searchTerm = filterState.searchTerm;
+        this.selectedTypes = [...filterState.selectedTypes];
+        this.selectedAbilities = [...filterState.selectedAbilities];
+      }
+    );
+  }
+  ngOnDestroy(): void {
+    this.filterStateSubscription?.unsubscribe();
+  }
+
   ngOnChanges(changes: SimpleChanges) {
     if (changes["search"]) {
       this.searchTerm = this.search || "";
@@ -46,7 +66,38 @@ export class SearchBar {
   }
 
   onSearchChange() {
+    this.filterStateService.updateSearchTerm(this.searchTerm);
     this.searchChange.emit(this.searchTerm);
+  }
+
+  hasActiveFilters(): boolean {
+    return this.filterStateService.hasActiveFilters();
+  }
+
+  clearAllFilters() {
+    this.searchTerm = '';
+    this.selectedTypes = [];
+    this.selectedAbilities = [];
+    this.filterStateService.clearAllFilters();
+    this.clearFiltersClick.emit();
+  }
+
+  removeTypeFilter(typeName: string) {
+    const index = this.selectedTypes.indexOf(typeName);
+    if (index > -1) {
+      this.selectedTypes.splice(index, 1);
+      this.filterStateService.updateSelectedTypes(this.selectedTypes);
+      this.typeFilterChange.emit(this.selectedTypes);
+    }
+  }
+
+  removeAbilityFilter(abilityName: string) {
+    const index = this.selectedAbilities.indexOf(abilityName);
+    if (index > -1) {
+      this.selectedAbilities.splice(index, 1);
+      this.filterStateService.updateSelectedAbilities(this.selectedAbilities);
+      this.abilityFilterChange.emit(this.selectedAbilities);
+    }
   }
 
   toggleFilterPanel() {
@@ -58,7 +109,7 @@ export class SearchBar {
     
     if (this.isFilterOpen && this.activeFilterMode === 'abilities') {
       setTimeout(() => {
-        if (this.selectedAbility) {
+        if (this.selectedAbilities.length > 0) {
           this.scrollToSelectedAbility();
         } else {
           this.restoreScrollPosition();
@@ -115,11 +166,13 @@ export class SearchBar {
       }
     }
 
+    this.filterStateService.updateSelectedTypes(this.selectedTypes);
     this.typeFilterChange.emit(this.selectedTypes);
   }
 
   clearTypeFilter() {
     this.selectedTypes = [];
+    this.filterStateService.updateSelectedTypes(this.selectedTypes);
     this.typeFilterChange.emit(this.selectedTypes);
   }
 
@@ -140,17 +193,29 @@ export class SearchBar {
   }
 
   selectAbility(abilityName: string) {
-    this.selectedAbility = abilityName;
-    this.abilityFilterChange.emit(abilityName);
+    const index = this.selectedAbilities.indexOf(abilityName);
+    
+    if (index > -1) {
+      this.selectedAbilities.splice(index, 1);
+    } else {
+      if (this.selectedAbilities.length >= this.maxAbilities) {
+        this.selectedAbilities.shift();
+      }
+      this.selectedAbilities.push(abilityName);
+    }
+    
+    this.filterStateService.updateSelectedAbilities(this.selectedAbilities);
+    this.abilityFilterChange.emit(this.selectedAbilities);
   }
 
   isAbilitySelected(abilityName: string): boolean {
-    return this.selectedAbility === abilityName;
+    return this.selectedAbilities.includes(abilityName);
   }
 
   clearAbilityFilter() {
-    this.selectedAbility = '';
-    this.abilityFilterChange.emit('');
+    this.selectedAbilities = [];
+    this.filterStateService.updateSelectedAbilities([]);
+    this.abilityFilterChange.emit([]);
   }
 
   private saveScrollPosition() {
@@ -168,10 +233,11 @@ export class SearchBar {
   }
 
   private scrollToSelectedAbility() {
-    if (!this.selectedAbility) return;
+    if (this.selectedAbilities.length === 0) return;
     
-    const firstLetter = this.selectedAbility.charAt(0).toUpperCase();
-    const abilityElement = document.querySelector(`[data-ability-name="${this.selectedAbility}"]`);
+    const firstSelected = this.selectedAbilities[0];
+    const firstLetter = firstSelected.charAt(0).toUpperCase();
+    const abilityElement = document.querySelector(`[data-ability-name="${firstSelected}"]`);
     
     if (abilityElement) {
       const container = abilityElement.closest('.abilities-list-container');

@@ -64,19 +64,14 @@ export class PokemonDetails {
       const pokemonName = params.get("name");
       this.displayedShinyIcon = "/materials/shiny-icon.svg";
       this.pokemon = await this.pokemonService.getPokemon(pokemonName!);
-      console.log(this.pokemon)
       this.audio = new Audio(this.pokemon.cryUrl);
       this.displayedSprite = this.pokemon.spriteUrl!;
-      console.log(this.displayedSprite)
 
       this.evolutionChain = await this.pokemonService.getEvolutionChain(pokemonName!);
-      console.log(this.evolutionChain);
 
       this.moves = await this.pokemonService.getPokemonMoves(pokemonName!);
-      console.log(this.moves);
 
       this.abilities = await this.pokemonService.getPokemonAbilities(pokemonName!);
-      console.log(this.abilities);
     });
 
   }
@@ -115,11 +110,16 @@ export class PokemonDetails {
   }
 
   filterMovesCategory(value: string | null, filterCallback: (val: any) => void) {
-    filterCallback(value); // Updates the table filter
+    filterCallback(value);
   }
 
   filterMovesType(value: string | null, filterCallback: (val: any) => void) {
-    filterCallback(value); // Updates the table filter
+    filterCallback(value);
+  }
+
+  getPreservedQueryParams(): any {
+    const currentParams = this.route.snapshot.queryParams;
+    return currentParams;
   }
 
   capitalizeFirstLetter(name: string | undefined): string {

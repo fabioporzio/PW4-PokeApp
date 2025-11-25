@@ -19,6 +19,7 @@
                 [allTypes]="allTypes"
                 (typeFilterChange)="onTypeFilterChange($event)"
                 (abilityFilterChange)="onAbilityFilterChange($event)"
+                (clearFiltersClick)="onClearAllFilters()"
             >
             </app-search-bar>
 
@@ -30,7 +31,10 @@
             } @else {
                 <section class="pokemon-list">
                     @for (pokemon of displayedPokemonCards; track $index) {
-                    <a class="link" routerLink="/pokemon/{{ pokemon.name }}">
+                    <a class="link" 
+                       [routerLink]="['/pokemon', pokemon.name]"
+                       [queryParams]="getCurrentQueryParams()"
+                       queryParamsHandling="merge">
                         <app-div-glass class="variant-pokemon-card">
                             <div class="pokemon-sprite type-{{pokemon.types[0].name}}">
                                 <img src="{{ pokemon.spriteUrl }}"

@@ -14,6 +14,7 @@
         (ngModelChange)="onSearchChange()" 
         placeholder="Search Pokemon by name or number..."
       >
+
       <img
         src="/materials/icons/filter-icon.svg"
         class="filter-icon filter-toggle-btn"
@@ -24,6 +25,42 @@
       />
     </div>
   </app-div-glass>
+
+  <!-- Nuovo Contenitore Filtri Attivi - Sotto la Search Bar -->
+  @if (selectedTypes.length > 0 || selectedAbilities.length > 0) {
+    <div class="active-filters-display">
+      @for (type of selectedTypes; track type) {
+        <div class="filter-type-chip" [attr.data-type]="type">
+          <img 
+            src="/materials/types-icons/{{ type }}.png" 
+            [alt]="type"
+            class="type-icon"
+          />
+          <span class="type-name-text">{{ type }}</span>
+          <button 
+            class="remove-x-btn" 
+            (click)="removeTypeFilter(type); $event.stopPropagation()"
+            [attr.aria-label]="'Remove ' + type + ' filter'"
+          >
+            ×
+          </button>
+        </div>
+      }
+      
+      @for (ability of selectedAbilities; track ability) {
+        <div class="filter-ability-chip ability-chip">
+          <span class="ability-name-text">{{ capitalizeFirstLetter(ability.replace('-', ' ')) }}</span>
+          <button 
+            class="remove-x-btn" 
+            (click)="removeAbilityFilter(ability); $event.stopPropagation()"
+            [attr.aria-label]="'Remove ' + ability + ' filter'"
+          >
+            ×
+          </button>
+        </div>
+      }
+    </div>
+  }
     @if (isFilterOpen && allTypes.length > 0) {
       <div class="types-filter-panel" 
            (click)="$event.stopPropagation()">
@@ -44,6 +81,12 @@
         </div>
 
         @if (activeFilterMode === 'types') {
+          <div class="filter-actions">
+            <span class="selection-info">{{ selectedTypes.length }} / 2 selected types</span>
+            <button class="clear-btn" 
+                    [class.active]="selectedTypes.length > 0"
+                    (click)="clearTypeFilter()">Clear Filters</button>
+          </div>
           <div class="types-container">
             @for (type of allTypes; track type.name) {
               <div class="type-badge" 
@@ -55,15 +98,15 @@
               </div>
             }
           </div>
-          <div class="filter-actions">
-            <button class="clear-btn" 
-                    [class.active]="selectedTypes.length > 0"
-                    (click)="clearTypeFilter()">Clear Filters</button>
-            <span class="selection-info">{{ selectedTypes.length }} selected type(s)</span>
-          </div>
         }
 
         @if (activeFilterMode === 'abilities') {
+          <div class="filter-actions">
+            <span class="selection-info">{{ selectedAbilities.length }} / {{ maxAbilities }} abilities selected</span>
+            <button class="clear-btn" 
+                    [class.active]="selectedAbilities.length > 0"
+                    (click)="clearAbilityFilter()">Clear Abilities</button>
+          </div>
           <div class="abilities-wrapper">
             <div class="abilities-list-container" #abilitiesContainer>
               @for (group of groupedAbilities; track group.letter) {
@@ -87,12 +130,6 @@
                 </a>
               }
             </div>
-          </div>
-          <div class="filter-actions">
-            <button class="clear-btn" 
-                    [class.active]="selectedAbility"
-                    (click)="clearAbilityFilter()">Clear Filters</button>
-            <span class="selection-info">{{ selectedAbility ? '1 ability selected' : '0 abilities selected' }}</span>
           </div>
         }
       </div>

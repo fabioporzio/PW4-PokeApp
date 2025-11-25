@@ -168,7 +168,6 @@ export class PokemonService {
                         const pokemonName = evolution.species.name;
                         if (evolution.evolution_details[evolution.evolution_details.length - 1]) {
                             const evolutionDetails = evolution.evolution_details[evolution.evolution_details.length - 1];
-                            console.log(evolutionDetails)
 
                             let evolutionMethodDetails: EvolutionDetails = this.getEvolutionDetails(evolutionDetails)
 
