@@ -16,14 +16,13 @@
 
                 <div class="header-pokemon-details">
 
-                    <button [routerLink]="'/pokedex'" 
-                            [queryParams]="getPreservedQueryParams()" 
-                            class="button-previus">
-                        <img class="arrow-icon" src="/materials/arrow-icon.svg">
+                    <button [routerLink]="'/pokedex'" [queryParams]="getPreservedQueryParams()" class="button-previus">
+                        <i class="pi pi-angle-left" style="font-size: 2.5rem"></i>
+                        <h4 class="arrow-back-text">Back</h4>
                     </button>
                     <h2 class="id-poke">#{{pokemon.id}}</h2>
 
-                    <img class="shiny-icon" src="/materials/shiny-icon.svg" (click)="toggleSprite()">
+                    <img class="shiny-icon" src="{{displayedShinyIcon}}" (click)="toggleSprite()">
                 </div>
                 <div class="layout-poke">
                     <div class="element-frame1">
@@ -46,19 +45,39 @@
                 </div>
                 @if (pokemon.id) {
                 <div class="button-next">
-                    <img class="arrow-icon-previus" 
-                         [routerLink]="['/pokemon', pokemon.id-1]"
-                         [queryParams]="getPreservedQueryParams()"
-                         src="/materials/arrow-icon.svg">
-                    <img class="arrow-icon-next" 
-                         [routerLink]="['/pokemon', pokemon.id+1]"
-                         [queryParams]="getPreservedQueryParams()"
-                         src="/materials/arrow-icon.svg">
+                    @if (pokemon.id===1) {
+                        <img class="arrow-icon-previus" src="/materials/arrow-icon-shadow.svg">
+                    }@else {
+                        <img class="arrow-icon-previus" routerLink="/pokemon/{{
+                        pokemon.id-1 }}" [queryParams]="getPreservedQueryParams()"
+                        src="/materials/arrow-icon.svg">
+                    }
+                    @if (pokemon.id===10001) {
+                        <img class="arrow-icon-next" src="/materials/arrow-icon-shadow.svg">
+                    }@else {
+                        <img class="arrow-icon-next" routerLink="/pokemon/{{
+                        pokemon.id+1 }}" [queryParams]="getPreservedQueryParams()"
+                        src="/materials/arrow-icon.svg">
+                    }
+                    
                 </div>
                 }
 
             </div>
             <div class="right">
+                <div class="hed">
+                    <h1 class="poke-name">{{capitalizeFirstLetter(pokemon.name)}}</h1>
+                    <img (click)="play()" class="sound" src="/materials/sound.svg">
+                </div>
+                <div class="poke-type-container">
+                    @for (type of pokemon.types; track $index) {
+                    <div class="container{{$index}} type-{{type.name}}2">
+                        <img class="pokemon-type" id="poke-icon{{$index}}"
+                            src="/materials/types-icons/{{ type.name }}.svg">
+                        <h4 id="type-text{{$index}}">{{type.name}}</h4>
+                    </div>
+                    }
+                </div>
                 <app-div-glass class="variant-p-table">
                     <p-tabs value="0">
                         <p-tablist>
@@ -69,19 +88,7 @@
                         <p-tabpanels>
                             <p-tabpanel value="0">
                                 <div class="header-det">
-                                    <div class="hed">
-                                        <h1 class="poke-name">{{capitalizeFirstLetter(pokemon.name)}}</h1>
-                                        <img (click)="play()" src="/materials/sound.svg">
-                                    </div>
-                                    <div class="poke-type-container">
-                                        @for (type of pokemon.types; track $index) {
-                                        <div class="container{{$index}} type-{{type.name}}2">
-                                            <img class="pokemon-type" id="poke-icon{{$index}}"
-                                                src="/materials/types-icons/{{ type.name }}.svg">
-                                            <h4 id="type-text{{$index}}">{{type.name}}</h4>
-                                        </div>
-                                        }
-                                    </div>
+
                                     <div class="description-container">
                                         <h3>{{ cleanEnrichedText(pokemon.description)}}</h3>
                                     </div>
@@ -147,7 +154,8 @@
                                         <p class="stat-name">Sp. Atk</p>
                                         <p class="stat-value">{{ pokemon.specialAttack }}</p>
                                         <div class="stat-bar">
-                                            <div class="stat-fill" [style.width]="getStatPercentage(pokemon.specialAttack!)"
+                                            <div class="stat-fill"
+                                                [style.width]="getStatPercentage(pokemon.specialAttack!)"
                                                 [style.background]="getStatColor(pokemon.specialAttack!)">
                                             </div>
                                         </div>
@@ -157,7 +165,8 @@
                                         <p class="stat-name">Sp. Def</p>
                                         <p class="stat-value">{{ pokemon.specialDefense }}</p>
                                         <div class="stat-bar">
-                                            <div class="stat-fill" [style.width]="getStatPercentage(pokemon.specialDefense!)"
+                                            <div class="stat-fill"
+                                                [style.width]="getStatPercentage(pokemon.specialDefense!)"
                                                 [style.background]="getStatColor(pokemon.specialDefense!)">
                                             </div>
                                         </div>
@@ -189,17 +198,18 @@
                                             </tr>
                                         </thead>
                                         <tbody>
-                                                @for (levelMove of moves['levelMoves']; track $index) {
-                                                    <tr>
-                                                        <td>{{levelMove.learnedAt}}</td>
-                                                        <td>{{capitalizeAndSplitDashedStrings(levelMove.name)}}</td>
-                                                        <td>{{capitalizeFirstLetter(levelMove.type)}}</td>
-                                                        <td><img src="/materials/moves-category/{{levelMove.category}}.svg"></td>
-                                                        <td>{{levelMove.power}}</td>
-                                                        <td>{{levelMove.accuracy}}</td>
-                                                        <td>5</td>
-                                                    </tr>
-                                                }
+                                            @for (levelMove of moves['levelMoves']; track $index) {
+                                            <tr>
+                                                <td>{{levelMove.learnedAt}}</td>
+                                                <td>{{capitalizeAndSplitDashedStrings(levelMove.name)}}</td>
+                                                <td>{{capitalizeFirstLetter(levelMove.type)}}</td>
+                                                <td><img src="/materials/moves-category/{{levelMove.category}}.svg">
+                                                </td>
+                                                <td>{{levelMove.power}}</td>
+                                                <td>{{levelMove.accuracy}}</td>
+                                                <td>5</td>
+                                            </tr>
+                                            }
                                         </tbody>
                                     </table>
                                 </section>
