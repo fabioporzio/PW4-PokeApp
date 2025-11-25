@@ -5,11 +5,12 @@ import { Type } from '../models/type';
 import { NavBar } from '../nav-bar/nav-bar';
 import { DivGlass } from '../div-glass/div-glass';
 import { SearchBar } from "../search-bar/search-bar";
+import { Footer } from '../footer/footer';
 
 @Component({
   selector: 'app-types',
   standalone: true,
-  imports: [NavBar, CommonModule, DivGlass, SearchBar],
+  imports: [NavBar, CommonModule, DivGlass, SearchBar, Footer],
   templateUrl: './types.html',
   styleUrl: './types.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

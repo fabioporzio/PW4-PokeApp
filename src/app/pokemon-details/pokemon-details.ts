@@ -11,6 +11,7 @@ import { Move } from '../models/move';
 import { SelectModule } from 'primeng/select';
 import { TabsModule } from 'primeng/tabs';
 import { ProgressBarModule } from 'primeng/progressbar';
+import { DamageRelations } from '../models/damage-relations';
 
 
 @Component({
@@ -30,6 +31,7 @@ export class PokemonDetails {
   moves: { [key: string]: Move[] } = {};
   abilities: Ability[] = [];
   displayedSprite: string = "";
+  damageRelations: Partial<DamageRelations> = {}
 
   movesCategories = [
     { name: "Physical" },
@@ -77,6 +79,9 @@ export class PokemonDetails {
 
       this.abilities = await this.pokemonService.getPokemonAbilities(pokemonName!);
       console.log(this.abilities);
+
+      this.damageRelations = await this.pokemonService.getPokemonDamageRelations(this.pokemon.types!)
+      console.log(this.damageRelations)
     });
 
   }

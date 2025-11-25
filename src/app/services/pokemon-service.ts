@@ -7,6 +7,7 @@ import { PokemonCard } from '../models/pokemonCard';
 import { firstValueFrom, Observable } from 'rxjs';
 import { EvolutionChain, EvolutionChainElement, EvolutionDetails } from '../models/evolution-chain';
 import { Move } from '../models/move';
+import { DamageRelations } from '../models/damage-relations';
 
 
 @Injectable({
@@ -17,7 +18,7 @@ export class PokemonService {
     private readonly baseUrl = "https://pokeapi.co/api/v2/pokemon";
     private readonly typesUrl = 'https://pokeapi.co/api/v2/type?limit=100';
     private readonly abilitiesUrl = 'https://pokeapi.co/api/v2/ability?limit=1000';
-    
+
     // Cache per le abilità
     private abilitiesCache: any[] | null = null;
 
@@ -313,7 +314,7 @@ export class PokemonService {
 
         for (const move of data.moves) {
             if (move.version_group_details[move.version_group_details.length - 1]) {
-                
+
                 if (move.version_group_details[move.version_group_details.length - 1].move_learn_method.name === "machine") {
                     const moveResponse = await fetch(move.move.url);
                     const moveData = await moveResponse.json();
@@ -374,6 +375,54 @@ export class PokemonService {
 
         return moves;
     }
+
+    async getPokemonDamageRelations(types: Type[]): Promise<DamageRelations> {
+        const baseUrl = "https://pokeapi.co/api/v2";
+
+        const mappedTypes: string[] = types.map((type: Type) => type.name);
+
+        const multipliers: Record<string, number> = {};
+
+        for (const type of mappedTypes) {
+            const typeRes = await fetch(`${baseUrl}/type/${type}`);
+            const typeData = await typeRes.json();
+            const relations = typeData.damage_relations;
+
+            relations.double_damage_from.forEach(({ name }: { name: string }) => {
+                multipliers[name] = (multipliers[name] || 1) * 2;
+            });
+            relations.half_damage_from.forEach(({ name }: { name: string }) => {
+                multipliers[name] = (multipliers[name] || 1) * 0.5;
+            });
+            relations.no_damage_from.forEach(({ name }: { name: string }) => {
+                multipliers[name] = 0;
+            });
+        }
+
+        const damageRelations: DamageRelations = {
+            fourTimesDamageFrom: [],
+            twoTimeDamageFrom: [],
+            halfDamageFrom: [],
+            oneFourthDamageFrom: [],
+        };
+
+        for (const [type, multiplier] of Object.entries(multipliers)) {
+            if (multiplier === 4) damageRelations.fourTimesDamageFrom?.push(type);
+            else if (multiplier === 2) damageRelations.twoTimeDamageFrom?.push(type);
+            else if (multiplier === 0.5) damageRelations.halfDamageFrom?.push(type);
+            else if (multiplier === 0.25) damageRelations.oneFourthDamageFrom?.push(type);
+        }
+
+        for (const key of Object.keys(damageRelations) as (keyof DamageRelations)[]) {
+            if (damageRelations[key]?.length === 0) {
+                damageRelations[key] = null;
+            }
+        }
+
+        return damageRelations;
+    }
+
+
 
     async getPokemonAbilities(name: string): Promise<Ability[]> {
         const response = await fetch(this.baseUrl + "/" + name);
@@ -502,7 +551,7 @@ export class PokemonService {
         const response = await fetch(this.abilitiesUrl);
         const data = await response.json();
 
-        const sortedAbilities = data.results.sort((a: any, b: any) => 
+        const sortedAbilities = data.results.sort((a: any, b: any) =>
             a.name.localeCompare(b.name)
         );
 
@@ -518,9 +567,9 @@ export class PokemonService {
             const abilityData = await response.json();
 
             const pokemonCards: PokemonCard[] = [];
-            
+
             const pokemonList = abilityData.pokemon.slice(0, 200);
-            
+
             for (const entry of pokemonList) {
                 const pokemonResponse = await fetch(entry.pokemon.url);
                 const pokemonData = await pokemonResponse.json();
