@@ -3,14 +3,14 @@ import { CommonModule } from '@angular/common';
 import { PokemonService } from '../services/pokemon-service';
 import { Type } from '../models/type';
 import { NavBar } from '../nav-bar/nav-bar';
-import { DivGlass } from '../div-glass/div-glass';
 import { SearchBar } from "../search-bar/search-bar";
 import { Footer } from '../footer/footer';
+import { HamburgerMenu } from '../hamburger-menu/hamburger-menu';
 
 @Component({
   selector: 'app-types',
   standalone: true,
-  imports: [NavBar, CommonModule, DivGlass, SearchBar, Footer],
+  imports: [NavBar, CommonModule, SearchBar, Footer,HamburgerMenu],
   templateUrl: './types.html',
   styleUrl: './types.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

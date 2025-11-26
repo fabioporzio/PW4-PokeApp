@@ -5,7 +5,14 @@ main {
   align-items: center;
   width: 100%;
   box-sizing: border-box;
-  padding: 80px 16px 64px;
+  padding: 0px 16px 64px;
+}
+
+.container{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2rem;
 }
 
 header {
@@ -75,14 +82,22 @@ header app-search-bar {
   z-index: 0;
   overflow: hidden;
   box-sizing: border-box;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.type-article:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
 }
 
 .type-details {
   display: flex;
   flex-direction: column;
   flex-wrap: nowrap;
-  align-items: flex-start;
-  width: 100%;
+  align-items: start;
+  margin-left: 2.8rem;
+  width: 80%;
 }
 
 .type-icon-container {
@@ -268,7 +283,7 @@ header app-search-bar {
 .type-description {
   width: 100%;
   max-width: 520px;
-  color: #999;
+  color: rgba(255, 255, 255, 0.8);
   font-family: Montserrat, system-ui, sans-serif;
   font-size: 13px;
   font-style: normal;
@@ -384,7 +399,7 @@ header app-search-bar {
 
 @media (min-width: 481px) {
   main {
-    padding: 90px 24px 72px;
+    padding: 0px 24px 72px;
   }
 
   header {
@@ -392,7 +407,7 @@ header app-search-bar {
   }
 
   .title {
-    font-size: 36px;
+    font-size: 64px;
     margin-top: 36px;
     margin-bottom: 18px;
   }
@@ -420,17 +435,17 @@ header app-search-bar {
 
 @media (min-width: 768px) {
   main {
-    padding: 96px 32px 80px;
+    padding: 0px 32px 80px;
   }
 
   header {
-    align-items: flex-start;
+    align-items: center;
     margin-bottom: 96px;
   }
 
   .title {
     align-self: flex-start;
-    font-size: 42px;
+    font-size: 64px;
     margin-top: 40px;
   }
 
@@ -471,7 +486,7 @@ header app-search-bar {
 
 @media (min-width: 1024px) {
   main {
-    padding: 110px 32px 96px;
+    padding: 0px 32px 96px;
   }
 
   header {
@@ -481,7 +496,7 @@ header app-search-bar {
 
   .title {
     text-align: center;
-    font-size: 52px;
+    font-size: 64px;
     margin-top: 60px;
     margin-bottom: 20px;
   }
@@ -522,7 +537,7 @@ header app-search-bar {
 
 @media (min-width: 1280px) {
   main {
-    padding: 120px 40px 110px;
+    padding: 0px 40px 110px;
   }
 
   header {
@@ -540,7 +555,7 @@ header app-search-bar {
   }
 
   .title {
-    font-size: 28px;
+    font-size: 64px;
   }
 
   .type-article {
@@ -570,7 +585,7 @@ header app-search-bar {
   .background1,
   .background2 {
     transform: scale(1.8);;
-    opacity: 0.6;
+    opacity: 0.2;
   }
 }
 
@@ -587,7 +602,7 @@ header app-search-bar {
   .background1,
   .background2 {
     transform: scale(1.4);
-    opacity: 0.45;
+    opacity: 0.2;
   }
 }
 
@@ -615,6 +630,6 @@ header app-search-bar {
 
 @media (max-width: 432px) {
   .title {
-    font-size: 56px;
+    font-size: 64px;
   }
 }
