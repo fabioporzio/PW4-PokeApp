@@ -1124,46 +1124,125 @@ background: rgba(217, 217, 217, 0.20);
 
 @media (max-width: 1200px) {
     .header-pokemon-details {
-        gap: 154px;
+        gap: 72px;
     }
     .button-next {
-        top: 383px;
-        gap: 362px;
+        top: 393px;
+        left: 110px;
+        gap: 274px;
     }
     .button-next * {
-        width: 88px;
+        width: 72px;
     }
     .ball {
-        width: 460px;
-        height: 460px;
+        width: 360px;
+        height: 360px;
+        top: 78px;
+        left: 140px;
     }
     .pokemon-img-front {
-        width: 392px;
-        height: 392px;
-        left: 208px;
+        width: 320px;
+        height: 320px;
+        top: 56px;
+        left: 162px;
     }
     .pokemon-img-back {
-        width: 608px;
-        height: 608px;
-        left: 100px;
-        top: 54px;
+        width: 480px;
+        height: 480px;
+        left: 82px;
+        top: 136px;
+    }
+    .left {
+        width: 50%;
     }
     .right {
         width: 50%;
     }
     #grass1 {
-        width: 493px;
+        width: 420px;
+        height: auto;
         top: -260px;
-        left: 300px;
+        left: 280px;
     }
     #grass2 {
-        width: 238px;
+        width: 180px;
+        height: auto;
     }
     #grass3 {
-        width: 280px;
+        width: 220px;
     }
     #fire1 {
-        width: 765px;
+        width: 660px;
+        height: auto;
+        top: -176px;
+        left: 88px;
+    }
+    #fire2 {
+        width: 660px;
+        height: auto;
+        top: 76px;
+        left: -160px;
+    }
+    #water1 {
+        width: 600px;
+        top: -280px;
+        left: 160px;
+    }
+    #bug1 {
+        width: 360px;
+        top: -292px;
+        left: 320px;
+    }
+    #bug2 {
+        width: 400px;
+        top: 300px;
+        left: -132px;
+    }
+    #normal1 {
+        top: -300px;
+        left: -20px;
+    }
+    #poison1 {
+        width: 400px;
+        height: auto;
+        top: -320px;
+        left: 340px;
+    }
+    #poison2 {
+        width: 440px;
+        height: auto;
+        top: 348px;
+        left: -148px;
+    }
+    #electric1 {
+        width: 680px;
+        height: auto;
+        top: -252px;
+        left: 120px;
+    }
+    #electric2 {
+        width: 680px;
+        height: auto;
+        top: 160px;
+        left: -260px;
+    }
+    #ground1 {
+        width: 560px;
+        height: auto;
+        top: -320px;
+        left: 140px;
+    }
+    #ground2 {
+        width: 560px;
+        height: auto;
+        top: 420px;
+        left: -280px;
+    }
+    #fairy1 {
+        width: 440px;
+        height: auto;
+        top: -280px;
+        left: 380px;
     }
 }
 
