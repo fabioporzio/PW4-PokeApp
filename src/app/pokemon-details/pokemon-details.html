@@ -184,71 +184,71 @@
                             <p-tabpanel value="2">
                                 <div class="w-s-container">
                                     <div class="w-s-container2">
-                                    <div class="w2-container">
+                                        <div class="s-container">
+                                            <h4>Strengths</h4>
+                                            @if (damageRelations.halfDamageFrom) {
+                                            <p>Half damage from :</p>
+                                            <div class="cont">
 
-                                        <h4>Weaknesses</h4>
-                                        @if (damageRelations.fourTimesDamageFrom) {
-                                        <p>Four times damage from :</p>
-                                        <div class="cont">
-                                            @for (item of damageRelations.fourTimesDamageFrom; track $index) {
-                                            <div class="container{{$index}}11 type-{{item}}2">
-                                                <img class="pokemon-type" id="poke-icon1"
-                                                    src="/materials/types-icons/{{item}}.svg">
-                                                <p id="type-text1">{{item}}</p>
+                                                @for (item of damageRelations.halfDamageFrom; track $index) {
+                                                <div class="container{{$index}}11 type-{{item}}2">
+                                                    <img class="pokemon-type" id="poke-icon11"
+                                                        src="/materials/types-icons/{{item}}.svg">
+                                                    <p id="type-text1">{{item}}</p>
+                                                </div>
+                                                }
                                             </div>
+                                            }@else {
+                                            <p>No half damage resistence</p>
+                                            }
+                                            @if (damageRelations.oneFourthDamageFrom) {
+                                            <p>One fourth damage from :</p>
+                                            <div class="cont">
+                                                @for (item of damageRelations.oneFourthDamageFrom; track $index) {
+                                                <div class="container{{$index}}11 type-{{item}}2">
+                                                    <img class="pokemon-type" id="poke-icon11"
+                                                        src="/materials/types-icons/{{item}}.svg">
+                                                    <p id="type-text1">{{item}}</p>
+                                                </div>
+                                                }
+                                            </div>
+                                            }@else {
+                                            <p>No one fourth damage resistence</p>
                                             }
                                         </div>
-                                        }@else {
-                                        <p>No four times damage from</p>
-                                        }
+                                        <div class="w2-container">
 
-                                        @if (damageRelations.twoTimeDamageFrom) {
-                                        <p>Two times damage from :</p>
-                                        <div class="cont">
-                                            @for (item of damageRelations.twoTimeDamageFrom; track $index) {
-                                            <div class="container{{$index}}11 type-{{item}}2">
-                                                <img class="pokemon-type" id="poke-icon1"
-                                                    src="/materials/types-icons/{{item}}.svg">
-                                                <p id="type-text1">{{item}}</p>
+                                            <h4>Weaknesses</h4>
+                                            @if (damageRelations.fourTimesDamageFrom) {
+                                            <p>Four times damage from :</p>
+                                            <div class="cont">
+                                                @for (item of damageRelations.fourTimesDamageFrom; track $index) {
+                                                <div class="container{{$index}}11 type-{{item}}2">
+                                                    <img class="pokemon-type" id="poke-icon1"
+                                                        src="/materials/types-icons/{{item}}.svg">
+                                                    <p id="type-text1">{{item}}</p>
+                                                </div>
+                                                }
                                             </div>
+                                            }@else {
+                                            <p>No four times damage from</p>
                                             }
-                                        </div>
-                                        }@else {
-                                        <p>No two times damage from</p>
-                                        }
-                                    </div>
-                                    <div class="s-container">
-                                        <h4>Strengths</h4>
-                                        @if (damageRelations.halfDamageFrom) {
-                                        <p>Half damage from :</p>
-                                        <div class="cont">
 
-                                            @for (item of damageRelations.halfDamageFrom; track $index) {
-                                            <div class="container{{$index}}11 type-{{item}}2">
-                                                <img class="pokemon-type" id="poke-icon11"
-                                                    src="/materials/types-icons/{{item}}.svg">
-                                                <p id="type-text1">{{item}}</p>
+                                            @if (damageRelations.twoTimeDamageFrom) {
+                                            <p>Two times damage from :</p>
+                                            <div class="cont">
+                                                @for (item of damageRelations.twoTimeDamageFrom; track $index) {
+                                                <div class="container{{$index}}11 type-{{item}}2">
+                                                    <img class="pokemon-type" id="poke-icon1"
+                                                        src="/materials/types-icons/{{item}}.svg">
+                                                    <p id="type-text1">{{item}}</p>
+                                                </div>
+                                                }
                                             </div>
+                                            }@else {
+                                            <p>No two times damage from</p>
                                             }
                                         </div>
-                                        }@else {
-                                        <p>No half damage resistence</p>
-                                        }
-                                        @if (damageRelations.oneFourthDamageFrom) {
-                                        <p>One fourth damage from :</p>
-                                        <div class="cont">
-                                            @for (item of damageRelations.oneFourthDamageFrom; track $index) {
-                                            <div class="container{{$index}}11 type-{{item}}2">
-                                                <img class="pokemon-type" id="poke-icon11"
-                                                    src="/materials/types-icons/{{item}}.svg">
-                                                <p id="type-text1">{{item}}</p>
-                                            </div>
-                                            }
-                                        </div>
-                                        }@else {
-                                        <p>No one fourth damage resistence</p>
-                                        }
-                                    </div>
                                     </div>
                                 </div>
                             </p-tabpanel>

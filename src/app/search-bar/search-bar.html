@@ -12,22 +12,24 @@
         id="app-search-bar" 
         [(ngModel)]="searchTerm" 
         (ngModelChange)="onSearchChange()" 
-        placeholder="Search Pokemon by name or number..."
+        [placeholder]="placeholder || 'Search Pokemon by name or number...'"
       >
 
-      <img
-        src="/materials/icons/filter-icon.svg"
-        class="filter-icon filter-toggle-btn"
-        [class.active]="isFilterOpen"
-        (click)="toggleFilterPanel(); $event.stopPropagation()"
-        alt="Type Filters"
-        title="Filter by Type"
-      />
+      @if (!disableFilters) {
+        <img
+          src="/materials/icons/filter-icon.svg"
+          class="filter-icon filter-toggle-btn"
+          [class.active]="isFilterOpen"
+          (click)="toggleFilterPanel(); $event.stopPropagation()"
+          alt="Type Filters"
+          title="Filter by Type"
+        />
+      }
     </div>
   </app-div-glass>
 
-  <!-- Nuovo Contenitore Filtri Attivi - Sotto la Search Bar -->
-  @if (selectedTypes.length > 0 || selectedAbilities.length > 0) {
+  <!-- Contenitore Filtri Attivi - sotto la search bar -->
+  @if (!disableFilters && (selectedTypes.length > 0 || selectedAbilities.length > 0)) {
     <div class="active-filters-display">
       @for (type of selectedTypes; track type) {
         <div class="filter-type-chip" [attr.data-type]="type">
@@ -49,7 +51,9 @@
       
       @for (ability of selectedAbilities; track ability) {
         <div class="filter-ability-chip ability-chip">
-          <span class="ability-name-text">{{ capitalizeFirstLetter(ability.replace('-', ' ')) }}</span>
+          <span class="ability-name-text">
+            {{ capitalizeFirstLetter(ability.replace('-', ' ')) }}
+          </span>
           <button 
             class="remove-x-btn" 
             (click)="removeAbilityFilter(ability); $event.stopPropagation()"
@@ -61,77 +65,88 @@
       }
     </div>
   }
-    @if (isFilterOpen && allTypes.length > 0) {
-      <div class="types-filter-panel" 
-           (click)="$event.stopPropagation()">
-        
-        <div class="filter-mode-switch">
-          <button 
-            class="mode-btn" 
-            [class.active]="activeFilterMode === 'types'"
-            (click)="switchFilterMode('types')">
-            Types
-          </button>
-          <button 
-            class="mode-btn" 
-            [class.active]="activeFilterMode === 'abilities'"
-            (click)="switchFilterMode('abilities')">
-            Abilities
+
+  @if (!disableFilters && isFilterOpen && allTypes.length > 0) {
+    <div class="types-filter-panel" 
+         (click)="$event.stopPropagation()">
+      
+      <div class="filter-mode-switch">
+        <button 
+          class="mode-btn" 
+          [class.active]="activeFilterMode === 'types'"
+          (click)="switchFilterMode('types')">
+          Types
+        </button>
+        <button 
+          class="mode-btn" 
+          [class.active]="activeFilterMode === 'abilities'"
+          (click)="switchFilterMode('abilities')">
+          Abilities
+        </button>
+      </div>
+
+      @if (activeFilterMode === 'types') {
+        <div class="filter-actions">
+          <span class="selection-info">
+            {{ selectedTypes.length }} / 2 selected types
+          </span>
+          <button class="clear-btn" 
+                  [class.active]="selectedTypes.length > 0"
+                  (click)="clearTypeFilter()">
+            Clear Filters
           </button>
         </div>
+        <div class="types-container">
+          @for (type of allTypes; track type.name) {
+            <div class="type-badge" 
+                 [class.selected]="isTypeSelected(type.name)"
+                 (click)="toggleTypeSelection(type.name)">
+              <img src="/materials/types-icons/{{ type.name }}.png" 
+                   alt="{{ type.name }}">
+              <span>{{ capitalizeFirstLetter(type.name) }}</span>
+            </div>
+          }
+        </div>
+      }
 
-        @if (activeFilterMode === 'types') {
-          <div class="filter-actions">
-            <span class="selection-info">{{ selectedTypes.length }} / 2 selected types</span>
-            <button class="clear-btn" 
-                    [class.active]="selectedTypes.length > 0"
-                    (click)="clearTypeFilter()">Clear Filters</button>
-          </div>
-          <div class="types-container">
-            @for (type of allTypes; track type.name) {
-              <div class="type-badge" 
-                   [class.selected]="isTypeSelected(type.name)"
-                   (click)="toggleTypeSelection(type.name)">
-                <img src="/materials/types-icons/{{ type.name }}.png" 
-                     alt="{{ type.name }}">
-                <span>{{ capitalizeFirstLetter(type.name) }}</span>
-              </div>
+      @if (activeFilterMode === 'abilities') {
+        <div class="filter-actions">
+          <span class="selection-info">
+            {{ selectedAbilities.length }} / {{ maxAbilities }} abilities selected
+          </span>
+          <button class="clear-btn" 
+                  [class.active]="selectedAbilities.length > 0"
+                  (click)="clearAbilityFilter()">
+            Clear Abilities
+          </button>
+        </div>
+        <div class="abilities-wrapper">
+          <div class="abilities-list-container" #abilitiesContainer>
+            @for (group of groupedAbilities; track group.letter) {
+              <h3 class="abilities-letter-header" [id]="'letter-' + group.letter">
+                {{ group.letter }}
+              </h3>
+              @for (ability of group.abilities; track ability.name) {
+                <button class="ability-name-badge"
+                        [class.selected]="isAbilitySelected(ability.name)"
+                        [attr.data-ability-name]="ability.name"
+                        (click)="selectAbility(ability.name)">
+                  {{ capitalizeFirstLetter(ability.name.replace('-', ' ')) }}
+                </button>
+              }
             }
           </div>
-        }
-
-        @if (activeFilterMode === 'abilities') {
-          <div class="filter-actions">
-            <span class="selection-info">{{ selectedAbilities.length }} / {{ maxAbilities }} abilities selected</span>
-            <button class="clear-btn" 
-                    [class.active]="selectedAbilities.length > 0"
-                    (click)="clearAbilityFilter()">Clear Abilities</button>
+          <div class="alphabet-scrollbar">
+            @for (group of groupedAbilities; track group.letter) {
+              <a class="letter-link" 
+                 (click)="scrollToLetter(group.letter); $event.preventDefault()"
+                 [title]="group.letter">
+                {{ group.letter }}
+              </a>
+            }
           </div>
-          <div class="abilities-wrapper">
-            <div class="abilities-list-container" #abilitiesContainer>
-              @for (group of groupedAbilities; track group.letter) {
-                <h3 class="abilities-letter-header" [id]="'letter-' + group.letter">{{ group.letter }}</h3>
-                @for (ability of group.abilities; track ability.name) {
-                  <button class="ability-name-badge"
-                          [class.selected]="isAbilitySelected(ability.name)"
-                          [attr.data-ability-name]="ability.name"
-                          (click)="selectAbility(ability.name)">
-                    {{ capitalizeFirstLetter(ability.name.replace('-', ' ')) }}
-                  </button>
-                }
-              }
-            </div>
-            <div class="alphabet-scrollbar">
-              @for (group of groupedAbilities; track group.letter) {
-                <a class="letter-link" 
-                   (click)="scrollToLetter(group.letter); $event.preventDefault()"
-                   [title]="group.letter">
-                  {{ group.letter }}
-                </a>
-              }
-            </div>
-          </div>
-        }
-      </div>
-    }
-  </section>
+        </div>
+      }
+    </div>
+  }
+</section>

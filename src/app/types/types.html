@@ -1,13 +1,26 @@
-<app-nav-bar id="navbar"></app-nav-bar>
+<app-nav-bar class="only-desktop"></app-nav-bar>
+<app-hamburger-menu class="only-mobile"></app-hamburger-menu>
 <main>
   <header>
-    <h1 class="title">Types</h1>
-    <app-search-bar></app-search-bar>
+    <div class="conteiner">
+      <h1 class="title">Types</h1>
+      <app-search-bar
+        [disableFilters]="true"
+        [placeholder]="'Search type...'"
+        (searchChange)="onTypeSearch($event)"
+      ></app-search-bar>
+    </div>
   </header>
 
-
   <section class="types-section">
-    <article class="type-article grass-border">
+    <!-- GRASS -->
+    <article
+      #typeCard
+      class="type-article grass-border"
+      [routerLink]="['/pokedex']"
+      [queryParams]="{ types: 'grass' }"
+      queryParamsHandling="merge"
+    >
       <img class="grass1" src="/materials/types/extras/grass1.svg" alt="">
       <img class="grass2" src="/materials/types/extras/grass2.svg" alt="">
       <img class="grass3" src="/materials/types/extras/grass3.svg" alt="">
@@ -20,8 +33,7 @@
         <div class="type-description">
           <p class="descrption-line">
             The Grass type has, tied with the Rock type, the highest number of weaknesses: five. Grass-type Pokémon
-            are
-            immune to Leech Seed and to the effects of moves based on spores and powders.
+            are immune to Leech Seed and to the effects of moves based on spores and powders.
           </p>
           <p>
             The Grass type, like the Bug type, is resisted by the largest number of other types: seven. When Grassy
@@ -36,7 +48,14 @@
       </div>
     </article>
 
-    <article class="type-article fire-border">
+    <!-- FIRE -->
+    <article
+      #typeCard
+      class="type-article fire-border"
+      [routerLink]="['/pokedex']"
+      [queryParams]="{ types: 'fire' }"
+      queryParamsHandling="merge"
+    >
       <img class="background1" src="/materials/types/extras/fire1.svg" alt="">
       <img class="background2" src="/materials/types/extras/fire2.svg" alt="">
       <div class="type-icon-container fire">
@@ -48,15 +67,12 @@
         <div class="type-description">
           <p class="descrption-line">
             The Fire type has six resistances, making it the second type with the most resistances, behind the Steel
-            type.
-
-            The Fire type grants immunity to burns and to the effect of the sea of fire created by combining
-            Grass Pledge and Fire Pledge.
+            type. Fire-type Pokémon are immune to burns and ignore residual damage and Attack drops from that status.
           </p>
           <p>
             During harsh sunlight, Fire-type moves have their power increased by 50%.
-            Conversely, during heavy rain their power is reduced by 50%, while during a downpour Fire-type moves will
-            fail.
+            Conversely, during heavy rain their power is reduced by 50%, while during a downpour some Fire-type moves
+            can even fail entirely.
           </p>
         </div>
 
@@ -66,25 +82,32 @@
       </div>
     </article>
 
-    <article class="type-article water-border">
+    <!-- WATER -->
+    <article
+      #typeCard
+      class="type-article water-border"
+      [routerLink]="['/pokedex']"
+      [queryParams]="{ types: 'water' }"
+      queryParamsHandling="merge"
+    >
       <img class="background1" src="/materials/types/extras/water1.svg" alt="">
       <img class="background2" src="/materials/types/extras/water2.svg" alt="">
       <div class="type-icon-container water">
-        <img class="type-icon fire" src="/materials/types/icons/water.svg" alt="">
+        <img class="type-icon water" src="/materials/types/icons/water.svg" alt="">
       </div>
 
       <div class="type-details">
         <h3 class="type-name">Water</h3>
         <div class="type-description">
           <p class="descrption-line">
-            Water-type Pokémon have only two weaknesses.
-
-            The move Freeze-Dry always deals super-effective damage to Water-type Pokémon.
+            Water-type Pokémon have only two standard weaknesses, Electric and Grass, giving them one of the most
+            solid defensive profiles. The move Freeze-Dry is a special exception that always deals super-effective
+            damage to Water-type Pokémon.
           </p>
           <p>
             During heavy rain or a downpour, Water-type moves have their power increased by 50%. Conversely, during
             harsh sunlight their power is reduced by 50%, while during extremely harsh sunlight Water-type moves will
-            fail.
+            fail entirely.
           </p>
         </div>
 
@@ -94,7 +117,14 @@
       </div>
     </article>
 
-    <article class="type-article bug-border">
+    <!-- BUG -->
+    <article
+      #typeCard
+      class="type-article bug-border"
+      [routerLink]="['/pokedex']"
+      [queryParams]="{ types: 'bug' }"
+      queryParamsHandling="merge"
+    >
       <img class="background1" src="/materials/types/extras/bug1.svg" alt="">
       <img class="background2" src="/materials/types/extras/bug2.svg" alt="">
       <div class="type-icon-container bug">
@@ -105,16 +135,13 @@
         <h3 class="type-name">Bug</h3>
         <div class="type-description">
           <p class="descrption-line">
-            The Fire type has six resistances, making it the second type with the most resistances, behind the Steel
-            type.
-
-            The Fire type grants immunity to burns and to the effect of the sea of fire created by combining
-            Grass Pledge and Fire Pledge.
+            Bug-type moves hit Grass, Psychic and Dark Pokémon super effectively, but Bug types themselves struggle
+            against Flying, Rock and Fire attacks, so they often rely on speed and utility instead of raw power.
           </p>
           <p>
-            During harsh sunlight, Fire-type moves have their power increased by 50%.
-            Conversely, during heavy rain their power is reduced by 50%, while during a downpour Fire-type moves will
-            fail.
+            Most Bug-type Pokémon evolve quickly and appear early in a journey, which gives them low base stats on
+            average, but they make up for it with disruptive moves like U-turn, Infestation or Sticky Web that support
+            aggressive offensive teams.
           </p>
         </div>
 
@@ -124,7 +151,14 @@
       </div>
     </article>
 
-    <article class="type-article dark-border">
+    <!-- DARK -->
+    <article
+      #typeCard
+      class="type-article dark-border"
+      [routerLink]="['/pokedex']"
+      [queryParams]="{ types: 'dark' }"
+      queryParamsHandling="merge"
+    >
       <img class="background1" src="/materials/types/extras/dark1.svg" alt="">
       <img class="background2" src="/materials/types/extras/dark2.svg" alt="">
       <div class="type-icon-container dark">
@@ -135,16 +169,14 @@
         <h3 class="type-name">Dark</h3>
         <div class="type-description">
           <p class="descrption-line">
-            The Fire type has six resistances, making it the second type with the most resistances, behind the Steel
-            type.
-
-            The Fire type grants immunity to burns and to the effect of the sea of fire created by combining
-            Grass Pledge and Fire Pledge.
+            Dark-type moves are designed to punish Psychic and Ghost Pokémon, striking them for super-effective
+            damage, while Dark types must watch out for Fighting, Bug and Fairy attacks that easily exploit their
+            defenses.
           </p>
           <p>
-            During harsh sunlight, Fire-type moves have their power increased by 50%.
-            Conversely, during heavy rain their power is reduced by 50%, while during a downpour Fire-type moves will
-            fail.
+            Introduced in Generation II to keep dominant Psychic types in check, Dark Pokémon are completely immune
+            to Psychic moves and also ignore status moves that gain priority from the Prankster ability, making them
+            excellent answers to trickery-based control strategies.
           </p>
         </div>
 
@@ -154,7 +186,14 @@
       </div>
     </article>
 
-    <article class="type-article dragon-border">
+    <!-- DRAGON -->
+    <article
+      #typeCard
+      class="type-article dragon-border"
+      [routerLink]="['/pokedex']"
+      [queryParams]="{ types: 'dragon' }"
+      queryParamsHandling="merge"
+    >
       <img class="background1" src="/materials/types/extras/dragon1.svg" alt="">
       <img class="background2" src="/materials/types/extras/dragon2.svg" alt="">
       <div class="type-icon-container dragon">
@@ -165,16 +204,13 @@
         <h3 class="type-name">Dragon</h3>
         <div class="type-description">
           <p class="descrption-line">
-            The Fire type has six resistances, making it the second type with the most resistances, behind the Steel
-            type.
-
-            The Fire type grants immunity to burns and to the effect of the sea of fire created by combining
-            Grass Pledge and Fire Pledge.
+            Dragon-type moves are only super-effective against other Dragons, but Dragon Pokémon typically boast
+            outstanding stats and powerful movepools, balanced by key weaknesses to Dragon, Fairy and Ice attacks.
           </p>
           <p>
-            During harsh sunlight, Fire-type moves have their power increased by 50%.
-            Conversely, during heavy rain their power is reduced by 50%, while during a downpour Fire-type moves will
-            fail.
+            Many of the series’ legendary and pseudo-legendary Pokémon are Dragon-type, evolving late and requiring
+            extra experience, but rewarding patient trainers with devastating late-game sweepers that resist the
+            classic Fire, Water, Grass and Electric elements.
           </p>
         </div>
 
@@ -184,7 +220,14 @@
       </div>
     </article>
 
-    <article class="type-article electric-border">
+    <!-- ELECTRIC -->
+    <article
+      #typeCard
+      class="type-article electric-border"
+      [routerLink]="['/pokedex']"
+      [queryParams]="{ types: 'electric' }"
+      queryParamsHandling="merge"
+    >
       <img class="background1" src="/materials/types/extras/electric1.svg" alt="">
       <img class="background2" src="/materials/types/extras/electric2.svg" alt="">
       <div class="type-icon-container electric">
@@ -195,16 +238,13 @@
         <h3 class="type-name">Electric</h3>
         <div class="type-description">
           <p class="descrption-line">
-            The Fire type has six resistances, making it the second type with the most resistances, behind the Steel
-            type.
-
-            The Fire type grants immunity to burns and to the effect of the sea of fire created by combining
-            Grass Pledge and Fire Pledge.
+            Electric-type attacks excel at pressuring Water and Flying Pokémon, and pure Electric types are only weak
+            to Ground moves, giving them one of the safest defensive profiles in the game.
           </p>
           <p>
-            During harsh sunlight, Fire-type moves have their power increased by 50%.
-            Conversely, during heavy rain their power is reduced by 50%, while during a downpour Fire-type moves will
-            fail.
+            Since Generation VI, Electric Pokémon cannot be paralyzed and their moves are boosted by Electric Terrain,
+            while abilities such as Volt Absorb, Motor Drive and Lightning Rod can turn incoming Electric attacks into
+            healing or stat boosts instead of damage.
           </p>
         </div>
 
@@ -214,7 +254,14 @@
       </div>
     </article>
 
-    <article class="type-article fairy-border">
+    <!-- FAIRY -->
+    <article
+      #typeCard
+      class="type-article fairy-border"
+      [routerLink]="['/pokedex']"
+      [queryParams]="{ types: 'fairy' }"
+      queryParamsHandling="merge"
+    >
       <img class="background1" src="/materials/types/extras/fairy1.svg" alt="">
       <img class="background2" src="/materials/types/extras/fairy2.svg" alt="">
       <div class="type-icon-container fairy">
@@ -225,16 +272,14 @@
         <h3 class="type-name">Fairy</h3>
         <div class="type-description">
           <p class="descrption-line">
-            The Fire type has six resistances, making it the second type with the most resistances, behind the Steel
-            type.
-
-            The Fire type grants immunity to burns and to the effect of the sea of fire created by combining
-            Grass Pledge and Fire Pledge.
+            Fairy-type moves were introduced in Generation VI to rein in dominant Dragon types; they strike Dark,
+            Dragon and Fighting Pokémon super effectively, while Fairy Pokémon themselves fear Poison and Steel
+            attacks.
           </p>
           <p>
-            During harsh sunlight, Fire-type moves have their power increased by 50%.
-            Conversely, during heavy rain their power is reduced by 50%, while during a downpour Fire-type moves will
-            fail.
+            Defensively, Fairy types are prized for their immunity to Dragon moves and useful resistances to Fighting,
+            Dark and Bug, letting them pivot into many common threats and act as reliable checks to powerful physical
+            attackers and late-game sweepers.
           </p>
         </div>
 
@@ -244,7 +289,14 @@
       </div>
     </article>
 
-    <article class="type-article flying-border">
+    <!-- FLYING -->
+    <article
+      #typeCard
+      class="type-article flying-border"
+      [routerLink]="['/pokedex']"
+      [queryParams]="{ types: 'flying' }"
+      queryParamsHandling="merge"
+    >
       <img class="background1" src="/materials/types/extras/flying1.svg" alt="">
       <img class="background2" src="/materials/types/extras/flying2.svg" alt="">
       <div class="type-icon-container flying">
@@ -255,16 +307,13 @@
         <h3 class="type-name">Flying</h3>
         <div class="type-description">
           <p class="descrption-line">
-            The Fire type has six resistances, making it the second type with the most resistances, behind the Steel
-            type.
-
-            The Fire type grants immunity to burns and to the effect of the sea of fire created by combining
-            Grass Pledge and Fire Pledge.
+            Flying-type attacks are super effective against Grass, Bug and Fighting Pokémon, but Flying Pokémon are
+            threatened by Electric, Rock and Ice moves and often take heavy damage from the hazard Stealth Rock.
           </p>
           <p>
-            During harsh sunlight, Fire-type moves have their power increased by 50%.
-            Conversely, during heavy rain their power is reduced by 50%, while during a downpour Fire-type moves will
-            fail.
+            In return, they enjoy an immunity to Ground-type attacks and many terrain effects while airborne, as well
+            as avoiding entry hazards like Spikes and Toxic Spikes unless grounded by effects such as Gravity, Smack
+            Down or Thousand Arrows.
           </p>
         </div>
 
@@ -274,7 +323,14 @@
       </div>
     </article>
 
-    <article class="type-article ghost-border">
+    <!-- GHOST -->
+    <article
+      #typeCard
+      class="type-article ghost-border"
+      [routerLink]="['/pokedex']"
+      [queryParams]="{ types: 'ghost' }"
+      queryParamsHandling="merge"
+    >
       <img class="background1" src="/materials/types/extras/ghost1.svg" alt="">
       <img class="background2" src="/materials/types/extras/ghost2.svg" alt="">
       <div class="type-icon-container ghost">
@@ -285,16 +341,13 @@
         <h3 class="type-name">Ghost</h3>
         <div class="type-description">
           <p class="descrption-line">
-            The Fire type has six resistances, making it the second type with the most resistances, behind the Steel
-            type.
-
-            The Fire type grants immunity to burns and to the effect of the sea of fire created by combining
-            Grass Pledge and Fire Pledge.
+            Ghost-type moves deal super-effective damage to both Psychic and opposing Ghost Pokémon, while Ghost types
+            are themselves vulnerable to Ghost and Dark attacks, leading to high-risk, high-reward matchups.
           </p>
           <p>
-            During harsh sunlight, Fire-type moves have their power increased by 50%.
-            Conversely, during heavy rain their power is reduced by 50%, while during a downpour Fire-type moves will
-            fail.
+            They are the only type with two full immunities, ignoring all Normal- and Fighting-type moves, and from
+            Generation VI onward most Ghost Pokémon also shrug off trapping effects, giving them amazing tools for
+            pivoting in and out of battle and disrupting the opponent’s momentum.
           </p>
         </div>
 
@@ -304,7 +357,14 @@
       </div>
     </article>
 
-    <article class="type-article rock-border">
+    <!-- ROCK -->
+    <article
+      #typeCard
+      class="type-article rock-border"
+      [routerLink]="['/pokedex']"
+      [queryParams]="{ types: 'rock' }"
+      queryParamsHandling="merge"
+    >
       <img class="background1" src="/materials/types/extras/rock1.svg" alt="">
       <img class="background1" src="/materials/types/extras/rock2.svg" alt="">
       <img class="background2" src="/materials/types/extras/rock3.svg" alt="">
@@ -317,16 +377,13 @@
         <h3 class="type-name">Rock</h3>
         <div class="type-description">
           <p class="descrption-line">
-            The Fire type has six resistances, making it the second type with the most resistances, behind the Steel
-            type.
-
-            The Fire type grants immunity to burns and to the effect of the sea of fire created by combining
-            Grass Pledge and Fire Pledge.
+            Rock-type attacks punish Fire, Flying, Bug and Ice Pokémon, but Rock types pay for their offensive
+            pressure with numerous weaknesses, commonly falling to Water, Grass, Fighting, Ground and Steel moves.
           </p>
           <p>
-            During harsh sunlight, Fire-type moves have their power increased by 50%.
-            Conversely, during heavy rain their power is reduced by 50%, while during a downpour Fire-type moves will
-            fail.
+            They thrive in sandstorm teams, where Rock Pokémon take no chip damage and gain a large boost to their
+            Special Defense, turning traditionally slow, defensive tanks into surprisingly resilient walls that can
+            set up Stealth Rock or hit back with boosted Rock-type moves.
           </p>
         </div>
 
@@ -336,7 +393,14 @@
       </div>
     </article>
 
-    <article class="type-article ice-border">
+    <!-- ICE -->
+    <article
+      #typeCard
+      class="type-article ice-border"
+      [routerLink]="['/pokedex']"
+      [queryParams]="{ types: 'ice' }"
+      queryParamsHandling="merge"
+    >
       <img class="background1" src="/materials/types/extras/ice1.svg" alt="">
       <img class="background2" src="/materials/types/extras/ice2.svg" alt="">
       <div class="type-icon-container ice">
@@ -347,16 +411,14 @@
         <h3 class="type-name">Ice</h3>
         <div class="type-description">
           <p class="descrption-line">
-            The Fire type has six resistances, making it the second type with the most resistances, behind the Steel
-            type.
-
-            The Fire type grants immunity to burns and to the effect of the sea of fire created by combining
-            Grass Pledge and Fire Pledge.
+            Ice-type moves are fantastic offensively, striking Dragon, Flying, Grass and Ground Pokémon super
+            effectively, but Ice Pokémon themselves have fragile defenses and are weak to Fire, Fighting, Rock and
+            Steel attacks.
           </p>
           <p>
-            During harsh sunlight, Fire-type moves have their power increased by 50%.
-            Conversely, during heavy rain their power is reduced by 50%, while during a downpour Fire-type moves will
-            fail.
+            On the plus side, Ice types are immune to being frozen and are unaffected by hail or snow damage, and many
+            of them operate as powerful but frail attackers that can break common defensive cores if given safe
+            opportunities to switch in.
           </p>
         </div>
 
@@ -366,7 +428,14 @@
       </div>
     </article>
 
-    <article class="type-article normal-border">
+    <!-- NORMAL -->
+    <article
+      #typeCard
+      class="type-article normal-border"
+      [routerLink]="['/pokedex']"
+      [queryParams]="{ types: 'normal' }"
+      queryParamsHandling="merge"
+    >
       <img class="background1" src="/materials/types/extras/normal1.svg" alt="">
       <img class="background2" src="/materials/types/extras/normal2.svg" alt="">
       <div class="type-icon-container normal">
@@ -377,16 +446,13 @@
         <h3 class="type-name">Normal</h3>
         <div class="type-description">
           <p class="descrption-line">
-            The Fire type has six resistances, making it the second type with the most resistances, behind the Steel
-            type.
-
-            The Fire type grants immunity to burns and to the effect of the sea of fire created by combining
-            Grass Pledge and Fire Pledge.
+            Normal-type moves never hit anything for super-effective damage, and Normal Pokémon are primarily
+            threatened by Fighting attacks, while their own moves completely fail to affect Ghost types.
           </p>
           <p>
-            During harsh sunlight, Fire-type moves have their power increased by 50%.
-            Conversely, during heavy rain their power is reduced by 50%, while during a downpour Fire-type moves will
-            fail.
+            In exchange, the Normal type has very few weaknesses and often enormous movepools, so Normal Pokémon
+            frequently serve as flexible all-rounders or bulky pivots, especially when paired with Flying or another
+            secondary type to tweak their resistances.
           </p>
         </div>
 
@@ -396,7 +462,14 @@
       </div>
     </article>
 
-    <article class="type-article poison-border">
+    <!-- POISON -->
+    <article
+      #typeCard
+      class="type-article poison-border"
+      [routerLink]="['/pokedex']"
+      [queryParams]="{ types: 'poison' }"
+      queryParamsHandling="merge"
+    >
       <img class="background1" src="/materials/types/extras/poison1.svg" alt="">
       <img class="background2" src="/materials/types/extras/poison2.svg" alt="">
       <div class="type-icon-container poison">
@@ -407,16 +480,13 @@
         <h3 class="type-name">Poison</h3>
         <div class="type-description">
           <p class="descrption-line">
-            The Fire type has six resistances, making it the second type with the most resistances, behind the Steel
-            type.
-
-            The Fire type grants immunity to burns and to the effect of the sea of fire created by combining
-            Grass Pledge and Fire Pledge.
+            Poison-type attacks are especially useful against Fairy and Grass Pokémon, but Poison types must be
+            careful around Ground and Psychic moves that target their defensive blind spots.
           </p>
           <p>
-            During harsh sunlight, Fire-type moves have their power increased by 50%.
-            Conversely, during heavy rain their power is reduced by 50%, while during a downpour Fire-type moves will
-            fail.
+            Offensively they are somewhat narrow, since Poison moves cannot affect Steel Pokémon at all, yet many
+            Poison types find a niche as durable status spreaders that absorb toxic effects and reliably switch into
+            Fairy, Fighting and Grass attacks for their team.
           </p>
         </div>
 
@@ -426,7 +496,14 @@
       </div>
     </article>
 
-    <article class="type-article psychic-border">
+    <!-- PSYCHIC -->
+    <article
+      #typeCard
+      class="type-article psychic-border"
+      [routerLink]="['/pokedex']"
+      [queryParams]="{ types: 'psychic' }"
+      queryParamsHandling="merge"
+    >
       <img class="background1" src="/materials/types/extras/psychic1.svg" alt="">
       <img class="background2" src="/materials/types/extras/psychic2.svg" alt="">
       <div class="type-icon-container psychic">
@@ -437,16 +514,13 @@
         <h3 class="type-name">Psychic</h3>
         <div class="type-description">
           <p class="descrption-line">
-            The Fire type has six resistances, making it the second type with the most resistances, behind the Steel
-            type.
-
-            The Fire type grants immunity to burns and to the effect of the sea of fire created by combining
-            Grass Pledge and Fire Pledge.
+            Psychic-type moves excel at breaking Fighting and Poison Pokémon, but Psychic types are checked in turn by
+            Bug, Ghost and Dark attacks, and their moves deal no damage at all to Dark-type Pokémon.
           </p>
           <p>
-            During harsh sunlight, Fire-type moves have their power increased by 50%.
-            Conversely, during heavy rain their power is reduced by 50%, while during a downpour Fire-type moves will
-            fail.
+            In early generations Psychic was famously overpowered, but later games introduced more weaknesses and
+            counters; modern Psychic Pokémon often combine high Special Attack with support options like screens,
+            recovery moves and disruptive status to control the tempo of battles.
           </p>
         </div>
 
@@ -456,7 +530,14 @@
       </div>
     </article>
 
-    <article class="type-article ground-border">
+    <!-- GROUND -->
+    <article
+      #typeCard
+      class="type-article ground-border"
+      [routerLink]="['/pokedex']"
+      [queryParams]="{ types: 'ground' }"
+      queryParamsHandling="merge"
+    >
       <img class="background1" src="/materials/types/extras/ground1.svg" alt="">
       <img class="background2" src="/materials/types/extras/ground2.svg" alt="">
       <div class="type-icon-container ground">
@@ -467,16 +548,13 @@
         <h3 class="type-name">Ground</h3>
         <div class="type-description">
           <p class="descrption-line">
-            The Fire type has six resistances, making it the second type with the most resistances, behind the Steel
-            type.
-
-            The Fire type grants immunity to burns and to the effect of the sea of fire created by combining
-            Grass Pledge and Fire Pledge.
+            Ground-type moves hit five types super effectively—Fire, Electric, Poison, Rock and Steel—making them some
+            of the best coverage attacks in the game, while Ground Pokémon enjoy a full immunity to Electric moves.
           </p>
           <p>
-            During harsh sunlight, Fire-type moves have their power increased by 50%.
-            Conversely, during heavy rain their power is reduced by 50%, while during a downpour Fire-type moves will
-            fail.
+            Defensively they resist Poison and Rock damage and take no sandstorm chip, but common Water, Grass and Ice
+            attacks can exploit them, so Ground types often pair with teammates or secondary typings that cover those
+            weaknesses while they provide crucial Earthquake pressure.
           </p>
         </div>
 
@@ -486,7 +564,14 @@
       </div>
     </article>
 
-    <article class="type-article steel-border">
+    <!-- STEEL -->
+    <article
+      #typeCard
+      class="type-article steel-border"
+      [routerLink]="['/pokedex']"
+      [queryParams]="{ types: 'steel' }"
+      queryParamsHandling="merge"
+    >
       <img class="background1" src="/materials/types/extras/steel1.svg" alt="">
       <img class="background2" src="/materials/types/extras/steel2.svg" alt="">
       <div class="type-icon-container steel">
@@ -497,16 +582,14 @@
         <h3 class="type-name">Steel</h3>
         <div class="type-description">
           <p class="descrption-line">
-            The Fire type has six resistances, making it the second type with the most resistances, behind the Steel
-            type.
-
-            The Fire type grants immunity to burns and to the effect of the sea of fire created by combining
-            Grass Pledge and Fire Pledge.
+            Steel is the most resilient defensive type, boasting the highest number of resistances and a complete
+            immunity to Poison damage, though Steel Pokémon must respect Fire, Fighting and Ground attacks that can
+            break through their armor.
           </p>
           <p>
-            During harsh sunlight, Fire-type moves have their power increased by 50%.
-            Conversely, during heavy rain their power is reduced by 50%, while during a downpour Fire-type moves will
-            fail.
+            They also ignore sandstorm damage and are frequently used as physical or mixed walls, setting up entry
+            hazards or supporting the team while repeatedly switching into resisted hits that would overwhelm most
+            other types.
           </p>
         </div>
 
@@ -515,7 +598,7 @@
         </div>
       </div>
     </article>
-
+    @if (!hasResults) { <div class="no-results"> <h2>No types found...</h2> </div> }
   </section>
 </main>
-<app-footer></app-footer>
+<app-footer class="appfooter"></app-footer>

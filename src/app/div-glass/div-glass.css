@@ -202,7 +202,7 @@
 }
 
 :host(app-div-glass.variant-p-table) .glass-card {
-  width: auto;
+  width: 520px;
   height: auto;
 }
 
@@ -453,4 +453,11 @@
   align-items: center;
   justify-content: center;
   gap: 50px;
+}
+
+@media (max-width: 1200px) {
+  :host(app-div-glass.variant-p-table) .glass-card {
+    width: 440px;
+    height: auto;
+  }
 }

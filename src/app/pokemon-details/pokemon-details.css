@@ -705,9 +705,11 @@ a {
     flex-shrink: 0;
     transition: transform 0.3s ease;
 }
-.cont{display: grid;
-grid-template-columns: repeat(5, auto); /* 4 per riga */
+.cont{
+    display: grid;
+    grid-template-columns: repeat(6, auto);
     gap: 10px;
+    font-size: 14px;
 }
 .pokemon-sprite::before {
     content: "";
@@ -1118,4 +1120,237 @@ background: rgba(217, 217, 217, 0.20);
 }
 #type-text11{
     font-size:12px;
+}
+
+@media (max-width: 1200px) {
+    .header-pokemon-details {
+        gap: 72px;
+    }
+    .button-next {
+        top: 393px;
+        left: 110px;
+        gap: 274px;
+    }
+    .button-next * {
+        width: 72px;
+    }
+    .ball {
+        width: 360px;
+        height: 360px;
+        top: 78px;
+        left: 140px;
+    }
+    .pokemon-img-front {
+        width: 320px;
+        height: 320px;
+        top: 56px;
+        left: 162px;
+    }
+    .pokemon-img-back {
+        width: 480px;
+        height: 480px;
+        left: 82px;
+        top: 136px;
+    }
+    .left {
+        width: 50%;
+    }
+    .right {
+        width: 50%;
+    }
+    #grass1 {
+        width: 420px;
+        height: auto;
+        top: -260px;
+        left: 280px;
+    }
+    #grass2 {
+        width: 180px;
+        height: auto;
+    }
+    #grass3 {
+        width: 220px;
+    }
+    #fire1 {
+        width: 660px;
+        height: auto;
+        top: -176px;
+        left: 88px;
+    }
+    #fire2 {
+        width: 660px;
+        height: auto;
+        top: 76px;
+        left: -160px;
+    }
+    #water1 {
+        width: 600px;
+        top: -280px;
+        left: 160px;
+    }
+    #bug1 {
+        width: 360px;
+        top: -292px;
+        left: 320px;
+    }
+    #bug2 {
+        width: 400px;
+        top: 300px;
+        left: -132px;
+    }
+    #normal1 {
+        top: -300px;
+        left: -20px;
+    }
+    #poison1 {
+        width: 400px;
+        height: auto;
+        top: -320px;
+        left: 340px;
+    }
+    #poison2 {
+        width: 440px;
+        height: auto;
+        top: 348px;
+        left: -148px;
+    }
+    #electric1 {
+        width: 680px;
+        height: auto;
+        top: -252px;
+        left: 120px;
+    }
+    #electric2 {
+        width: 680px;
+        height: auto;
+        top: 160px;
+        left: -260px;
+    }
+    #ground1 {
+        width: 560px;
+        height: auto;
+        top: -320px;
+        left: 140px;
+    }
+    #ground2 {
+        width: 560px;
+        height: auto;
+        top: 420px;
+        left: -280px;
+    }
+    #fairy1 {
+        width: 440px;
+        height: auto;
+        top: -320px;
+        left: 272px;
+    }
+    #fairy2 {
+        width: 440px;
+        height: auto;
+        top: 280px;
+        left: -160px;
+    }
+    #fighting1 {
+        width: 340px;
+        height: auto;
+        top: -280px;
+        left: 292px;
+    }
+    #fighting2 {
+        width: 400px;
+        height: auto;
+        top: 180px;
+        left: 0;
+    }
+    #psychic1 {
+        width: 400px;
+        top: -340px;
+        left: 300px;
+    }
+    #psychic2 {
+        width: 400px;
+        top: 360px;
+        left: -80px;
+    }
+    #ice1 {
+        width: 320px;
+        height: auto;
+        top: -260px;
+        left: 300px;
+    }
+    #ice2 {
+        width: 600px;
+        height: auto;
+        top: 320px;
+        left: 20px;
+    }
+    #dragon1 {
+        width: 720px;
+        height: auto;
+        top: -380px;
+        left: 100px;
+    }
+    #dragon2 {
+        width: 720px;
+        height: auto;
+        top: 240px;
+        left: -240px;
+    }
+    #dark1 {
+        width: 320px;
+        height: auto;
+        top: -320px;
+        left: 340px;
+    }
+    #dark2 {
+        left: -280px;
+    }
+    #steel1 {
+        width: 220px;
+        height: auto;
+        top: -260px;
+        left: 420px;
+    }
+    #steel2 {
+        width: 340px;
+        height: auto;
+        top: 280px;
+        left: -52px;
+    }
+}
+
+@media (max-width: 992px) {
+
+}
+
+@media (max-width: 864px) {
+
+}
+
+@media (max-width: 768px) {
+
+}
+
+@media (max-width: 640px) {
+
+}
+
+@media (max-width: 576px) {
+
+}
+
+@media (max-width: 480px) {
+
+}
+
+@media (max-width: 432px) {
+
+}
+
+@media (max-width: 360px) {
+
+}
+
+@media (max-width: 320px) {
+
 }
