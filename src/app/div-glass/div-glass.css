@@ -29,11 +29,24 @@
 }
 
 :host(app-div-glass.variant-pokedex) .glass-card {
-  width: 580px;
-  height: 200px;
+  width: 1230px;
+  height: 490px;
   display: flex;
-  justify-content: center;
-  align-items: center;
+  border-top-left-radius: 0px;
+  border-bottom-left-radius: 0px;
+  color: #FFF !important;
+  text-align: center !important;
+  font-size: 32px !important;
+  font-style: normal !important;
+  font-weight: 600 !important;
+  line-height: normal !important;
+  
+}
+:host(app-div-glass.variant-types) .glass-card {
+  width: 760px;
+  height: 490px;
+  display: flex;
+  justify-content: end;
   cursor: pointer;
   color: #FFF !important;
   text-align: center !important;
@@ -41,9 +54,9 @@
   font-style: normal !important;
   font-weight: 600 !important;
   line-height: normal !important;
-  background: linear-gradient(90deg, rgba(9, 8, 8, 0.16) 11.98%, rgba(63, 139, 194, 0.16) 35.09%, rgba(46, 151, 227, 0.16) 60.54%, rgba(0, 149, 255, 0.16) 88.71%);
+  border-top-right-radius: 0px;
+  border-bottom-right-radius: 0px;
 }
-
 :host(app-div-glass.variant-searchbar) .glass-card {
   border-radius: 24px;
   display: flex;
@@ -87,22 +100,7 @@
   z-index: 0;
 }
 
-:host(app-div-glass.variant-types) .glass-card {
-  width: 280px;
-  height: 147px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  cursor: pointer;
-  color: #FFF !important;
-  text-align: center !important;
-  font-size: 32px !important;
-  font-style: normal !important;
-  font-weight: 600 !important;
-  line-height: normal !important;
-  border-radius: 24px;
-  background: linear-gradient(180deg, rgba(65, 239, 91, 0.16) 0%, rgba(44, 130, 56, 0.16) 50%, rgba(34, 76, 39, 0.16) 75%, rgba(24, 21, 21, 0.16) 100%);
-}
+
 
 :host(app-div-glass.variant-moves) .glass-card {
   width: 280px;
@@ -183,12 +181,10 @@
   height: 100%;
   min-height: 260px;
   padding: 1.4rem 1.6rem;
-  border-radius: 28px;
-  backdrop-filter: blur(64px);
-  -webkit-backdrop-filter: blur(64px);
+  border-radius: 24px;
   cursor: default;
   overflow: hidden;
-  background: linear-gradient(90deg, rgba(9, 8, 8, 0.16) 11.98%, rgba(0, 0, 0, 0.16) 35.09% 35.09%, rgba(36, 38, 39, 0.16) 60.54%, rgba(40, 43, 44, 0.16) 88.71%);
+  
 }
 
 :host(app-div-glass.variant-scroll-top) .glass-card {

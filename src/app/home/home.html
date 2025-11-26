@@ -2,20 +2,48 @@
 <app-nav-bar class="only-desktop"></app-nav-bar>
 <section class="home-container">
   <!-- Background + main shapes -->
+  <div class="left-hero">
 
-
-  <!-- Images -->
-  <img class="charizard-hero" src="/materials/home/charizard.png" />
-  <div class="ellipse-30"></div>
-  <div class="pokeball">
-    <img class="group" src="/materials/home/pokeball.svg" />
+    <!-- Images -->
+    <img class="charizard-hero" src="/materials/home/charizard.png" />
+    <div class="ellipse-30"></div>
+    <div class="pokeball">
+      <img class="group" src="/materials/home/pokeball.svg" />
+    </div>
+    <img class="ash-hero" src="/materials/home/ash.png" />
   </div>
-  <img class="ash-hero" src="/materials/home/ash.png" />
+  <div class="right-hero">
+    <h1 class="text-hero">Catch <br> Them All<span class="red-mark">!</span></h1>
+    <p>Discover everything about Pokémon creatures <br> — explore stats, evolutions, abilities of every Pokémon, <br>and
+      dive into the adventure of their world.</p>
+    <img src="/materials/arrow-fancy.svg">
+  </div>
 </section>
-
-
 <section class="home-content">
-  <div class="left-side"></div>
+  <app-div-glass class="variant-pokedex"></app-div-glass>
+  <div class="pokemon-section">
+    <div class="image-mew">
+      <img src="/materials/home/mewto.png">
+    </div>
+    <div class="pokemon-image">
+      <img class="pika-image" src="/materials/home/pikaciu.png">
+      <app-div-glass class="variant-types"></app-div-glass>
+    </div>
+  </div>
+  <div class="dashboard-section">
+    <div class="poke-image2">
+      <img class="gengar-image" src="/materials/home/gengar.png">
+    </div>
+    <app-div-glass class="variant-dashboard"></app-div-glass>
+  </div>
+</section>
+<app-footer></app-footer>
+
+
+
+
+
+<!-- <div class="left-side"></div>
   <div class="right-side">
     <div class="pokedex-container">
       <img class="pokedex-img" src="/materials/home/pokedex-icon.png">
@@ -31,6 +59,7 @@
             <p>Types</p>
           </app-div-glass>
         </div>
+
       </div>
       <div class="double-container-right">
         <div class="moves-container">
@@ -52,7 +81,4 @@
 <section class="dashboard">
   <div class="dash-container">
     <app-dashboard></app-dashboard>
-  </div>
-</section>
-<app-footer></app-footer>
-
+  </div> -->
