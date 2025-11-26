@@ -1,4 +1,15 @@
-import { Component, EventEmitter, Input, Output, OnInit, OnDestroy, HostListener, SimpleChanges, inject } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+  OnInit,
+  OnDestroy,
+  OnChanges,
+  HostListener,
+  SimpleChanges,
+  inject
+} from '@angular/core';
 import { DivGlass } from "../div-glass/div-glass";
 import { MultiSelectModule } from "primeng/multiselect";
 import { FormsModule } from '@angular/forms';
@@ -14,22 +25,20 @@ import { Subscription } from 'rxjs';
   templateUrl: './search-bar.html',
   styleUrl: './search-bar.css',
 })
-export class SearchBar implements OnInit, OnDestroy {
+export class SearchBar implements OnInit, OnDestroy, OnChanges {
   private readonly pokemonService = inject(PokemonService);
   private readonly filterStateService = inject(FilterStateService);
   private filterStateSubscription?: Subscription;
 
   @Input() search: string = '';
-  @Input() disableFilters = false;
-  @Input() placeholder = 'Search Pokemon by name or number...';
-
+  @Input() disableFilters: boolean = false;
+  @Input() placeholder: string = 'Search Pokemon by name or number...';
   @Output() searchChange = new EventEmitter<string>();
-
   @Input() allTypes: Type[] = [];
   @Output() typeFilterChange = new EventEmitter<string[]>();
   @Output() abilityFilterChange = new EventEmitter<string[]>();
   @Output() clearFiltersClick = new EventEmitter<void>();
-  
+
   searchTerm: string = '';
   selectedTypes: string[] = [];
   selectedAbilities: string[] = [];
@@ -49,15 +58,21 @@ export class SearchBar implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
-    this.filterStateSubscription = this.filterStateService.filterState$.subscribe(
-      (filterState: FilterState) => {
-        
-        this.searchTerm = filterState.searchTerm;
-        this.selectedTypes = [...filterState.selectedTypes];
-        this.selectedAbilities = [...filterState.selectedAbilities];
-      }
-    );
+    if (!this.disableFilters) {
+      this.filterStateSubscription = this.filterStateService.filterState$.subscribe(
+        (filterState: FilterState) => {
+          this.searchTerm = filterState.searchTerm;
+          this.selectedTypes = [...filterState.selectedTypes];
+          this.selectedAbilities = [...filterState.selectedAbilities];
+        }
+      );
+    } else {
+      this.searchTerm = this.search || '';
+      this.selectedTypes = [];
+      this.selectedAbilities = [];
+    }
   }
+
   ngOnDestroy(): void {
     this.filterStateSubscription?.unsubscribe();
   }
@@ -69,11 +84,15 @@ export class SearchBar implements OnInit, OnDestroy {
   }
 
   onSearchChange() {
-    this.filterStateService.updateSearchTerm(this.searchTerm);
+    if (!this.disableFilters) {
+      this.filterStateService.updateSearchTerm(this.searchTerm);
+    }
     this.searchChange.emit(this.searchTerm);
   }
 
   hasActiveFilters(): boolean {
+    if (this.disableFilters) return false;
+
     return this.filterStateService.hasActiveFilters();
   }
 
@@ -81,11 +100,18 @@ export class SearchBar implements OnInit, OnDestroy {
     this.searchTerm = '';
     this.selectedTypes = [];
     this.selectedAbilities = [];
-    this.filterStateService.clearAllFilters();
-    this.clearFiltersClick.emit();
+
+    if (!this.disableFilters) {
+      this.filterStateService.clearAllFilters();
+      this.clearFiltersClick.emit();
+    } else {
+      this.searchChange.emit('');
+    }
   }
 
   removeTypeFilter(typeName: string) {
+    if (this.disableFilters) return;
+
     const index = this.selectedTypes.indexOf(typeName);
     if (index > -1) {
       this.selectedTypes.splice(index, 1);
@@ -94,7 +120,41 @@ export class SearchBar implements OnInit, OnDestroy {
     }
   }
 
+  toggleTypeSelection(typeName: string) {
+    if (this.disableFilters) return;
+
+    const index = this.selectedTypes.indexOf(typeName);
+
+    if (index > -1) {
+      this.selectedTypes.splice(index, 1);
+    } else {
+      if (this.selectedTypes.length < 2) {
+        this.selectedTypes.push(typeName);
+      } else {
+        this.selectedTypes[0] = this.selectedTypes[1];
+        this.selectedTypes[1] = typeName;
+      }
+    }
+
+    this.filterStateService.updateSelectedTypes(this.selectedTypes);
+    this.typeFilterChange.emit(this.selectedTypes);
+  }
+
+  clearTypeFilter() {
+    if (this.disableFilters) return;
+
+    this.selectedTypes = [];
+    this.filterStateService.updateSelectedTypes(this.selectedTypes);
+    this.typeFilterChange.emit(this.selectedTypes);
+  }
+
+  isTypeSelected(typeName: string): boolean {
+    return this.selectedTypes.includes(typeName);
+  }
+
   removeAbilityFilter(abilityName: string) {
+    if (this.disableFilters) return;
+
     const index = this.selectedAbilities.indexOf(abilityName);
     if (index > -1) {
       this.selectedAbilities.splice(index, 1);
@@ -103,34 +163,16 @@ export class SearchBar implements OnInit, OnDestroy {
     }
   }
 
-  toggleFilterPanel() {
-    this.isFilterOpen = !this.isFilterOpen;
-    
-    if (this.isFilterOpen && this.allAbilities.length === 0) {
-      this.loadAbilities();
-    }
-    
-    if (this.isFilterOpen && this.activeFilterMode === 'abilities') {
-      setTimeout(() => {
-        if (this.selectedAbilities.length > 0) {
-          this.scrollToSelectedAbility();
-        } else {
-          this.restoreScrollPosition();
-        }
-      }, 100);
-    } else if (!this.isFilterOpen && this.activeFilterMode === 'abilities') {
-      this.saveScrollPosition();
-    }
-  }
-
   async loadAbilities() {
+    if (this.disableFilters) return;
+
     this.allAbilities = await this.pokemonService.getAllAbilities();
     this.groupAbilitiesByLetter();
   }
 
   groupAbilitiesByLetter() {
     const grouped: { [key: string]: { name: string; url: string }[] } = {};
-    
+
     this.allAbilities.forEach(ability => {
       const firstLetter = ability.name.charAt(0).toUpperCase();
       if (!grouped[firstLetter]) {
@@ -148,56 +190,15 @@ export class SearchBar implements OnInit, OnDestroy {
   }
 
   switchFilterMode(mode: 'types' | 'abilities') {
+    if (this.disableFilters) return;
     this.activeFilterMode = mode;
   }
 
-  isTypeSelected(typeName: string): boolean {
-    return this.selectedTypes.includes(typeName);
-  }
-
-  toggleTypeSelection(typeName: string) {
-    const index = this.selectedTypes.indexOf(typeName);
-    
-    if (index > -1) {
-      this.selectedTypes.splice(index, 1);
-    } else {
-      if (this.selectedTypes.length < 2) {
-        this.selectedTypes.push(typeName);
-      } else {
-        this.selectedTypes[0] = this.selectedTypes[1];
-        this.selectedTypes[1] = typeName;
-      }
-    }
-
-    this.filterStateService.updateSelectedTypes(this.selectedTypes);
-    this.typeFilterChange.emit(this.selectedTypes);
-  }
-
-  clearTypeFilter() {
-    this.selectedTypes = [];
-    this.filterStateService.updateSelectedTypes(this.selectedTypes);
-    this.typeFilterChange.emit(this.selectedTypes);
-  }
-
-  capitalizeFirstLetter(name: string): string {
-    if (!name) return '';
-    return name.charAt(0).toUpperCase() + name.slice(1);
-  }
-
-  scrollToLetter(letter: string) {
-    const element = document.getElementById('letter-' + letter);
-    const container = element?.closest('.abilities-list-container');
-    if (element && container) {
-      container.scrollTo({ 
-        top: element.offsetTop - 10,
-        behavior: 'smooth' 
-      });
-    }
-  }
-
   selectAbility(abilityName: string) {
+    if (this.disableFilters) return;
+
     const index = this.selectedAbilities.indexOf(abilityName);
-    
+
     if (index > -1) {
       this.selectedAbilities.splice(index, 1);
     } else {
@@ -206,7 +207,7 @@ export class SearchBar implements OnInit, OnDestroy {
       }
       this.selectedAbilities.push(abilityName);
     }
-    
+
     this.filterStateService.updateSelectedAbilities(this.selectedAbilities);
     this.abilityFilterChange.emit(this.selectedAbilities);
   }
@@ -216,37 +217,52 @@ export class SearchBar implements OnInit, OnDestroy {
   }
 
   clearAbilityFilter() {
+    if (this.disableFilters) return;
+
     this.selectedAbilities = [];
     this.filterStateService.updateSelectedAbilities([]);
     this.abilityFilterChange.emit([]);
   }
 
+  scrollToLetter(letter: string) {
+    const element = document.getElementById('letter-' + letter);
+    const container = element?.closest('.abilities-list-container');
+    if (element && container) {
+      container.scrollTo({
+        top: element.offsetTop - 10,
+        behavior: 'smooth'
+      });
+    }
+  }
+
   private saveScrollPosition() {
     const container = document.querySelector('.abilities-list-container');
     if (container) {
-      this.lastScrollPosition = container.scrollTop;
+      this.lastScrollPosition = (container as HTMLElement).scrollTop;
     }
   }
 
   private restoreScrollPosition() {
     const container = document.querySelector('.abilities-list-container');
     if (container) {
-      container.scrollTop = this.lastScrollPosition;
+      (container as HTMLElement).scrollTop = this.lastScrollPosition;
     }
   }
 
   private scrollToSelectedAbility() {
     if (this.selectedAbilities.length === 0) return;
-    
+
     const firstSelected = this.selectedAbilities[0];
     const firstLetter = firstSelected.charAt(0).toUpperCase();
-    const abilityElement = document.querySelector(`[data-ability-name="${firstSelected}"]`);
-    
+    const abilityElement = document.querySelector(
+      `[data-ability-name="${firstSelected}"]`
+    );
+
     if (abilityElement) {
       const container = abilityElement.closest('.abilities-list-container');
       if (container) {
         const abilityTop = (abilityElement as HTMLElement).offsetTop;
-        container.scrollTo({
+        (container as HTMLElement).scrollTo({
           top: abilityTop - 100,
           behavior: 'smooth'
         });
@@ -256,8 +272,35 @@ export class SearchBar implements OnInit, OnDestroy {
     }
   }
 
-    toggleTypeFilterPanel() {
-    if (this.disableFilters) return; 
+  toggleFilterPanel() {
+    if (this.disableFilters) return;
+
     this.isFilterOpen = !this.isFilterOpen;
+
+    if (this.isFilterOpen && this.allAbilities.length === 0) {
+      this.loadAbilities();
+    }
+
+    if (this.isFilterOpen && this.activeFilterMode === 'abilities') {
+      setTimeout(() => {
+        if (this.selectedAbilities.length > 0) {
+          this.scrollToSelectedAbility();
+        } else {
+          this.restoreScrollPosition();
+        }
+      }, 100);
+    } else if (!this.isFilterOpen && this.activeFilterMode === 'abilities') {
+      this.saveScrollPosition();
+    }
+  }
+
+  toggleTypeFilterPanel() {
+    if (this.disableFilters) return;
+    this.isFilterOpen = !this.isFilterOpen;
+  }
+
+  capitalizeFirstLetter(name: string): string {
+    if (!name) return '';
+    return name.charAt(0).toUpperCase() + name.slice(1);
   }
 }
