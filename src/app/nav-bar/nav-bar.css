@@ -59,9 +59,3 @@
         visibility: hidden;
     }
 }
-
-@media (max-width: 480px) {
-    .nav-container {
-        display: none;
-    }
-}
