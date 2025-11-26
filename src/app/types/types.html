@@ -4,23 +4,15 @@
   <header>
     <div class="conteiner">
       <h1 class="title">Types</h1>
-      <app-search-bar
-        [disableFilters]="true"
-        [placeholder]="'Search type...'"
-        (searchChange)="onTypeSearch($event)"
-      ></app-search-bar>
+      <app-search-bar [disableFilters]="true" [placeholder]="'Search type...'"
+        (searchChange)="onTypeSearch($event)"></app-search-bar>
     </div>
   </header>
 
   <section class="types-section">
     <!-- GRASS -->
-    <article
-      #typeCard
-      class="type-article grass-border"
-      [routerLink]="['/pokedex']"
-      [queryParams]="{ types: 'grass' }"
-      queryParamsHandling="merge"
-    >
+    <article #typeCard class="type-article grass-border" [routerLink]="['/pokedex']" [queryParams]="{ types: 'grass' }"
+      queryParamsHandling="merge">
       <img class="grass1" src="/materials/types/extras/grass1.svg" alt="">
       <img class="grass2" src="/materials/types/extras/grass2.svg" alt="">
       <img class="grass3" src="/materials/types/extras/grass3.svg" alt="">
@@ -42,20 +34,19 @@
           </p>
         </div>
 
-        <div class="button">
-          <p>Find out more</p>
-        </div>
+        <a [routerLink]="['/pokedex']" [queryParams]="{ types: 'grass', search: '' }"  queryParamsHandling="merge">
+          <div class="button">
+            <p>Find out more</p>
+          </div>
+        </a>
       </div>
+
+      
     </article>
 
     <!-- FIRE -->
-    <article
-      #typeCard
-      class="type-article fire-border"
-      [routerLink]="['/pokedex']"
-      [queryParams]="{ types: 'fire' }"
-      queryParamsHandling="merge"
-    >
+    <article #typeCard class="type-article fire-border" [routerLink]="['/pokedex']" [queryParams]="{ types: 'fire' }"
+      queryParamsHandling="merge">
       <img class="background1" src="/materials/types/extras/fire1.svg" alt="">
       <img class="background2" src="/materials/types/extras/fire2.svg" alt="">
       <div class="type-icon-container fire">
@@ -83,13 +74,8 @@
     </article>
 
     <!-- WATER -->
-    <article
-      #typeCard
-      class="type-article water-border"
-      [routerLink]="['/pokedex']"
-      [queryParams]="{ types: 'water' }"
-      queryParamsHandling="merge"
-    >
+    <article #typeCard class="type-article water-border" [routerLink]="['/pokedex']" [queryParams]="{ types: 'water' }"
+      queryParamsHandling="merge">
       <img class="background1" src="/materials/types/extras/water1.svg" alt="">
       <img class="background2" src="/materials/types/extras/water2.svg" alt="">
       <div class="type-icon-container water">
@@ -118,13 +104,8 @@
     </article>
 
     <!-- BUG -->
-    <article
-      #typeCard
-      class="type-article bug-border"
-      [routerLink]="['/pokedex']"
-      [queryParams]="{ types: 'bug' }"
-      queryParamsHandling="merge"
-    >
+    <article #typeCard class="type-article bug-border" [routerLink]="['/pokedex']" [queryParams]="{ types: 'bug' }"
+      queryParamsHandling="merge">
       <img class="background1" src="/materials/types/extras/bug1.svg" alt="">
       <img class="background2" src="/materials/types/extras/bug2.svg" alt="">
       <div class="type-icon-container bug">
@@ -152,13 +133,8 @@
     </article>
 
     <!-- DARK -->
-    <article
-      #typeCard
-      class="type-article dark-border"
-      [routerLink]="['/pokedex']"
-      [queryParams]="{ types: 'dark' }"
-      queryParamsHandling="merge"
-    >
+    <article #typeCard class="type-article dark-border" [routerLink]="['/pokedex']" [queryParams]="{ types: 'dark' }"
+      queryParamsHandling="merge">
       <img class="background1" src="/materials/types/extras/dark1.svg" alt="">
       <img class="background2" src="/materials/types/extras/dark2.svg" alt="">
       <div class="type-icon-container dark">
@@ -187,13 +163,8 @@
     </article>
 
     <!-- DRAGON -->
-    <article
-      #typeCard
-      class="type-article dragon-border"
-      [routerLink]="['/pokedex']"
-      [queryParams]="{ types: 'dragon' }"
-      queryParamsHandling="merge"
-    >
+    <article #typeCard class="type-article dragon-border" [routerLink]="['/pokedex']"
+      [queryParams]="{ types: 'dragon' }" queryParamsHandling="merge">
       <img class="background1" src="/materials/types/extras/dragon1.svg" alt="">
       <img class="background2" src="/materials/types/extras/dragon2.svg" alt="">
       <div class="type-icon-container dragon">
@@ -221,13 +192,8 @@
     </article>
 
     <!-- ELECTRIC -->
-    <article
-      #typeCard
-      class="type-article electric-border"
-      [routerLink]="['/pokedex']"
-      [queryParams]="{ types: 'electric' }"
-      queryParamsHandling="merge"
-    >
+    <article #typeCard class="type-article electric-border" [routerLink]="['/pokedex']"
+      [queryParams]="{ types: 'electric' }" queryParamsHandling="merge">
       <img class="background1" src="/materials/types/extras/electric1.svg" alt="">
       <img class="background2" src="/materials/types/extras/electric2.svg" alt="">
       <div class="type-icon-container electric">
@@ -255,13 +221,8 @@
     </article>
 
     <!-- FAIRY -->
-    <article
-      #typeCard
-      class="type-article fairy-border"
-      [routerLink]="['/pokedex']"
-      [queryParams]="{ types: 'fairy' }"
-      queryParamsHandling="merge"
-    >
+    <article #typeCard class="type-article fairy-border" [routerLink]="['/pokedex']" [queryParams]="{ types: 'fairy' }"
+      queryParamsHandling="merge">
       <img class="background1" src="/materials/types/extras/fairy1.svg" alt="">
       <img class="background2" src="/materials/types/extras/fairy2.svg" alt="">
       <div class="type-icon-container fairy">
@@ -290,13 +251,8 @@
     </article>
 
     <!-- FLYING -->
-    <article
-      #typeCard
-      class="type-article flying-border"
-      [routerLink]="['/pokedex']"
-      [queryParams]="{ types: 'flying' }"
-      queryParamsHandling="merge"
-    >
+    <article #typeCard class="type-article flying-border" [routerLink]="['/pokedex']"
+      [queryParams]="{ types: 'flying' }" queryParamsHandling="merge">
       <img class="background1" src="/materials/types/extras/flying1.svg" alt="">
       <img class="background2" src="/materials/types/extras/flying2.svg" alt="">
       <div class="type-icon-container flying">
@@ -324,13 +280,8 @@
     </article>
 
     <!-- GHOST -->
-    <article
-      #typeCard
-      class="type-article ghost-border"
-      [routerLink]="['/pokedex']"
-      [queryParams]="{ types: 'ghost' }"
-      queryParamsHandling="merge"
-    >
+    <article #typeCard class="type-article ghost-border" [routerLink]="['/pokedex']" [queryParams]="{ types: 'ghost' }"
+      queryParamsHandling="merge">
       <img class="background1" src="/materials/types/extras/ghost1.svg" alt="">
       <img class="background2" src="/materials/types/extras/ghost2.svg" alt="">
       <div class="type-icon-container ghost">
@@ -358,13 +309,8 @@
     </article>
 
     <!-- ROCK -->
-    <article
-      #typeCard
-      class="type-article rock-border"
-      [routerLink]="['/pokedex']"
-      [queryParams]="{ types: 'rock' }"
-      queryParamsHandling="merge"
-    >
+    <article #typeCard class="type-article rock-border" [routerLink]="['/pokedex']" [queryParams]="{ types: 'rock' }"
+      queryParamsHandling="merge">
       <img class="background1" src="/materials/types/extras/rock1.svg" alt="">
       <img class="background1" src="/materials/types/extras/rock2.svg" alt="">
       <img class="background2" src="/materials/types/extras/rock3.svg" alt="">
@@ -394,13 +340,8 @@
     </article>
 
     <!-- ICE -->
-    <article
-      #typeCard
-      class="type-article ice-border"
-      [routerLink]="['/pokedex']"
-      [queryParams]="{ types: 'ice' }"
-      queryParamsHandling="merge"
-    >
+    <article #typeCard class="type-article ice-border" [routerLink]="['/pokedex']" [queryParams]="{ types: 'ice' }"
+      queryParamsHandling="merge">
       <img class="background1" src="/materials/types/extras/ice1.svg" alt="">
       <img class="background2" src="/materials/types/extras/ice2.svg" alt="">
       <div class="type-icon-container ice">
@@ -429,13 +370,8 @@
     </article>
 
     <!-- NORMAL -->
-    <article
-      #typeCard
-      class="type-article normal-border"
-      [routerLink]="['/pokedex']"
-      [queryParams]="{ types: 'normal' }"
-      queryParamsHandling="merge"
-    >
+    <article #typeCard class="type-article normal-border" [routerLink]="['/pokedex']"
+      [queryParams]="{ types: 'normal' }" queryParamsHandling="merge">
       <img class="background1" src="/materials/types/extras/normal1.svg" alt="">
       <img class="background2" src="/materials/types/extras/normal2.svg" alt="">
       <div class="type-icon-container normal">
@@ -463,13 +399,8 @@
     </article>
 
     <!-- POISON -->
-    <article
-      #typeCard
-      class="type-article poison-border"
-      [routerLink]="['/pokedex']"
-      [queryParams]="{ types: 'poison' }"
-      queryParamsHandling="merge"
-    >
+    <article #typeCard class="type-article poison-border" [routerLink]="['/pokedex']"
+      [queryParams]="{ types: 'poison' }" queryParamsHandling="merge">
       <img class="background1" src="/materials/types/extras/poison1.svg" alt="">
       <img class="background2" src="/materials/types/extras/poison2.svg" alt="">
       <div class="type-icon-container poison">
@@ -497,13 +428,8 @@
     </article>
 
     <!-- PSYCHIC -->
-    <article
-      #typeCard
-      class="type-article psychic-border"
-      [routerLink]="['/pokedex']"
-      [queryParams]="{ types: 'psychic' }"
-      queryParamsHandling="merge"
-    >
+    <article #typeCard class="type-article psychic-border" [routerLink]="['/pokedex']"
+      [queryParams]="{ types: 'psychic' }" queryParamsHandling="merge">
       <img class="background1" src="/materials/types/extras/psychic1.svg" alt="">
       <img class="background2" src="/materials/types/extras/psychic2.svg" alt="">
       <div class="type-icon-container psychic">
@@ -531,13 +457,8 @@
     </article>
 
     <!-- GROUND -->
-    <article
-      #typeCard
-      class="type-article ground-border"
-      [routerLink]="['/pokedex']"
-      [queryParams]="{ types: 'ground' }"
-      queryParamsHandling="merge"
-    >
+    <article #typeCard class="type-article ground-border" [routerLink]="['/pokedex']"
+      [queryParams]="{ types: 'ground' }" queryParamsHandling="merge">
       <img class="background1" src="/materials/types/extras/ground1.svg" alt="">
       <img class="background2" src="/materials/types/extras/ground2.svg" alt="">
       <div class="type-icon-container ground">
@@ -565,13 +486,8 @@
     </article>
 
     <!-- STEEL -->
-    <article
-      #typeCard
-      class="type-article steel-border"
-      [routerLink]="['/pokedex']"
-      [queryParams]="{ types: 'steel' }"
-      queryParamsHandling="merge"
-    >
+    <article #typeCard class="type-article steel-border" [routerLink]="['/pokedex']" [queryParams]="{ types: 'steel' }"
+      queryParamsHandling="merge">
       <img class="background1" src="/materials/types/extras/steel1.svg" alt="">
       <img class="background2" src="/materials/types/extras/steel2.svg" alt="">
       <div class="type-icon-container steel">
@@ -598,7 +514,9 @@
         </div>
       </div>
     </article>
-    @if (!hasResults) { <div class="no-results"> <h2>No types found...</h2> </div> }
+    @if (!hasResults) { <div class="no-results">
+      <h2>No types found...</h2>
+    </div> }
   </section>
 </main>
 <app-footer class="appfooter"></app-footer>

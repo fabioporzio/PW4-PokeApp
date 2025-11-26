@@ -45,12 +45,6 @@ export class Types implements OnInit {
   onTypeSearch(term: string) {
     this.searchTerm = term.toLowerCase().trim();
 
-    this.router.navigate([], {
-      relativeTo: this.route,
-      queryParams: this.searchTerm ? { search: this.searchTerm } : {},
-      queryParamsHandling: 'merge',
-    });
-
     this.applyFilter();
   }
 
