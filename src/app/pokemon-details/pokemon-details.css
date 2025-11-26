@@ -705,9 +705,11 @@ a {
     flex-shrink: 0;
     transition: transform 0.3s ease;
 }
-.cont{display: grid;
-grid-template-columns: repeat(5, auto); /* 4 per riga */
+.cont{
+    display: grid;
+    grid-template-columns: repeat(6, auto);
     gap: 10px;
+    font-size: 14px;
 }
 .pokemon-sprite::before {
     content: "";
@@ -1118,4 +1120,85 @@ background: rgba(217, 217, 217, 0.20);
 }
 #type-text11{
     font-size:12px;
+}
+
+@media (max-width: 1200px) {
+    .header-pokemon-details {
+        gap: 154px;
+    }
+    .button-next {
+        top: 383px;
+        gap: 362px;
+    }
+    .button-next * {
+        width: 88px;
+    }
+    .ball {
+        width: 460px;
+        height: 460px;
+    }
+    .pokemon-img-front {
+        width: 392px;
+        height: 392px;
+        left: 208px;
+    }
+    .pokemon-img-back {
+        width: 608px;
+        height: 608px;
+        left: 100px;
+        top: 54px;
+    }
+    .right {
+        width: 50%;
+    }
+    #grass1 {
+        width: 493px;
+        top: -260px;
+        left: 300px;
+    }
+    #grass2 {
+        width: 238px;
+    }
+    #grass3 {
+        width: 280px;
+    }
+    #fire1 {
+        width: 765px;
+    }
+}
+
+@media (max-width: 992px) {
+
+}
+
+@media (max-width: 864px) {
+
+}
+
+@media (max-width: 768px) {
+
+}
+
+@media (max-width: 640px) {
+
+}
+
+@media (max-width: 576px) {
+
+}
+
+@media (max-width: 480px) {
+
+}
+
+@media (max-width: 432px) {
+
+}
+
+@media (max-width: 360px) {
+
+}
+
+@media (max-width: 320px) {
+
 }
