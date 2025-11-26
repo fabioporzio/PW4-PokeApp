@@ -72,6 +72,7 @@ export class PokemonDetails {
       this.evolutionChain = await this.pokemonService.getEvolutionChain(pokemonName!);
 
       this.moves = await this.pokemonService.getPokemonMoves(pokemonName!);
+      this.moves['levelMoves'] = this.moves['levelMoves'].sort((a, b) => a.learnedAt! - b.learnedAt!)
 
       this.abilities = await this.pokemonService.getPokemonAbilities(pokemonName!);
       console.log(this.abilities);

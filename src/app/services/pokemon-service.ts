@@ -422,6 +422,7 @@ export class PokemonService {
             twoTimeDamageFrom: [],
             halfDamageFrom: [],
             oneFourthDamageFrom: [],
+            noDamageFrom: []
         };
 
         for (const [type, multiplier] of Object.entries(multipliers)) {
@@ -429,6 +430,7 @@ export class PokemonService {
             else if (multiplier === 2) damageRelations.twoTimeDamageFrom?.push(type);
             else if (multiplier === 0.5) damageRelations.halfDamageFrom?.push(type);
             else if (multiplier === 0.25) damageRelations.oneFourthDamageFrom?.push(type);
+            else if (multiplier === 0) damageRelations.noDamageFrom?.push(type);
         }
 
         for (const key of Object.keys(damageRelations) as (keyof DamageRelations)[]) {

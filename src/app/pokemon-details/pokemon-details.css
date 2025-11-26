@@ -382,7 +382,6 @@ a {
 
 }
 
-
 .container-pokemon-details {
     width: 100%;
     display: flex;
@@ -543,7 +542,10 @@ a {
 }
 
 .poke-type-container {
-    padding: 24px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+    padding-left: 24px;
+    padding-right: 24px;
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -1098,7 +1100,8 @@ background: rgba(217, 217, 217, 0.20);
     height: 100%;
 }
 .w-s-container2{
-   display: flex;
+    margin-top: -12px;
+    display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
