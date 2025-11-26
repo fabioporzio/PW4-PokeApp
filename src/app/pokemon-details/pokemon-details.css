@@ -1241,8 +1241,81 @@ background: rgba(217, 217, 217, 0.20);
     #fairy1 {
         width: 440px;
         height: auto;
+        top: -320px;
+        left: 272px;
+    }
+    #fairy2 {
+        width: 440px;
+        height: auto;
+        top: 280px;
+        left: -160px;
+    }
+    #fighting1 {
+        width: 340px;
+        height: auto;
         top: -280px;
-        left: 380px;
+        left: 292px;
+    }
+    #fighting2 {
+        width: 400px;
+        height: auto;
+        top: 180px;
+        left: 0;
+    }
+    #psychic1 {
+        width: 400px;
+        top: -340px;
+        left: 300px;
+    }
+    #psychic2 {
+        width: 400px;
+        top: 360px;
+        left: -80px;
+    }
+    #ice1 {
+        width: 320px;
+        height: auto;
+        top: -260px;
+        left: 300px;
+    }
+    #ice2 {
+        width: 600px;
+        height: auto;
+        top: 320px;
+        left: 20px;
+    }
+    #dragon1 {
+        width: 720px;
+        height: auto;
+        top: -380px;
+        left: 100px;
+    }
+    #dragon2 {
+        width: 720px;
+        height: auto;
+        top: 240px;
+        left: -240px;
+    }
+    #dark1 {
+        width: 320px;
+        height: auto;
+        top: -320px;
+        left: 340px;
+    }
+    #dark2 {
+        left: -280px;
+    }
+    #steel1 {
+        width: 220px;
+        height: auto;
+        top: -260px;
+        left: 420px;
+    }
+    #steel2 {
+        width: 340px;
+        height: auto;
+        top: 280px;
+        left: -52px;
     }
 }
 
