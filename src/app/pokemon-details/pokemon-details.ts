@@ -12,11 +12,12 @@ import { SelectModule } from 'primeng/select';
 import { TabsModule } from 'primeng/tabs';
 import { ProgressBarModule } from 'primeng/progressbar';
 import { DamageRelations } from '../models/damage-relations';
+import { HamburgerMenu } from '../hamburger-menu/hamburger-menu';
 
 
 @Component({
   selector: 'app-pokemon-details',
-  imports: [NavBar, RouterLink, DivGlass, TabsModule, SelectModule, TableModule, ProgressBarModule],
+  imports: [NavBar, RouterLink, DivGlass, TabsModule, SelectModule, TableModule, ProgressBarModule,HamburgerMenu],
   templateUrl: './pokemon-details.html',
   styleUrl: './pokemon-details.css',
 })
