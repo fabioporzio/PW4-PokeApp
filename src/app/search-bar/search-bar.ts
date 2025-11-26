@@ -20,6 +20,9 @@ export class SearchBar implements OnInit, OnDestroy {
   private filterStateSubscription?: Subscription;
 
   @Input() search: string = '';
+  @Input() disableFilters = false;
+  @Input() placeholder = 'Search Pokemon by name or number...';
+
   @Output() searchChange = new EventEmitter<string>();
 
   @Input() allTypes: Type[] = [];
@@ -251,5 +254,10 @@ export class SearchBar implements OnInit, OnDestroy {
     } else {
       this.scrollToLetter(firstLetter);
     }
+  }
+
+    toggleTypeFilterPanel() {
+    if (this.disableFilters) return; 
+    this.isFilterOpen = !this.isFilterOpen;
   }
 }

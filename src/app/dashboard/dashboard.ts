@@ -1,11 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, NgZone } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ChartModule } from 'primeng/chart';
-import {
-  PokemonDashboardService,
-  DashboardStats,
-} from '../services/pokemon-dashboard-service';
 import { DivGlass } from '../div-glass/div-glass';
+import { PokemonService } from '../services/pokemon-service';
 
 @Component({
   selector: 'app-dashboard',
@@ -13,89 +10,71 @@ import { DivGlass } from '../div-glass/div-glass';
   imports: [CommonModule, ChartModule, DivGlass],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class Dashboard implements OnInit {
+export class Dashboard {
+  private readonly pokemonService = inject(PokemonService)
+  private readonly ngZone = inject(NgZone)
+  private readonly cdr = inject(ChangeDetectorRef);
   loading = true;
 
-  totalPokemon = 0;
-  totalTypes = 0;
+  totalPokemon: number = 0;
+  totalTypes: number = 0;
 
-  typeChartData: any;
-  colorChartData: any;
-  shapeChartData: any;
+  typesStatistics: { [key: string]: number } = {};
+  typesChartData: any;
+
+  colorsStatistics: { [key: string]: number } = {};
+  colorsChartData: any
+
+  shapesStatistics: { [key: string]: number } = {};
+  shapesChartData: any;
 
   barOptions: any;
 
-  constructor(private dashboardService: PokemonDashboardService) {}
-
-  ngOnInit(): void {
+  async ngOnInit() {
+    this.loading = true;
     this.initChartOptions();
 
-    this.dashboardService.getDashboardStats().subscribe({
-      next: (stats: DashboardStats) => {
-        this.totalPokemon = stats.totalPokemon;
-        this.totalTypes = stats.totalTypes;
+    await this.ngZone.runOutsideAngular(async () => {
+      const [totalPokemon, totalTypes, typesStats, colorsStats, shapesStats] = await Promise.all([
+        this.pokemonService.getPokemonCount(),
+        this.pokemonService.getTypesCount(),
+        this.pokemonService.getTypesStatistics(),
+        this.pokemonService.getColorsStatitics(),
+        this.pokemonService.getShapesStatistics()
+      ]);
 
-        // BAR: POKÉMON PER TIPO
-        const typeColors = stats.pokemonPerType.labels.map((name) =>
-          this.getTypeColor(name)
-        );
+      // rientriamo in Angular per aggiornare il template
+      requestAnimationFrame(() => {
+        this.totalPokemon = totalPokemon;
+        this.totalTypes = totalTypes;
+        this.typesChartData = this.buildChartData(typesStats, (x) => this.getTypeColor(x));
+        this.colorsChartData = this.buildChartData(colorsStats, (x) => this.getPokemonColorColor(x));
+        this.shapesChartData = this.buildChartData(shapesStats, (x) => this.getShapeColor(x));
 
-        this.typeChartData = {
-          labels: stats.pokemonPerType.labels,
-          datasets: [
-            {
-              data: stats.pokemonPerType.counts,
-              backgroundColor: typeColors,
-              borderWidth: 0,
-              borderRadius: 6,
-            },
-          ],
-        };
-
-        // BAR: POKÉMON PER COLORE
-        const colorColors = stats.pokemonPerColor.labels.map((name) =>
-          this.getPokemonColorColor(name)
-        );
-
-        this.colorChartData = {
-          labels: stats.pokemonPerColor.labels,
-          datasets: [
-            {
-              data: stats.pokemonPerColor.counts,
-              backgroundColor: colorColors,
-              borderWidth: 0,
-              borderRadius: 6,
-            },
-          ],
-        };
-
-        // BAR: POKÉMON PER FORMA
-        const shapeColors = stats.pokemonPerShape.labels.map((name) =>
-          this.getShapeColor(name)
-        );
-
-        this.shapeChartData = {
-          labels: stats.pokemonPerShape.labels,
-          datasets: [
-            {
-              data: stats.pokemonPerShape.counts,
-              backgroundColor: shapeColors,
-              borderWidth: 0,
-              borderRadius: 6,
-            },
-          ],
-        };
-
-        this.loading = false;
-      },
-      error: (err) => {
-        console.error('Errore nel caricamento della dashboard', err);
-        this.loading = false;
-      },
+        this.cdr.markForCheck();  // <-- forza il refresh anche con OnPush
+      });
     });
+    this.loading = false;
   }
-  private initChartOptions(): void {
+
+  private buildChartData(stats: any, colorFn: (s: string) => string) {
+    const labels = Object.keys(stats);
+    return {
+      labels,
+      datasets: [
+        {
+          data: Object.values(stats),
+          backgroundColor: labels.map(colorFn),
+          borderWidth: 0,
+          borderRadius: 6,
+        },
+      ],
+    };
+  }
+
+  initChartOptions(): void {
     const axisTickColor = '#d2dcecff';
     const gridColor = 'rgba(169, 186, 202, 0.06)';
     const labelColor = '#E5E7EB';
@@ -140,7 +119,7 @@ export class Dashboard implements OnInit {
   }
 
   // Colore ufficiale per ogni tipo
-  private getTypeColor(typeName: string): string {
+  getTypeColor(typeName: string): string {
     const map: Record<string, string> = {
       normal: '#A8A77A',
       fire: '#EE8130',
@@ -160,8 +139,6 @@ export class Dashboard implements OnInit {
       dark: '#705746',
       steel: '#B7B7CE',
       fairy: '#D685AD',
-      shadow: '#4B5563',
-      unknown: '#9CA3AF',
     };
 
     return map[typeName.toLowerCase()] || '#6B7280';

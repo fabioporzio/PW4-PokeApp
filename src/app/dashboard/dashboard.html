@@ -19,10 +19,10 @@
   <section class="charts-grid">
     <app-div-glass class="variant-dashboard">
       <div class="chart-card">
-        <h3>Pokémon For Types</h3>
+        <h3>Pokémon by Type</h3>
         <p-chart
           type="bar"
-          [data]="typeChartData"
+          [data]="typesChartData"
           [options]="barOptions"
           styleClass="chart"
         ></p-chart>
@@ -31,10 +31,10 @@
 
     <app-div-glass class="variant-dashboard">
       <div class="chart-card">
-        <h3>Pokémon For Color</h3>
+        <h3>Pokémons by Color</h3>
         <p-chart
           type="bar"
-          [data]="colorChartData"
+          [data]="colorsChartData"
           [options]="barOptions"
           styleClass="chart"
         ></p-chart>
@@ -43,10 +43,10 @@
 
     <app-div-glass class="variant-dashboard">
       <div class="chart-card">
-        <h3>Pokémon For Shapes</h3>
+        <h3>Pokémons by Shape</h3>
         <p-chart
           type="bar"
-          [data]="shapeChartData"
+          [data]="shapesChartData"
           [options]="barOptions"
           styleClass="chart"
         ></p-chart>

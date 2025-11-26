@@ -1,6 +1,8 @@
 <section class="home-container">
-    <img class="top-background-image" src="/materials/pokedex/top-pokedex-background.png" alt="">
-    <img class="bottom-background-image" src="/materials/pokedex/bottom-pokedex-background.png" alt="">
+    <img class="top-background-image" src="/materials/pokedex/top-pokedex-background.webp" width="1920" height="1080"
+        alt="" fetchpriority="high" loading="eager">
+    <img class="bottom-background-image" src="/materials/pokedex/bottom-pokedex-background.webp" width="1920"
+        height="1080" alt="" fetchpriority="high" loading="eager">
 </section>
 
 
@@ -13,56 +15,49 @@
     <main>
         <div class="infinite-scroll" infiniteScroll [infiniteScrollDistance]="0.5" [infiniteScrollThrottle]="300"
             (scrolled)="loadMorePokemonCards()">
-            <app-search-bar class="search-bar"
-                [search]="searchedValue"
-                (searchChange)="onSearchChange($event)"
-                [allTypes]="allTypes"
-                (typeFilterChange)="onTypeFilterChange($event)"
-                (abilityFilterChange)="onAbilityFilterChange($event)"
-                (clearFiltersClick)="onClearAllFilters()"
-            >
+            <app-search-bar class="search-bar" [search]="searchedValue" (searchChange)="onSearchChange($event)"
+                [allTypes]="allTypes" (typeFilterChange)="onTypeFilterChange($event)"
+                (abilityFilterChange)="onAbilityFilterChange($event)" (clearFiltersClick)="onClearAllFilters()">
             </app-search-bar>
 
             @if (isLoading) {
-                <div class="loading-spinner">
-                    <div class="spinner"></div>
-                    <p>Loading Pokémon...</p>
-                </div>
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+                <p>Loading Pokémon...</p>
+            </div>
             } @else {
-                <section class="pokemon-list">
-                    @for (pokemon of displayedPokemonCards; track $index) {
-                    <a class="link" 
-                       [routerLink]="['/pokemon', pokemon.name]"
-                       [queryParams]="getCurrentQueryParams()"
-                       queryParamsHandling="merge">
-                        <app-div-glass class="variant-pokemon-card">
-                            <div class="pokemon-sprite type-{{pokemon.types[0].name}}">
-                                <img src="{{ pokemon.spriteUrl }}"
-                                    alt="{{ capitalizeFirstLetter(pokemon.name) }}'s sprite.">
-                            </div>
+            <section class="pokemon-list">
+                @for (pokemon of displayedPokemonCards; track $index) {
+                <a class="link" [routerLink]="['/pokemon', pokemon.name]" [queryParams]="getCurrentQueryParams()"
+                    queryParamsHandling="merge">
+                    <app-div-glass class="variant-pokemon-card">
+                        <div class="pokemon-sprite type-{{pokemon.types[0].name}}">
+                            <img src="{{ pokemon.spriteUrl }}"
+                                alt="{{ capitalizeFirstLetter(pokemon.name) }}'s sprite.">
+                        </div>
 
-                            <div class="pokemon-data">
-                                <div class="pokemon-overview">
-                                    <span class="pokemon-number">#{{ pokemon.id }}</span>
-                                    <span class="pokemon-name">{{ capitalizeFirstLetter(pokemon.name) }}</span>
-                                </div>
-                                <div class="pokemon-types">
-                                    @for (type of pokemon.types; track $index) {
-                                    <img class="pokemon-type" src="/materials/types-icons/{{ type.name }}.png"
-                                        alt=" {{capitalizeFirstLetter(type.name)}}'s icon.">
-                                    }
-                                </div>
+                        <div class="pokemon-data">
+                            <div class="pokemon-overview">
+                                <span class="pokemon-number">#{{ pokemon.id }}</span>
+                                <span class="pokemon-name">{{ capitalizeFirstLetter(pokemon.name) }}</span>
                             </div>
-                        </app-div-glass>
-                    </a>
-                    } @empty {
-                    <div class="no-results">
-                        
-                            <h2>No Pokémon found...</h2>
-                        
-                    </div>
-                    }
-                </section>
+                            <div class="pokemon-types">
+                                @for (type of pokemon.types; track $index) {
+                                <img class="pokemon-type" src="/materials/types-icons/{{ type.name }}.png"
+                                    alt=" {{capitalizeFirstLetter(type.name)}}'s icon.">
+                                }
+                            </div>
+                        </div>
+                    </app-div-glass>
+                </a>
+                } @empty {
+                <div class="no-results">
+
+                    <h2>No Pokémon found...</h2>
+
+                </div>
+                }
+            </section>
             }
         </div>
     </main>

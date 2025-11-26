@@ -77,6 +77,22 @@ export class PokemonService {
         return shapesStats
     }
 
+    async getTypesCount(): Promise<number> {
+        const url = "https://pokeapi.co/api/v2/type?limit=1";
+        const response = await fetch(url);
+        const data = await response.json();
+
+        return data.count - 3;
+    }
+
+    async getPokemonCount() : Promise<number> {
+        const url = "https://pokeapi.co/api/v2/pokemon?limit=1";
+        const response = await fetch(url);
+        const data = await response.json();
+
+        return data.count;
+    }
+
     async getTypesStatistics(): Promise<{ [key: string]: number }> {
         const url = "https://pokeapi.co/api/v2/type/";
         const response = await fetch(url);
@@ -85,12 +101,15 @@ export class PokemonService {
         const typesStats: { [key: string]: number } = {};
         for (const type of data.results) {
 
-            const res = await fetch(url + type.name);
-            const typesData = await res.json();
-            const numberOfPokemonByType = typesData.pokemon.length
+            if (type.name !== "stellar" && type.name !== "unknown" && type.name !== "shadow") {
+                const res = await fetch(url + type.name);
+                const typesData = await res.json();
+                const numberOfPokemonByType = typesData.pokemon.length
 
 
-            typesStats[type.name] = numberOfPokemonByType;
+                typesStats[type.name] = numberOfPokemonByType;
+            }
+
         }
 
         return typesStats
