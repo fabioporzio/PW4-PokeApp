@@ -397,6 +397,26 @@ header app-search-bar {
   z-index: -1;
 }
 
+.no-results {
+  width: 100%;
+  text-align: center;
+  padding: 60px 20px;
+  animation: fadeIn 0.5s ease;
+}
+
+.no-results h2 {
+  color: #FFF;
+  font-family: Montserrat, sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
 @media (min-width: 481px) {
   main {
     padding: 0px 24px 72px;
@@ -632,4 +652,8 @@ header app-search-bar {
   .title {
     font-size: 64px;
   }
+}
+
+.appfooter{
+  margin-top: 6rem;
 }
