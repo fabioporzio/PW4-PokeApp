@@ -111,7 +111,7 @@
 }
 
 .arrow {
-  animation: fadeIn 1s ease 0.4s both, arrowBounce 2s ease-in-out infinite 1.4s;
+  animation: fadeIn 1s ease 0.4s both;
 }
 
 .home-content {
