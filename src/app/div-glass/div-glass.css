@@ -411,3 +411,33 @@
     height: auto;
   }
 }
+
+:host(app-div-glass.variant-section-info) .glass-card {
+  width: 480px;
+  height: 50px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+}
+
+@media (max-width: 1200px) {
+  :host(app-div-glass.variant-p-table) .glass-card {
+    width: 440px;
+    height: auto;
+  }
+}
+
+@media (max-width: 992px) {
+  :host(app-div-glass.variant-p-table) .glass-card {
+    width: 76vw;
+  }
+}
+
+@media (max-width: 576px) {
+  :host(app-div-glass.variant-p-table) .glass-card {
+    width: 100vw;
+    border-radius: 40px;
+  }
+}
