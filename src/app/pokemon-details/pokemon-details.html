@@ -29,19 +29,19 @@
                     <div class="element-frame1">
                         @if (pokemon.types != undefined) {
                         @if (pokemon.types[0].name === 'grass') {
-                        <img id="{{pokemon.types[0].name}}1" src="/materials/{{pokemon.types[0].name}}1.png" loading="lazy" width="200" height="200">
-                        <img id="{{pokemon.types[0].name}}2" src="/materials/{{pokemon.types[0].name}}2.png" loading="lazy" width="200" height="200">
-                        <img id="{{pokemon.types[0].name}}3" src="/materials/{{pokemon.types[0].name}}3.png" loading="lazy" width="200" height="200">
+                        <img id="{{pokemon.types[0].name}}1" src="/materials/{{pokemon.types[0].name}}1.webp" loading="lazy" width="200" height="200">
+                        <img id="{{pokemon.types[0].name}}2" src="/materials/{{pokemon.types[0].name}}2.webp" loading="lazy" width="200" height="200">
+                        <img id="{{pokemon.types[0].name}}3" src="/materials/{{pokemon.types[0].name}}3.webp" loading="lazy" width="200" height="200">
                         }
                         @else if (pokemon.types[0].name != 'grass') {
-                        <img id="{{pokemon.types[0].name}}1" src="/materials/{{pokemon.types[0].name}}1.png" loading="lazy" width="200" height="200">
-                        <img id="{{pokemon.types[0].name}}2" src="/materials/{{pokemon.types[0].name}}2.png" loading="lazy" width="200" height="200">
+                        <img id="{{pokemon.types[0].name}}1" src="/materials/{{pokemon.types[0].name}}1.webp" loading="lazy" width="200" height="200">
+                        <img id="{{pokemon.types[0].name}}2" src="/materials/{{pokemon.types[0].name}}2.webp" loading="lazy" width="200" height="200">
                         }
 
                         }
 
                     </div>
-                    <img src="/materials/poke-ball-big.png" class="ball" loading="lazy" width="300" height="300">
+                    <img src="/materials/poke-ball-big.webp" class="ball" loading="lazy" width="300" height="300">
                     <img class="pokemon-img-front" src="{{displayedSprite}}" alt="{{pokemon.name}}'s sprite" fetchpriority="high" loading="eager" width="300" height="300">
                 </div>
                 @if (pokemon.id) {
@@ -298,7 +298,7 @@
                                         <div class="pokemon-types">
                                             @for (type of evolutionChain.firstStage?.pokemonCard?.types; track
                                             $index) {
-                                            <img class="pokemon-type" src="/materials/types-icons/{{ type.name }}.png"
+                                            <img class="pokemon-type" src="/materials/types-icons/{{ type.name }}.webp"
                                                 alt=" {{capitalizeFirstLetter(type.name)}}'s icon."
                                                 loading="lazy" width="24" height="24">
                                             }
@@ -335,7 +335,7 @@
                                             <div class="pokemon-types">
                                                 @for (type of secondStage.pokemonCard.types; track $index) {
                                                 <img class="pokemon-type"
-                                                    src="/materials/types-icons/{{ type.name }}.png"
+                                                    src="/materials/types-icons/{{ type.name }}.webp"
                                                     alt=" {{capitalizeFirstLetter(type.name)}}'s icon."
                                                     loading="lazy" width="24" height="24">
                                                 }
@@ -376,7 +376,7 @@
                                             <div class="pokemon-types">
                                                 @for (type of thirdStage.pokemonCard.types; track $index) {
                                                 <img class="pokemon-type"
-                                                    src="/materials/types-icons/{{ type.name }}.png"
+                                                    src="/materials/types-icons/{{ type.name }}.webp"
                                                     alt=" {{capitalizeFirstLetter(type.name)}}'s icon."
                                                     loading="lazy" width="24" height="24">
                                                 }

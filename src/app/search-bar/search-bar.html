@@ -18,7 +18,7 @@
   <div class="active-filters-display">
     @for (type of selectedTypes; track type) {
     <div class="filter-type-chip" [attr.data-type]="type">
-      <img src="/materials/types-icons/{{ type }}.png" [alt]="type" class="type-icon" />
+      <img src="/materials/types-icons/{{ type }}.webp" [alt]="type" class="type-icon" />
       <span class="type-name-text">{{ type }}</span>
       <button class="remove-x-btn" (click)="removeTypeFilter(type); $event.stopPropagation()"
         [attr.aria-label]="'Remove ' + type + ' filter'">
@@ -66,7 +66,7 @@
     <div class="types-container">
       @for (type of allTypes; track type.name) {
       <div class="type-badge" [class.selected]="isTypeSelected(type.name)" (click)="toggleTypeSelection(type.name)">
-        <img src="/materials/types-icons/{{ type.name }}.png" alt="{{ type.name }}">
+        <img src="/materials/types-icons/{{ type.name }}.webp" alt="{{ type.name }}">
         <span>{{ capitalizeFirstLetter(type.name) }}</span>
       </div>
       }

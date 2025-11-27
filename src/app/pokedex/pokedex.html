@@ -60,7 +60,7 @@
                             </div>
                             <div class="pokemon-types">
                                 @for (type of pokemon.types; track type.name) {
-                                <img class="pokemon-type" src="/materials/types-icons/{{ type.name }}.png"
+                                <img class="pokemon-type" src="/materials/types-icons/{{ type.name }}.webp"
                                     [attr.alt]="capitalizeFirstLetter(type.name) + ' type icon'"
                                     [attr.loading]="$index < 8 ? 'eager' : 'lazy'"
                                     width="24"
