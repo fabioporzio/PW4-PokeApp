@@ -180,14 +180,4 @@
     flex: 1 1 calc(50% - 0.6rem);
     min-width: 280px;
   }
-
-  .chart {
-    min-height: 250px;
-  }
-}
-
-@media (max-width: 768px) and (min-width: 481px) {
-  .chart {
-    min-height: 230px;
-  }
 }
