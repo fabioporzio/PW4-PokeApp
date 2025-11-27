@@ -26,6 +26,9 @@ export class PokemonDetails implements OnInit, OnDestroy, AfterViewInit {
   @ViewChild('dt') dt!: Table;
   @ViewChild('pokemonImg', { static: false }) pokemonImg!: ElementRef<HTMLImageElement>;
   @ViewChild('swipeContainer', { static: false }) swipeContainer!: ElementRef<HTMLElement>;
+  @ViewChild('rightContainer', { static: false }) rightContainer!: ElementRef<HTMLElement>;
+  @ViewChild('pokeEvoMovesContainer', { static: false }) pokeEvoMovesContainer!: ElementRef<HTMLElement>;
+  @ViewChild('blurContainer', { static: false }) blurContainer!: ElementRef<HTMLElement>;
 
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -40,6 +43,9 @@ export class PokemonDetails implements OnInit, OnDestroy, AfterViewInit {
   private readonly maxVerticalSwipeDistance: number = 100; // Massima distanza verticale per considerare uno swipe orizzontale
   private boundTouchStart?: (event: TouchEvent) => void;
   private boundTouchEnd?: (event: TouchEvent) => void;
+  private resizeHandler?: () => void;
+  private tabObserver?: MutationObserver;
+  private resizeObserver?: ResizeObserver;
   private readonly eeveeFamily = [
     'eevee',
     'vaporeon',
@@ -101,10 +107,73 @@ export class PokemonDetails implements OnInit, OnDestroy, AfterViewInit {
 
   ngAfterViewInit() {
     this.setupSwipeListeners();
+    this.updatePokeEvoMovesPosition();
+    
+    // Aggiorna la posizione quando la finestra viene ridimensionata
+    this.resizeHandler = () => this.updatePokeEvoMovesPosition();
+    window.addEventListener('resize', this.resizeHandler);
+    
+    // Aggiorna la posizione quando cambia il tab
+    this.setupTabChangeListener();
+    
+    // Usa ResizeObserver per rilevare cambiamenti di dimensione del contenuto
+    this.setupResizeObserver();
+    
+    // Aggiorna dopo un breve delay per permettere al DOM di stabilizzarsi
+    setTimeout(() => this.updatePokeEvoMovesPosition(), 200);
+  }
+  
+  private setupTabChangeListener() {
+    // Usa MutationObserver per rilevare cambiamenti nel contenuto dei tab
+    if (this.rightContainer?.nativeElement) {
+      this.tabObserver = new MutationObserver(() => {
+        // Usa requestAnimationFrame per aggiornare dopo che il DOM è stato aggiornato
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            this.updatePokeEvoMovesPosition();
+          });
+        });
+      });
+      
+      this.tabObserver.observe(this.rightContainer.nativeElement, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['class', 'style']
+      });
+    }
+  }
+  
+  private setupResizeObserver() {
+    // Usa ResizeObserver per rilevare cambiamenti di dimensione del contenuto
+    if (this.rightContainer?.nativeElement && 'ResizeObserver' in window) {
+      this.resizeObserver = new ResizeObserver(() => {
+        // Aggiorna la posizione quando il contenuto cambia dimensione
+        requestAnimationFrame(() => {
+          this.updatePokeEvoMovesPosition();
+        });
+      });
+      
+      this.resizeObserver.observe(this.rightContainer.nativeElement);
+      
+      // Osserva anche il blur-container per catturare tutti i cambiamenti
+      if (this.blurContainer?.nativeElement) {
+        this.resizeObserver.observe(this.blurContainer.nativeElement);
+      }
+    }
   }
 
   ngOnDestroy() {
     this.removeSwipeListeners();
+    if (this.resizeHandler) {
+      window.removeEventListener('resize', this.resizeHandler);
+    }
+    if (this.tabObserver) {
+      this.tabObserver.disconnect();
+    }
+    if (this.resizeObserver) {
+      this.resizeObserver.disconnect();
+    }
   }
 
   private setupSwipeListeners() {
@@ -211,8 +280,65 @@ export class PokemonDetails implements OnInit, OnDestroy, AfterViewInit {
 
       this.damageRelations = await this.pokemonService.getPokemonDamageRelations(this.pokemon.types!)
       console.log(this.damageRelations)
+      
+      // Aggiorna la posizione dopo che i dati sono stati caricati
+      setTimeout(() => {
+        this.updatePokeEvoMovesPosition();
+      }, 100);
     });
 
+  }
+
+  private updatePokeEvoMovesPosition() {
+    // Solo su mobile (larghezza schermo <= 992px)
+    if (window.innerWidth > 992) {
+      // Su desktop, rimuovi il margin-top dinamico
+      if (this.pokeEvoMovesContainer?.nativeElement) {
+        this.pokeEvoMovesContainer.nativeElement.style.marginTop = '';
+      }
+      return;
+    }
+
+    if (this.blurContainer?.nativeElement && this.pokeEvoMovesContainer?.nativeElement) {
+      const blurContainerEl = this.blurContainer.nativeElement;
+      const pokeEvoContainer = this.pokeEvoMovesContainer.nativeElement;
+      
+      // Salva il margin-top corrente per evitare flickering
+      const currentMarginTop = pokeEvoContainer.style.marginTop;
+      
+      // Reset temporaneo per ottenere la posizione naturale
+      pokeEvoContainer.style.marginTop = '0';
+      
+      // Forza il reflow per ottenere le posizioni corrette
+      void blurContainerEl.offsetHeight;
+      void pokeEvoContainer.offsetHeight;
+      
+      // Calcola le posizioni
+      const blurRect = blurContainerEl.getBoundingClientRect();
+      const pokeEvoRect = pokeEvoContainer.getBoundingClientRect();
+      const scrollY = window.scrollY || window.pageYOffset;
+      
+      // Posizione assoluta del bottom del blur-container nel documento
+      const blurBottomAbsolute = blurRect.bottom + scrollY;
+      
+      // Posizione assoluta del top del poke-evo-moves-container nel documento (senza margin-top)
+      const pokeEvoTopAbsolute = pokeEvoRect.top + scrollY;
+      
+      // Calcola il margin-top necessario per posizionare direttamente sotto
+      const newMarginTop = blurBottomAbsolute - pokeEvoTopAbsolute;
+      
+      // Imposta il margin-top dinamicamente per attaccare l'elemento direttamente sotto
+      // Usa una transizione smooth per un movimento fluido
+      pokeEvoContainer.style.transition = 'margin-top 0.2s ease-out';
+      pokeEvoContainer.style.marginTop = `${Math.max(0, newMarginTop)}px`;
+      
+      // Rimuovi la transizione dopo che è completata per evitare interferenze
+      setTimeout(() => {
+        if (pokeEvoContainer.style.marginTop === `${Math.max(0, newMarginTop)}px`) {
+          pokeEvoContainer.style.transition = '';
+        }
+      }, 200);
+    }
   }
 
   private triggerAnimation() {

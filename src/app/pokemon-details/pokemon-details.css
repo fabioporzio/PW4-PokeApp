@@ -5,7 +5,8 @@ a {
 }
 
 .super-poke-container {
-    height: calc(100vh - 70px);
+    min-height: calc(100vh - 70px);
+    height: auto;
     /* Migliora l'esperienza touch per lo swipe */
     touch-action: pan-y;
     -webkit-overflow-scrolling: touch;
@@ -411,7 +412,8 @@ a {
     /* deve essere TRASPARENTE */
     backdrop-filter: blur(60px);
     -webkit-backdrop-filter: blur(60px);
-    height: 110vh;
+    min-height: 110vh;
+    height: auto;
 }
 
 .left {
@@ -1617,7 +1619,7 @@ a {
     }
 
     .poke-evo-moves-container {
-        margin-top: 70vw;
+        margin-top: 0;
     }
 
     .evolution-chain-container {
@@ -1645,7 +1647,7 @@ a {
     }
 
     .poke-evo-moves-container {
-        margin-top: 70vw;
+        margin-top: 0;
     }
 }
 
@@ -1669,7 +1671,7 @@ a {
     }
 
     .poke-evo-moves-container {
-        margin-top: 70vw;
+        margin-top: 0;
     }
 
     .evolution-chain-container {
@@ -1726,7 +1728,8 @@ a {
     }
 
     .blur-container {
-        height: 100vh;
+        min-height: 100vh;
+        height: auto;
     }
 
     .sound {
@@ -1747,7 +1750,7 @@ a {
     }
 
     .poke-evo-moves-container {
-        margin-top: 54vw;
+        margin-top: 0;
     }
 }
 
@@ -1862,7 +1865,7 @@ a {
     }
 
     .poke-evo-moves-container {
-        margin-top: 94vw;
+        margin-top: 0;
     }
 
     .evolution-chain-container {
@@ -1928,7 +1931,7 @@ a {
     }
 
     .poke-evo-moves-container {
-        margin-top: 104vw;
+        margin-top: 0;
     }
 
     .pokemon-sprite>img {
@@ -1950,7 +1953,7 @@ a {
 }
 @media (max-width: 640px) and (min-width: 577px){
     .poke-evo-moves-container {
-        margin-top: 74vw;
+        margin-top: 0;
     }
 }
 @media (max-width: 431px) {
@@ -1962,7 +1965,7 @@ a {
         font-size: 1rem !important;
     }
     .poke-evo-moves-container {
-        margin-top: 94vw;
+        margin-top: 0;
     }
 
     br {
@@ -2012,7 +2015,7 @@ a {
     }
 
     .poke-evo-moves-container {
-        margin-top: 56vw;
+        margin-top: 0;
     }
 }
 
@@ -2023,7 +2026,7 @@ a {
     }
 
     .poke-evo-moves-container {
-        margin-top: 52vw;
+        margin-top: 0;
     }
 }
 
@@ -2034,7 +2037,7 @@ a {
     }
 
     .poke-evo-moves-container {
-        margin-top: 44vw;
+        margin-top: 0;
     }
 }
 
@@ -2045,6 +2048,6 @@ a {
     }
 
     .poke-evo-moves-container {
-        margin-top: 38vw;
+        margin-top: 0;
     }
 }
