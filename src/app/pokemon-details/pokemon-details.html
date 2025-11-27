@@ -276,6 +276,91 @@
             <p-tabpanel value="1">
 
                 <section class="evolution-chain-section">
+                    @if (isCurrentPokemonInEeveeFamily()) {
+                    <div class="eevee-evolution-layout">
+                        @if (eeveeBaseCard) {
+                        <a class="link" routerLink="/pokemon/{{ eeveeBaseCard.name }}">
+                            <app-div-glass class="variant-pokemon-card eevee-card">
+                                <div class="pokemon-sprite type-{{eeveeBaseCard.types[0].name}}">
+                                    <img src="{{ eeveeBaseCard.spriteUrl }}"
+                                        alt="{{ capitalizeFirstLetter(eeveeBaseCard.name) }}'s sprite.">
+                                </div>
+
+                                <div class="pokemon-data">
+                                    <div class="pokemon-overview">
+                                        <span class="pokemon-number">#{{ eeveeBaseCard.id }}</span>
+                                        <span class="pokemon-name">{{ capitalizeFirstLetter(eeveeBaseCard.name) }}</span>
+                                    </div>
+                                    <div class="pokemon-types">
+                                        @for (type of eeveeBaseCard.types; track $index) {
+                                        <img class="pokemon-type" src="/materials/types-icons/{{ type.name }}.png"
+                                            alt=" {{capitalizeFirstLetter(type.name)}}'s icon.">
+                                        }
+                                    </div>
+                                </div>
+                            </app-div-glass>
+                        </a>
+                        }
+                        <div class="eevee-arrow">
+                            <i class="pi pi-chevron-right" aria-hidden="true"></i>
+                        </div>
+                        <div class="eevee-evolutions-groups">
+                            <div class="eevee-row eevee-row-top">
+                                @for (card of eeveeTopRowCards; track card.id) {
+                                <a class="link" routerLink="/pokemon/{{ card.name }}">
+                                    <app-div-glass class="variant-pokemon-card eevee-card">
+                                        <div class="pokemon-sprite type-{{card.types[0].name}}">
+                                            <img src="{{ card.spriteUrl }}"
+                                                alt="{{ capitalizeFirstLetter(card.name) }}'s sprite.">
+                                        </div>
+
+                                        <div class="pokemon-data">
+                                            <div class="pokemon-overview">
+                                                <span class="pokemon-number">#{{ card.id }}</span>
+                                                <span class="pokemon-name">{{ capitalizeFirstLetter(card.name) }}</span>
+                                            </div>
+                                            <div class="pokemon-types">
+                                                @for (type of card.types; track $index) {
+                                                <img class="pokemon-type"
+                                                    src="/materials/types-icons/{{ type.name }}.png"
+                                                    alt=" {{capitalizeFirstLetter(type.name)}}'s icon.">
+                                                }
+                                            </div>
+                                        </div>
+                                    </app-div-glass>
+                                </a>
+                                }
+                            </div>
+                            <div class="eevee-row eevee-row-bottom">
+                                @for (card of eeveeBottomRowCards; track card.id) {
+                                <a class="link" routerLink="/pokemon/{{ card.name }}">
+                                    <app-div-glass class="variant-pokemon-card eevee-card">
+                                        <div class="pokemon-sprite type-{{card.types[0].name}}">
+                                            <img src="{{ card.spriteUrl }}"
+                                                alt="{{ capitalizeFirstLetter(card.name) }}'s sprite.">
+                                        </div>
+
+                                        <div class="pokemon-data">
+                                            <div class="pokemon-overview">
+                                                <span class="pokemon-number">#{{ card.id }}</span>
+                                                <span class="pokemon-name">{{ capitalizeFirstLetter(card.name) }}</span>
+                                            </div>
+                                            <div class="pokemon-types">
+                                                @for (type of card.types; track $index) {
+                                                <img class="pokemon-type"
+                                                    src="/materials/types-icons/{{ type.name }}.png"
+                                                    alt=" {{capitalizeFirstLetter(type.name)}}'s icon.">
+                                                }
+                                            </div>
+                                        </div>
+                                    </app-div-glass>
+                                </a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    }
+                    @else {
                     <div class="evolution-chain-container">
                         <div class="first-stage">
                             <a class="link" routerLink="/pokemon/{{ evolutionChain.firstStage?.pokemonCard?.name }}">
@@ -385,6 +470,7 @@
                         }
 
                     </div>
+                    }
                 </section>
 
             </p-tabpanel>
@@ -406,7 +492,7 @@
                         <tbody>
                             @for (levelMove of moves['levelMoves']; track $index) {
                             <tr>
-                                <td>{{levelMove.learnedAt}}</td>
+                                <td>{{ getMoveLevelLabel(levelMove.learnedAt) }}</td>
                                 <td>{{capitalizeAndSplitDashedStrings(levelMove.name)}}</td>
                                 <td>{{capitalizeFirstLetter(levelMove.type)}}</td>
                                 <td><img src="/materials/moves-category/{{levelMove.category}}.svg">
