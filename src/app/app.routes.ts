@@ -1,29 +1,24 @@
 import { Routes } from '@angular/router';
 
-import { Pokedex } from './pokedex/pokedex';
-import { PokemonDetails } from './pokemon-details/pokemon-details';
-import { Types } from './types/types';
-import { Home } from './home/home';
-
 export const routes: Routes = [
   {
     path: "",
-    component: Home,
+    loadComponent: () => import('./home/home').then(m => m.Home),
     title: "Home"
   },
   {
     path: "pokedex",
-    component: Pokedex,
+    loadComponent: () => import('./pokedex/pokedex').then(m => m.Pokedex),
     title: "Pokedex"
   },
   {
     path: "pokemon/:name",
-    component: PokemonDetails,
+    loadComponent: () => import('./pokemon-details/pokemon-details').then(m => m.PokemonDetails),
     title: "Pokemon Details"
   },
   {
     path: "types",
-    component: Types,
+    loadComponent: () => import('./types/types').then(m => m.Types),
     title: "Pokemon Types"
   },
   {

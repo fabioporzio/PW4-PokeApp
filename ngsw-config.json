@@ -1,0 +1,108 @@
+{
+  "$schema": "./node_modules/@angular/service-worker/config/schema.json",
+  "index": "/index.html",
+  "assetGroups": [
+    {
+      "name": "app",
+      "installMode": "prefetch",
+      "updateMode": "prefetch",
+      "resources": {
+        "files": [
+          "/favicon.ico",
+          "/index.html",
+          "/*.css",
+          "/*.js"
+        ]
+      },
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      }
+    },
+    {
+      "name": "app-lazy",
+      "installMode": "lazy",
+      "updateMode": "prefetch",
+      "resources": {
+        "files": [
+          "/chunk-*.js",
+          "/polyfills-*.js",
+          "/main-*.js",
+          "/styles-*.css"
+        ]
+      },
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      }
+    },
+    {
+      "name": "fonts",
+      "installMode": "lazy",
+      "updateMode": "lazy",
+      "resources": {
+        "files": [
+          "/materials/fonts/**"
+        ]
+      },
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      }
+    },
+    {
+      "name": "materials",
+      "installMode": "lazy",
+      "updateMode": "lazy",
+      "resources": {
+        "files": [
+          "/materials/**/*.svg",
+          "/materials/**/*.png",
+          "/materials/**/*.webp",
+          "/materials/**/*.jpg",
+          "/materials/**/*.jpeg"
+        ]
+      },
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      }
+    },
+    {
+      "name": "assets",
+      "installMode": "lazy",
+      "updateMode": "lazy",
+      "resources": {
+        "files": [
+          "/assets/**"
+        ]
+      },
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      }
+    }
+  ],
+  "dataGroups": [
+    {
+      "name": "api-pokemon",
+      "urls": [
+        "https://pokeapi.co/api/v2/**"
+      ],
+      "cacheConfig": {
+        "maxSize": 200,
+        "maxAge": "30d",
+        "timeout": "5s",
+        "strategy": "performance"
+      }
+    },
+    {
+      "name": "api-images",
+      "urls": [
+        "https://images.weserv.nl/**",
+        "https://raw.githubusercontent.com/**"
+      ],
+      "cacheConfig": {
+        "maxSize": 500,
+        "maxAge": "90d",
+        "timeout": "10s",
+        "strategy": "performance"
+      }
+    }
+  ]
+}

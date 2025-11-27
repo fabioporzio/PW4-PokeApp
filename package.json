@@ -4,9 +4,11 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
+    "build": "ng build --configuration production",
+    "build:prod": "ng build --configuration production",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "serve:prod": "http-server dist/pw4-pokedex/browser -p 8080 -c-1"
   },
   "prettier": {
     "printWidth": 100,
@@ -29,6 +31,7 @@
     "@angular/forms": "20.3.13",
     "@angular/platform-browser": "20.3.13",
     "@angular/router": "20.3.13",
+    "@angular/service-worker": "^20.3.13",
     "@primeuix/themes": "1.2.5",
     "chart.js": "^4.5.1",
     "ngx-infinite-scroll": "20.0.0",

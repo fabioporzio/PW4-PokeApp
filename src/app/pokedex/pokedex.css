@@ -33,7 +33,7 @@
     opacity: 0.3;
 }
 
-/* Contenitore principale con transizioni */
+/* Contenitore principale */
 .global-container {
     display: flex;
     flex-direction: column;
@@ -41,8 +41,7 @@
     position: relative;
     z-index: 1;
     min-height: 100vh;
-    animation: fadeIn 0.5s ease;
-    transition: opacity 0.4s ease, transform 0.4s ease;
+    animation: fadeIn 0.3s ease;
 }
 
 .title {
@@ -78,22 +77,25 @@
 
 .pokemon-list {
     margin-top: 60px;
-
     display: grid;
     grid-template-columns: auto auto auto auto;
     gap: 20px;
+    will-change: contents;
+    contain: layout style paint;
 }
 
 .link {
     display: block;
     opacity: 0;
-    animation: fadeInUp 0.5s ease forwards;
-    transition: transform 0.3s ease, opacity 0.3s ease;
+    animation: fadeInUp 0.4s ease forwards;
+    transition: transform 0.2s ease;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 280px;
 }
 
 .link:hover {
-    transform: scale(1.05);
-    transition: transform 0.3s ease, opacity 0.3s ease;
+    transform: scale(1.03);
+    will-change: transform;
 }
 
 /* Animazione di entrata per i card */
@@ -108,7 +110,7 @@
     }
 }
 
-/* Stagger animation per i card - ogni card appare con un leggero delay */
+/* Stagger animation ottimizzato - solo prime 8 card */
 .link:nth-child(1) { animation-delay: 0.05s; }
 .link:nth-child(2) { animation-delay: 0.1s; }
 .link:nth-child(3) { animation-delay: 0.15s; }
@@ -117,15 +119,8 @@
 .link:nth-child(6) { animation-delay: 0.3s; }
 .link:nth-child(7) { animation-delay: 0.35s; }
 .link:nth-child(8) { animation-delay: 0.4s; }
-.link:nth-child(9) { animation-delay: 0.45s; }
-.link:nth-child(10) { animation-delay: 0.5s; }
-.link:nth-child(11) { animation-delay: 0.55s; }
-.link:nth-child(12) { animation-delay: 0.6s; }
-.link:nth-child(13) { animation-delay: 0.65s; }
-.link:nth-child(14) { animation-delay: 0.7s; }
-.link:nth-child(15) { animation-delay: 0.75s; }
-.link:nth-child(16) { animation-delay: 0.8s; }
-.link:nth-child(n+17) { animation-delay: 0.85s; }
+/* Le altre card appaiono tutte insieme per performance */
+.link:nth-child(n+9) { animation-delay: 0.45s; }
 
 .pokemon-sprite::before {
     content: "";
@@ -171,23 +166,22 @@
 
     position: relative;
     z-index: 2;
-    transition: transform 0.3s ease, filter 0.3s ease;
+    transition: transform 0.2s ease;
 }
 
 .link:hover .pokemon-sprite {
-    transform: scale(1.1);
-    filter: brightness(1.1);
+    transform: scale(1.05);
 }
 
 .pokemon-sprite>img {
     width: 148px;
     height: 148px;
     flex-shrink: 0;
-    transition: transform 0.3s ease;
+    transition: transform 0.2s ease;
 }
 
 .link:hover .pokemon-sprite>img {
-    transform: scale(1.1) rotate(5deg);
+    transform: scale(1.05);
 }
 
 .pokemon-data {
@@ -200,11 +194,11 @@
     align-items: center;
 
     margin-bottom: 20px;
-    transition: transform 0.3s ease;
+    transition: transform 0.2s ease;
 }
 
 .link:hover .pokemon-data {
-    transform: translateY(-5px);
+    transform: translateY(-3px);
 }
 
 .pokemon-data>.pokemon-overview {
@@ -252,49 +246,11 @@
     height: 40px;
     flex-shrink: 0;
     margin-left: -8px;
-    transition: transform 0.3s ease, filter 0.3s ease;
-}
-
-.link:hover .pokemon-data>.pokemon-types>.pokemon-type {
-    transform: scale(1.15);
-    filter: brightness(1.2);
-}
-
-/* Transizione per il cambio di contenuto */
-.pokemon-list {
-    transition: opacity 0.3s ease;
-}
-
-/* Transizioni fluide per la navigazione */
-.infinite-scroll {
-    transition: opacity 0.4s ease, transform 0.4s ease;
-}
-
-/* Animazione fade-out quando si naviga via */
-.pokedex-exit {
-    animation: fadeOutUp 0.4s ease forwards;
-}
-
-@keyframes fadeOutUp {
-    from {
-        opacity: 1;
-        transform: translateY(0);
-    }
-    to {
-        opacity: 0;
-        transform: translateY(-30px);
-    }
 }
 
 /* Transizione smooth per i link quando si clicca */
-.link {
-    transition: transform 0.3s ease, opacity 0.3s ease, filter 0.3s ease;
-    position: relative;
-}
-
 .link:active {
     transform: scale(0.95);
-    filter: brightness(0.9);
 }
 
 /* Effetto di transizione quando si naviga */

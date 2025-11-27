@@ -1,8 +1,20 @@
 <section class="home-container">
-    <img class="top-background-image" src="/materials/pokedex/top-pokedex-background.webp" width="1920" height="1080"
-        alt="" fetchpriority="high" loading="eager">
-    <img class="bottom-background-image" src="/materials/pokedex/bottom-pokedex-background.webp" width="1920"
-        height="1080" alt="" fetchpriority="high" loading="eager">
+    <img class="top-background-image" 
+         src="/materials/pokedex/top-pokedex-background.webp" 
+         width="1920" 
+         height="1080"
+         alt="Decorative background pattern" 
+         fetchpriority="low" 
+         loading="lazy" 
+         decoding="async">
+    <img class="bottom-background-image" 
+         src="/materials/pokedex/bottom-pokedex-background.webp" 
+         width="1920"
+         height="1080" 
+         alt="Decorative background pattern" 
+         fetchpriority="low" 
+         loading="lazy" 
+         decoding="async">
 </section>
 
 
@@ -32,8 +44,13 @@
                     queryParamsHandling="merge">
                     <app-div-glass class="variant-pokemon-card">
                         <div class="pokemon-sprite type-{{pokemon.types[0].name}}">
-                            <img src="https://images.weserv.nl/?url={{pokemon.spriteUrl}}&output=webp&w=148&h=148"
-                                alt="{{ capitalizeFirstLetter(pokemon.name) }}'s sprite.">
+                            <img src="https://images.weserv.nl/?url={{pokemon.spriteUrl}}&output=webp&w=148&h=148&q=65"
+                                alt="{{ capitalizeFirstLetter(pokemon.name) }}'s sprite."
+                                [attr.loading]="$index < 8 ? 'eager' : 'lazy'"
+                                [attr.fetchpriority]="$index < 4 ? 'high' : 'auto'"
+                                width="148"
+                                height="148"
+                                decoding="async">
                         </div>
 
                         <div class="pokemon-data">
@@ -42,9 +59,13 @@
                                 <span class="pokemon-name">{{ capitalizeFirstLetter(pokemon.name) }}</span>
                             </div>
                             <div class="pokemon-types">
-                                @for (type of pokemon.types; track $index) {
+                                @for (type of pokemon.types; track type.name) {
                                 <img class="pokemon-type" src="/materials/types-icons/{{ type.name }}.png"
-                                    alt=" {{capitalizeFirstLetter(type.name)}}'s icon.">
+                                    [attr.alt]="capitalizeFirstLetter(type.name) + ' type icon'"
+                                    [attr.loading]="$index < 8 ? 'eager' : 'lazy'"
+                                    width="24"
+                                    height="24"
+                                    decoding="async">
                                 }
                             </div>
                         </div>
@@ -63,7 +84,7 @@
     </main>
     @if (showScrollTop) {
     <app-div-glass class="scroll-top-btn variant-scroll-top" (click)="scrollToTop()">
-        <img src="/materials/height-icon.svg" alt="Scroll to top">
+        <img src="/materials/height-icon.svg" alt="Scroll to top" loading="lazy" width="24" height="24" decoding="async">
     </app-div-glass>
     }
 </div>

@@ -84,6 +84,8 @@ header app-search-bar {
   box-sizing: border-box;
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 260px;
 }
 
 .type-article:hover {

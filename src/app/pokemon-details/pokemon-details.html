@@ -23,40 +23,40 @@
                     </button>
                     <h2 class="id-poke">#{{pokemon.id}}</h2>
 
-                    <img class="shiny-icon" src="{{displayedShinyIcon}}" (click)="toggleSprite()">
+                    <img class="shiny-icon" src="{{displayedShinyIcon}}" (click)="toggleSprite()" loading="lazy" width="40" height="40">
                 </div>
                 <div class="layout-poke">
                     <div class="element-frame1">
                         @if (pokemon.types != undefined) {
                         @if (pokemon.types[0].name === 'grass') {
-                        <img id="{{pokemon.types[0].name}}1" src="/materials/{{pokemon.types[0].name}}1.png">
-                        <img id="{{pokemon.types[0].name}}2" src="/materials/{{pokemon.types[0].name}}2.png">
-                        <img id="{{pokemon.types[0].name}}3" src="/materials/{{pokemon.types[0].name}}3.png">
+                        <img id="{{pokemon.types[0].name}}1" src="/materials/{{pokemon.types[0].name}}1.png" loading="lazy" width="200" height="200">
+                        <img id="{{pokemon.types[0].name}}2" src="/materials/{{pokemon.types[0].name}}2.png" loading="lazy" width="200" height="200">
+                        <img id="{{pokemon.types[0].name}}3" src="/materials/{{pokemon.types[0].name}}3.png" loading="lazy" width="200" height="200">
                         }
                         @else if (pokemon.types[0].name != 'grass') {
-                        <img id="{{pokemon.types[0].name}}1" src="/materials/{{pokemon.types[0].name}}1.png">
-                        <img id="{{pokemon.types[0].name}}2" src="/materials/{{pokemon.types[0].name}}2.png">
+                        <img id="{{pokemon.types[0].name}}1" src="/materials/{{pokemon.types[0].name}}1.png" loading="lazy" width="200" height="200">
+                        <img id="{{pokemon.types[0].name}}2" src="/materials/{{pokemon.types[0].name}}2.png" loading="lazy" width="200" height="200">
                         }
 
                         }
 
                     </div>
-                    <img src="/materials/poke-ball-big.png" class="ball">
-                    <img class="pokemon-img-front" src="{{displayedSprite}}" alt="{{pokemon.name}}'s sprite">
+                    <img src="/materials/poke-ball-big.png" class="ball" loading="lazy" width="300" height="300">
+                    <img class="pokemon-img-front" src="{{displayedSprite}}" alt="{{pokemon.name}}'s sprite" fetchpriority="high" loading="eager" width="300" height="300">
                 </div>
                 @if (pokemon.id) {
                 <div class="button-next">
                     @if (pokemon.id===1) {
-                    <img class="arrow-icon-previus" src="/materials/arrow-icon-shadow.svg">
+                    <img class="arrow-icon-previus" src="/materials/arrow-icon-shadow.svg" loading="lazy" width="50" height="50">
                     }@else {
                     <img class="arrow-icon-previus" routerLink="/pokemon/{{
-                        pokemon.id-1 }}" [queryParams]="getPreservedQueryParams()" src="/materials/arrow-icon.svg">
+                        pokemon.id-1 }}" [queryParams]="getPreservedQueryParams()" src="/materials/arrow-icon.svg" loading="lazy" width="50" height="50">
                     }
                     @if (pokemon.id===10001) {
-                    <img class="arrow-icon-next" src="/materials/arrow-icon-shadow.svg">
+                    <img class="arrow-icon-next" src="/materials/arrow-icon-shadow.svg" loading="lazy" width="50" height="50">
                     }@else {
                     <img class="arrow-icon-next" routerLink="/pokemon/{{
-                        pokemon.id+1 }}" [queryParams]="getPreservedQueryParams()" src="/materials/arrow-icon.svg">
+                        pokemon.id+1 }}" [queryParams]="getPreservedQueryParams()" src="/materials/arrow-icon.svg" loading="lazy" width="50" height="50">
                     }
 
                 </div>
@@ -66,13 +66,13 @@
             <div class="right">
                 <div class="hed">
                     <h1 class="poke-name">{{capitalizeFirstLetter(pokemon.name)}}</h1>
-                    <img (click)="play()" class="sound" src="/materials/sound.svg">
+                    <img (click)="play()" class="sound" src="/materials/sound.svg" loading="lazy" width="30" height="30">
                 </div>
                 <div class="poke-type-container">
                     @for (type of pokemon.types; track $index) {
                     <div class="container{{$index}} type-{{type.name}}2">
                         <img class="pokemon-type" id="poke-icon{{$index}}"
-                            src="/materials/types-icons/{{ type.name }}.svg">
+                            src="/materials/types-icons/{{ type.name }}.svg" loading="lazy" width="24" height="24">
                         <h4 id="type-text{{$index}}">{{type.name}}</h4>
                     </div>
                     }
@@ -94,7 +94,7 @@
                                     <div class="w-h-container">
                                         <div class="w-container">
                                             <div class="w-header">
-                                                <img src="/materials/weight-icon.svg">
+                                                <img src="/materials/weight-icon.svg" loading="lazy" width="24" height="24">
                                                 <h4>{{pokemon.weight}} g</h4>
                                             </div>
                                             <div class="w-text">
@@ -102,11 +102,11 @@
                                             </div>
                                         </div>
                                         <div class="separator">
-                                            <img src="/materials/separator.svg">
+                                            <img src="/materials/separator.svg" loading="lazy" width="2" height="40">
                                         </div>
                                         <div class="h-container">
                                             <div class="h-header">
-                                                <img src="/materials/height-icon.svg">
+                                                <img src="/materials/height-icon.svg" loading="lazy" width="24" height="24">
                                                 <h4>{{pokemon.height}} dm</h4>
                                             </div>
                                             <div class="h-text">
@@ -192,7 +192,7 @@
                                                 @for (item of damageRelations.fourTimesDamageFrom; track $index) {
                                                 <div class="container{{$index}}11 type-{{item}}2">
                                                     <img class="pokemon-type" id="poke-icon1"
-                                                        src="/materials/types-icons/{{item}}.svg">
+                                                        src="/materials/types-icons/{{item}}.svg" loading="lazy" width="24" height="24">
                                                     <p id="type-text1">{{item}}</p>
                                                 </div>
                                                 }
@@ -205,7 +205,7 @@
                                                 @for (item of damageRelations.twoTimeDamageFrom; track $index) {
                                                 <div class="container{{$index}}11 type-{{item}}2">
                                                     <img class="pokemon-type" id="poke-icon1"
-                                                        src="/materials/types-icons/{{item}}.svg">
+                                                        src="/materials/types-icons/{{item}}.svg" loading="lazy" width="24" height="24">
                                                     <p id="type-text1">{{item}}</p>
                                                 </div>
                                                 }
@@ -220,7 +220,7 @@
                                                 @for (item of damageRelations.halfDamageFrom; track $index) {
                                                 <div class="container{{$index}}11 type-{{item}}2">
                                                     <img class="pokemon-type" id="poke-icon11"
-                                                        src="/materials/types-icons/{{item}}.svg">
+                                                        src="/materials/types-icons/{{item}}.svg" loading="lazy" width="24" height="24">
                                                     <p id="type-text1">{{item}}</p>
                                                 </div>
                                                 }
@@ -233,7 +233,7 @@
                                                 @for (item of damageRelations.oneFourthDamageFrom; track $index) {
                                                 <div class="container{{$index}}11 type-{{item}}2">
                                                     <img class="pokemon-type" id="poke-icon11"
-                                                        src="/materials/types-icons/{{item}}.svg">
+                                                        src="/materials/types-icons/{{item}}.svg" loading="lazy" width="24" height="24">
                                                     <p id="type-text1">{{item}}</p>
                                                 </div>
                                                 }
@@ -246,7 +246,7 @@
                                                 @for (item of damageRelations.noDamageFrom; track $index) {
                                                 <div class="container{{$index}}11 type-{{item}}2">
                                                     <img class="pokemon-type" id="poke-icon1"
-                                                        src="/materials/types-icons/{{item}}.svg">
+                                                        src="/materials/types-icons/{{item}}.svg" loading="lazy" width="24" height="24">
                                                     <p id="type-text1">{{item}}</p>
                                                 </div>
                                                 }
@@ -283,7 +283,8 @@
                                     <div
                                         class="pokemon-sprite type-{{evolutionChain.firstStage?.pokemonCard?.types?.[0]?.name}}">
                                         <img src="{{ evolutionChain.firstStage?.pokemonCard?.spriteUrl }}"
-                                            alt="{{ capitalizeFirstLetter(evolutionChain.firstStage?.pokemonCard?.name!) }}'s sprite.">
+                                            alt="{{ capitalizeFirstLetter(evolutionChain.firstStage?.pokemonCard?.name!) }}'s sprite."
+                                            loading="lazy" width="148" height="148">
                                     </div>
 
                                     <div class="pokemon-data">
@@ -298,7 +299,8 @@
                                             @for (type of evolutionChain.firstStage?.pokemonCard?.types; track
                                             $index) {
                                             <img class="pokemon-type" src="/materials/types-icons/{{ type.name }}.png"
-                                                alt=" {{capitalizeFirstLetter(type.name)}}'s icon.">
+                                                alt=" {{capitalizeFirstLetter(type.name)}}'s icon."
+                                                loading="lazy" width="24" height="24">
                                             }
                                         </div>
                                     </div>
@@ -319,7 +321,8 @@
                                     <app-div-glass class="variant-pokemon-card">
                                         <div class="pokemon-sprite type-{{secondStage.pokemonCard.types[0].name}}">
                                             <img src="{{ secondStage.pokemonCard.spriteUrl }}"
-                                                alt="{{ capitalizeFirstLetter(secondStage.pokemonCard.name) }}'s sprite.">
+                                                alt="{{ capitalizeFirstLetter(secondStage.pokemonCard.name) }}'s sprite."
+                                                loading="lazy" width="148" height="148">
                                         </div>
 
                                         <div class="pokemon-data">
@@ -333,7 +336,8 @@
                                                 @for (type of secondStage.pokemonCard.types; track $index) {
                                                 <img class="pokemon-type"
                                                     src="/materials/types-icons/{{ type.name }}.png"
-                                                    alt=" {{capitalizeFirstLetter(type.name)}}'s icon.">
+                                                    alt=" {{capitalizeFirstLetter(type.name)}}'s icon."
+                                                    loading="lazy" width="24" height="24">
                                                 }
                                             </div>
                                         </div>
@@ -359,7 +363,8 @@
                                     <app-div-glass class="variant-pokemon-card">
                                         <div class="pokemon-sprite type-{{ thirdStage.pokemonCard.types[0].name }}">
                                             <img src="{{ thirdStage.pokemonCard.spriteUrl }}"
-                                                alt="{{ capitalizeFirstLetter(thirdStage.pokemonCard.name) }}'s sprite.">
+                                                alt="{{ capitalizeFirstLetter(thirdStage.pokemonCard.name) }}'s sprite."
+                                                loading="lazy" width="148" height="148">
                                         </div>
 
                                         <div class="pokemon-data">
@@ -372,7 +377,8 @@
                                                 @for (type of thirdStage.pokemonCard.types; track $index) {
                                                 <img class="pokemon-type"
                                                     src="/materials/types-icons/{{ type.name }}.png"
-                                                    alt=" {{capitalizeFirstLetter(type.name)}}'s icon.">
+                                                    alt=" {{capitalizeFirstLetter(type.name)}}'s icon."
+                                                    loading="lazy" width="24" height="24">
                                                 }
                                             </div>
                                         </div>
@@ -409,7 +415,7 @@
                                 <td>{{levelMove.learnedAt}}</td>
                                 <td>{{capitalizeAndSplitDashedStrings(levelMove.name)}}</td>
                                 <td>{{capitalizeFirstLetter(levelMove.type)}}</td>
-                                <td><img src="/materials/moves-category/{{levelMove.category}}.svg">
+                                <td><img src="/materials/moves-category/{{levelMove.category}}.svg" loading="lazy" width="24" height="24">
                                 </td>
                                 <td>{{levelMove.power}}</td>
                                 <td>{{levelMove.accuracy}}</td>
