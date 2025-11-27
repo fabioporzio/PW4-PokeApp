@@ -395,6 +395,78 @@
   padding-bottom: 2.4rem;
 }
 
+@media (max-width: 1024px) {
+  .image-mew{
+    display: none;
+  }
+  .variant-pokedex .pokedex-content{
+    padding: 0rem 0rem 0rem 0rem;
+  }
+  .ash-hero{
+    left: -70px;
+  }
+  .group{
+    width: 113.99%;
+    height: 147.99%;
+    width: 107.99%;
+    height: 147.99%;
+    top: 21rem;
+  }
+  .charizard-hero{
+    width: 110%;
+    top: -3%;
+    left: -60px;
+  }
+  .text-hero{
+    font-size: 65px;
+    position: relative;
+    left: 3rem;
+    margin-bottom: 6rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .arrow,.p-hero {
+    display: none;
+  }
+
+  .variant-pokedex .pokedex-content {
+    width: 50%;
+  }
+  .variant-pokedex p {
+    font-size: 18px;
+    padding: 0rem 15rem 0rem 0rem;
+    left: -2rem;
+  }
+  .variant-pokedex h1 {
+    left: -2rem;
+  }
+  .variant-pokedex .button {
+    left: -2rem;
+  }
+  .charizard-hero {
+    width: 180%;
+    left: -110px;
+    top: 8rem;
+  }
+  .text-hero{
+    font-size: 50px;
+    padding: 0rem 56rem 36rem 0rem;
+  }
+  .group{
+    width: 90.99%;
+    height: 90.99%;
+    left: -23.05%;
+    top: 104.02%;
+  }
+  .ash-hero{
+    width: 512px;
+    height: 407px;
+    left: 0px;
+    top: 28rem;
+  }
+}
+
 @media (max-width: 576px) {
   .arrow,.p-hero,.image-mew {
     display: none;
@@ -456,7 +528,8 @@
     display: flex;
     flex-direction: column;
     gap: 0.7rem;
-    padding: 1.1rem 1rem;
+    padding: 0rem 0rem 0rem 1rem;
+    }
   }
 
   .variant-pokedex h1 {
@@ -466,9 +539,9 @@
   }
 
   .variant-pokedex p {
-    width: 12rem;
-    font-size: 11px;
+    font-size: 14px;
     line-height: 1.5;
+    padding: 0rem 20rem 0rem 0rem;
   }
 
   .variant-pokedex .button {
@@ -494,6 +567,7 @@
     width: 60%;
     height: 95%;
     object-fit: contain;
+    left: 0rem;
   }
 
   .variant-types .types-content {
@@ -534,7 +608,6 @@
     object-fit: contain;
     left: -6rem
   }
-}
 
 /* <= 480px: stack più stretto e card fluide */
 @media (max-width: 480px) {
@@ -635,6 +708,12 @@
    }
 }
 
+@media (max-width: 390px) {
+  .variant-types .types-content {
+    padding-right: 2rem;
+  }
+}
+
 @media (max-width: 360px) {
   .variant-types,.variant-pokedex {
     top: -1.4rem;
@@ -665,11 +744,5 @@
     display: flex;
     justify-content: space-between;
     align-items: start;
-  }
-}
-
-@media (max-width: 390px) {
-  .variant-types .types-content {
-    padding-right: 2rem;
   }
 }
