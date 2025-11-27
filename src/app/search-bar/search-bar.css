@@ -464,6 +464,19 @@
   position: relative;
 }
 
+.abilities-loading {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  padding: 20px;
+  text-align: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
 .abilities-list-container {
   flex: 1;
   max-height: 400px;

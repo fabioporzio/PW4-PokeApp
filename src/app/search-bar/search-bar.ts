@@ -44,11 +44,13 @@ export class SearchBar implements OnInit, OnDestroy, OnChanges {
   selectedAbilities: string[] = [];
   isFilterOpen: boolean = false;
   maxAbilities: number = 6;
+  isLoadingAbilities: boolean = false;
 
   activeFilterMode: 'types' | 'abilities' = 'types';
   allAbilities: { name: string; url: string }[] = [];
   groupedAbilities: { letter: string; abilities: { name: string; url: string }[] }[] = [];
   private lastScrollPosition: number = 0;
+  private abilityRefreshToken: number = 0;
 
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent) {
@@ -61,9 +63,15 @@ export class SearchBar implements OnInit, OnDestroy, OnChanges {
     if (!this.disableFilters) {
       this.filterStateSubscription = this.filterStateService.filterState$.subscribe(
         (filterState: FilterState) => {
+          const previousTypesKey = this.selectedTypes.join(',');
           this.searchTerm = filterState.searchTerm;
           this.selectedTypes = [...filterState.selectedTypes];
           this.selectedAbilities = [...filterState.selectedAbilities];
+
+          const typesChanged = previousTypesKey !== this.selectedTypes.join(',');
+          if (typesChanged && this.isFilterOpen && this.activeFilterMode === 'abilities') {
+            void this.loadAbilities();
+          }
         }
       );
     } else {
@@ -107,6 +115,10 @@ export class SearchBar implements OnInit, OnDestroy, OnChanges {
     } else {
       this.searchChange.emit('');
     }
+
+    if (this.isFilterOpen && this.activeFilterMode === 'abilities') {
+      void this.loadAbilities();
+    }
   }
 
   removeTypeFilter(typeName: string) {
@@ -117,6 +129,10 @@ export class SearchBar implements OnInit, OnDestroy, OnChanges {
       this.selectedTypes.splice(index, 1);
       this.filterStateService.updateSelectedTypes(this.selectedTypes);
       this.typeFilterChange.emit(this.selectedTypes);
+
+      if (this.isFilterOpen && this.activeFilterMode === 'abilities') {
+        void this.loadAbilities();
+      }
     }
   }
 
@@ -138,6 +154,10 @@ export class SearchBar implements OnInit, OnDestroy, OnChanges {
 
     this.filterStateService.updateSelectedTypes(this.selectedTypes);
     this.typeFilterChange.emit(this.selectedTypes);
+
+    if (this.isFilterOpen && this.activeFilterMode === 'abilities') {
+      void this.loadAbilities();
+    }
   }
 
   clearTypeFilter() {
@@ -146,6 +166,10 @@ export class SearchBar implements OnInit, OnDestroy, OnChanges {
     this.selectedTypes = [];
     this.filterStateService.updateSelectedTypes(this.selectedTypes);
     this.typeFilterChange.emit(this.selectedTypes);
+
+    if (this.isFilterOpen && this.activeFilterMode === 'abilities') {
+      void this.loadAbilities();
+    }
   }
 
   isTypeSelected(typeName: string): boolean {
@@ -166,8 +190,39 @@ export class SearchBar implements OnInit, OnDestroy, OnChanges {
   async loadAbilities() {
     if (this.disableFilters) return;
 
-    this.allAbilities = await this.pokemonService.getAllAbilities();
-    this.groupAbilitiesByLetter();
+    const token = ++this.abilityRefreshToken;
+    this.isLoadingAbilities = true;
+
+    try {
+      const normalizedTypes = this.selectedTypes.map((type) => type.toLowerCase());
+      const abilities = normalizedTypes.length > 0
+        ? await this.pokemonService.getAbilitiesByTypes(normalizedTypes)
+        : await this.pokemonService.getAllAbilities();
+
+      if (token !== this.abilityRefreshToken) {
+        return;
+      }
+
+      this.allAbilities = abilities;
+      this.groupAbilitiesByLetter();
+
+      const available = new Set(this.allAbilities.map((ability) => ability.name.toLowerCase()));
+      const filteredSelected = this.selectedAbilities.filter((ability) =>
+        available.has(ability.toLowerCase())
+      );
+
+      if (filteredSelected.length !== this.selectedAbilities.length) {
+        this.selectedAbilities = filteredSelected;
+        this.filterStateService.updateSelectedAbilities([...filteredSelected]);
+        this.abilityFilterChange.emit([...filteredSelected]);
+      }
+    } catch (error) {
+      console.error('Error loading abilities:', error);
+    } finally {
+      if (token === this.abilityRefreshToken) {
+        this.isLoadingAbilities = false;
+      }
+    }
   }
 
   groupAbilitiesByLetter() {
@@ -192,6 +247,10 @@ export class SearchBar implements OnInit, OnDestroy, OnChanges {
   switchFilterMode(mode: 'types' | 'abilities') {
     if (this.disableFilters) return;
     this.activeFilterMode = mode;
+
+    if (this.activeFilterMode === 'abilities') {
+      void this.loadAbilities();
+    }
   }
 
   selectAbility(abilityName: string) {
@@ -277,11 +336,8 @@ export class SearchBar implements OnInit, OnDestroy, OnChanges {
 
     this.isFilterOpen = !this.isFilterOpen;
 
-    if (this.isFilterOpen && this.allAbilities.length === 0) {
-      this.loadAbilities();
-    }
-
     if (this.isFilterOpen && this.activeFilterMode === 'abilities') {
+      void this.loadAbilities();
       setTimeout(() => {
         if (this.selectedAbilities.length > 0) {
           this.scrollToSelectedAbility();

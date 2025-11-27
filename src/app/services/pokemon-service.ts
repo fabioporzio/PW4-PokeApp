@@ -22,6 +22,9 @@ export class PokemonService {
 
     // Cache per le abilità
     private abilitiesCache: any[] | null = null;
+    private typePokemonCache = new Map<string, string[]>();
+    private pokemonAbilityCache = new Map<string, string[]>();
+    private combinedTypeAbilityCache = new Map<string, string[]>();
 
     async getPokemonCards(offset: number, limit: number): Promise<PokemonCard[]> {
         const url = this.baseUrl + "?offset=" + offset + "&limit=" + limit;
@@ -581,6 +584,58 @@ export class PokemonService {
         return sortedAbilities;
     }
 
+    async getAbilitiesByTypes(types: string[]): Promise<{ name: string; url: string }[]> {
+        if (types.length === 0) {
+            return this.getAllAbilities();
+        }
+
+        const normalizedTypes = types.map((type) => type.toLowerCase()).sort();
+        const cacheKey = normalizedTypes.join('|');
+
+        if (this.combinedTypeAbilityCache.has(cacheKey)) {
+            const cachedNames = this.combinedTypeAbilityCache.get(cacheKey)!;
+            return this.filterAbilitiesByNames(cachedNames);
+        }
+
+        const pokemonNameSets = await Promise.all(
+            normalizedTypes.map((type) => this.getPokemonNamesByType(type))
+        );
+
+        if (pokemonNameSets.length === 0 || pokemonNameSets[0].length === 0) {
+            this.combinedTypeAbilityCache.set(cacheKey, []);
+            return [];
+        }
+
+        const pokemonSets = pokemonNameSets.map((names) => new Set(names));
+        let filteredPokemon = new Set(pokemonSets[0]);
+
+        for (const set of pokemonSets.slice(1)) {
+            filteredPokemon = new Set(
+                Array.from(filteredPokemon).filter((name) => set.has(name))
+            );
+        }
+
+        const abilityNames = new Set<string>();
+        const pokemonNames = Array.from(filteredPokemon);
+        const chunkSize = 10;
+
+        for (let i = 0; i < pokemonNames.length; i += chunkSize) {
+            const chunk = pokemonNames.slice(i, i + chunkSize);
+            const abilitiesChunk = await Promise.all(
+                chunk.map((pokemon) => this.getAbilitiesForPokemon(pokemon))
+            );
+
+            abilitiesChunk.forEach((abilities) => {
+                abilities.forEach((ability) => abilityNames.add(ability));
+            });
+        }
+
+        const abilityList = Array.from(abilityNames);
+        this.combinedTypeAbilityCache.set(cacheKey, abilityList);
+
+        return this.filterAbilitiesByNames(abilityList);
+    }
+
     async getPokemonByAbility(abilityName: string): Promise<PokemonCard[]> {
         try {
             const abilityUrl = `https://pokeapi.co/api/v2/ability/${abilityName}`;
@@ -600,6 +655,69 @@ export class PokemonService {
             return pokemonCards;
         } catch (error) {
             console.error('Error fetching Pokémon by ability:', error);
+            return [];
+        }
+    }
+
+    private async filterAbilitiesByNames(names: string[]): Promise<{ name: string; url: string }[]> {
+        if (names.length === 0) {
+            return [];
+        }
+
+        const normalizedNames = new Set(names.map((name) => name.toLowerCase()));
+        const allAbilities = await this.getAllAbilities();
+
+        return allAbilities.filter((ability) => normalizedNames.has(ability.name.toLowerCase()));
+    }
+
+    private async getPokemonNamesByType(typeName: string): Promise<string[]> {
+        const normalizedType = typeName.toLowerCase();
+
+        if (this.typePokemonCache.has(normalizedType)) {
+            return this.typePokemonCache.get(normalizedType)!;
+        }
+
+        try {
+            const response = await fetch(`https://pokeapi.co/api/v2/type/${normalizedType}`);
+            if (!response.ok) {
+                return [];
+            }
+
+            const data = await response.json();
+            const names: string[] = data.pokemon
+                .map((entry: any) => entry.pokemon?.name)
+                .filter((name: string | undefined): name is string => !!name);
+
+            this.typePokemonCache.set(normalizedType, names);
+            return names;
+        } catch (error) {
+            console.error('Error fetching Pokémon by type:', error);
+            return [];
+        }
+    }
+
+    private async getAbilitiesForPokemon(pokemonName: string): Promise<string[]> {
+        const normalizedName = pokemonName.toLowerCase();
+
+        if (this.pokemonAbilityCache.has(normalizedName)) {
+            return this.pokemonAbilityCache.get(normalizedName)!;
+        }
+
+        try {
+            const response = await fetch(`${this.baseUrl}/${normalizedName}`);
+            if (!response.ok) {
+                return [];
+            }
+
+            const data = await response.json();
+            const abilities: string[] = (data.abilities ?? [])
+                .map((entry: any) => entry.ability?.name?.toLowerCase())
+                .filter((name: string | undefined): name is string => !!name);
+
+            this.pokemonAbilityCache.set(normalizedName, abilities);
+            return abilities;
+        } catch (error) {
+            console.error('Error fetching abilities for Pokémon:', error);
             return [];
         }
     }

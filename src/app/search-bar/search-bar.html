@@ -83,6 +83,12 @@
       </button>
     </div>
     <div class="abilities-wrapper">
+      @if (isLoadingAbilities) {
+      <div class="abilities-loading">Loading abilities...</div>
+      } @else {
+      @if (groupedAbilities.length === 0) {
+      <div class="abilities-loading">No abilities available for the selected types.</div>
+      } @else {
       <div class="abilities-list-container" #abilitiesContainer>
         @for (group of groupedAbilities; track group.letter) {
         <h3 class="abilities-letter-header" [id]="'letter-' + group.letter">
@@ -103,6 +109,8 @@
         </a>
         }
       </div>
+      }
+      }
     </div>
     }
   </div>
