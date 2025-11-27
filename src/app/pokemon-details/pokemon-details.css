@@ -719,7 +719,7 @@ a {
     height: 175px;
     flex-shrink: 0;
 
-    background-image: url("/materials/pokedex/pokemon-card-pokeball-background.png");
+    background-image: url("/materials/pokedex/pokemon-card-pokeball-background.webp");
     background-size: contain;
 
     display: flex;

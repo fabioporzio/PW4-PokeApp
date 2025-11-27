@@ -29,19 +29,19 @@
                     <div class="element-frame1">
                         @if (pokemon.types != undefined) {
                         @if (pokemon.types[0].name === 'grass') {
-                        <img id="{{pokemon.types[0].name}}1" src="/materials/{{pokemon.types[0].name}}1.png">
-                        <img id="{{pokemon.types[0].name}}2" src="/materials/{{pokemon.types[0].name}}2.png">
-                        <img id="{{pokemon.types[0].name}}3" src="/materials/{{pokemon.types[0].name}}3.png">
+                        <img id="{{pokemon.types[0].name}}1" src="/materials/{{pokemon.types[0].name}}1.webp">
+                        <img id="{{pokemon.types[0].name}}2" src="/materials/{{pokemon.types[0].name}}2.webp">
+                        <img id="{{pokemon.types[0].name}}3" src="/materials/{{pokemon.types[0].name}}3.webp">
                         }
                         @else if (pokemon.types[0].name != 'grass') {
-                        <img id="{{pokemon.types[0].name}}1" src="/materials/{{pokemon.types[0].name}}1.png">
-                        <img id="{{pokemon.types[0].name}}2" src="/materials/{{pokemon.types[0].name}}2.png">
+                        <img id="{{pokemon.types[0].name}}1" src="/materials/{{pokemon.types[0].name}}1.webp">
+                        <img id="{{pokemon.types[0].name}}2" src="/materials/{{pokemon.types[0].name}}2.webp">
                         }
 
                         }
 
                     </div>
-                    <img src="/materials/poke-ball-big.png" class="ball">
+                    <img src="/materials/poke-ball-big.webp" class="ball">
                     <img class="pokemon-img-front" src="{{displayedSprite}}" alt="{{pokemon.name}}'s sprite">
                 </div>
                 @if (pokemon.id) {
@@ -382,7 +382,7 @@
                                         <div class="pokemon-types">
                                             @for (type of evolutionChain.firstStage?.pokemonCard?.types; track
                                             $index) {
-                                            <img class="pokemon-type" src="/materials/types-icons/{{ type.name }}.png"
+                                            <img class="pokemon-type" src="/materials/types-icons/{{ type.name }}.webp"
                                                 alt=" {{capitalizeFirstLetter(type.name)}}'s icon.">
                                             }
                                         </div>
@@ -417,7 +417,7 @@
                                             <div class="pokemon-types">
                                                 @for (type of secondStage.pokemonCard.types; track $index) {
                                                 <img class="pokemon-type"
-                                                    src="/materials/types-icons/{{ type.name }}.png"
+                                                    src="/materials/types-icons/{{ type.name }}.webp"
                                                     alt=" {{capitalizeFirstLetter(type.name)}}'s icon.">
                                                 }
                                             </div>
@@ -456,7 +456,7 @@
                                             <div class="pokemon-types">
                                                 @for (type of thirdStage.pokemonCard.types; track $index) {
                                                 <img class="pokemon-type"
-                                                    src="/materials/types-icons/{{ type.name }}.png"
+                                                    src="/materials/types-icons/{{ type.name }}.webp"
                                                     alt=" {{capitalizeFirstLetter(type.name)}}'s icon.">
                                                 }
                                             </div>
