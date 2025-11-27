@@ -165,6 +165,7 @@
 
   .kpi-row {
     gap: 1.2rem;
+    margin-top: -135px;
   }
 
   .kpi-row app-div-glass {

@@ -68,7 +68,7 @@ export class Dashboard {
           data: Object.values(stats),
           backgroundColor: labels.map(colorFn),
           borderWidth: 0,
-          borderRadius: 6,
+          borderRadius: 3.5,
         },
       ],
     };
