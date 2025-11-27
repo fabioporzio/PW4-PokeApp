@@ -1590,7 +1590,7 @@ a {
     }
 
     .poke-evo-moves-container {
-        margin-top: 70vw;
+        margin-top: 60vw !important;
     }
 
     .evolution-chain-container {
@@ -1618,7 +1618,7 @@ a {
     }
 
     .poke-evo-moves-container {
-        margin-top: 70vw;
+        margin-top: 60vw;
     }
 }
 
@@ -1642,7 +1642,7 @@ a {
     }
 
     .poke-evo-moves-container {
-        margin-top: 70vw;
+        margin-top: 60vw;
     }
 
     .evolution-chain-container {
@@ -1720,7 +1720,7 @@ a {
     }
 
     .poke-evo-moves-container {
-        margin-top: 54vw;
+        margin-top: 48vw !important;
     }
 }
 
@@ -1831,7 +1831,7 @@ a {
     }
 
     .poke-evo-moves-container {
-        margin-top: 94vw;
+        margin-top: 80vw !important;
     }
 
     .evolution-chain-container {
@@ -1897,7 +1897,7 @@ a {
     }
 
     .poke-evo-moves-container {
-        margin-top: 104vw;
+        margin-top: 94vw;
     }
 
     .pokemon-sprite>img {
@@ -1917,21 +1917,25 @@ a {
         transition: transform 0.3s ease, filter 0.3s ease;
     }
 }
-@media (max-width: 640px) and (min-width: 577px){
+
+@media (max-width: 640px) and (min-width: 577px) {
     .poke-evo-moves-container {
-        margin-top: 74vw;
+        margin-top: 64vw;
     }
 }
+
 @media (max-width: 431px) {
     .button-next {
         top: 80.5vw;
         gap: 74.5vw;
     }
-    i.pi.pi-chevron-right{
+
+    i.pi.pi-chevron-right {
         font-size: 1rem !important;
     }
+
     .poke-evo-moves-container {
-        margin-top: 94vw;
+        margin-top: 84vw;
     }
 
     br {
@@ -1972,6 +1976,19 @@ a {
         margin-left: -2px;
         transition: transform 0.3s ease, filter 0.3s ease;
     }
+
+    .moves-table {
+        transform: scale(0.8);
+        margin-top: -28vw;
+    }
+
+    .abilities-table {
+        transform: scale(0.8);
+    }
+
+    .poke-evo-moves-container {
+        margin-top: 66vw !important;
+    }
 }
 
 @media (max-width: 400px) {
@@ -1981,7 +1998,16 @@ a {
     }
 
     .poke-evo-moves-container {
-        margin-top: 56vw;
+        margin-top: 46vw;
+    }
+
+    .moves-table {
+        transform: scale(0.7);
+        margin-top: -44vw;
+    }
+
+    .abilities-table {
+        transform: scale(0.7);
     }
 }
 
@@ -1992,7 +2018,7 @@ a {
     }
 
     .poke-evo-moves-container {
-        margin-top: 52vw;
+        margin-top: 86vw !important;
     }
 }
 
@@ -2001,9 +2027,17 @@ a {
         top: 88vw;
         gap: 72vw;
     }
+    .moves-table {
+        transform: scale(0.65);
+        margin-top: -60vw;
+    }
+
+    .abilities-table {
+        transform: scale(0.65);
+    }
 
     .poke-evo-moves-container {
-        margin-top: 44vw;
+        margin-top: 88vw !important;
     }
 }
 
@@ -2015,5 +2049,9 @@ a {
 
     .poke-evo-moves-container {
         margin-top: 38vw;
+    }
+
+    .poke-evo-moves-container {
+        margin-top: 74vw !important;
     }
 }
