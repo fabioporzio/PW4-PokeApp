@@ -69,37 +69,6 @@
     }
 }
 
-/* Nascondi header su mobile durante lo scroll */
-@media (max-width: 1024px) {
-    .hidden-header .title {
-        opacity: 0;
-        transform: translateY(-20px);
-        pointer-events: none;
-        transition: opacity 0.3s ease, transform 0.3s ease;
-    }
-
-    /* Gestisce la transizione quando riappare */
-    header .title {
-        transition: opacity 0.3s ease, transform 0.3s ease;
-    }
-
-    .hidden-search {
-        opacity: 0;
-        transform: translateY(-20px);
-        pointer-events: none;
-        margin-top: -80px; /* Compensa lo spazio */
-    }
-
-    .search-bar-container {
-        width: 100%;
-        display: flex;
-        justify-content: center;
-        transition: all 0.3s ease;
-        position: sticky;
-        top: 20px;
-        z-index: 900;
-    }
-}
 
 .infinite-scroll {
     display: flex;

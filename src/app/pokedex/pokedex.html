@@ -7,8 +7,8 @@
 
 
 <div class="global-container">
-    <header [class.hidden-header]="isScrollingDown">
-        <app-hamburger-menu class="only-mobile" [isHeaderHidden]="isScrollingDown"></app-hamburger-menu>
+    <header>
+        <app-hamburger-menu class="only-mobile"></app-hamburger-menu>
         <app-nav-bar class="only-desktop"></app-nav-bar>
         <h1 class="title">Pokedex</h1>
     </header>
@@ -16,7 +16,7 @@
         <div class="infinite-scroll" infiniteScroll [infiniteScrollDistance]="1" [infiniteScrollThrottle]="200"
             [infiniteScrollDisabled]="isLoading || isLoadingMore || !hasMorePokemon" (scrolled)="loadMorePokemonCards()" [scrollWindow]="true">
             
-            <div class="search-bar-container" [class.hidden-search]="isScrollingDown">
+            <div class="search-bar-container">
                 <app-search-bar class="search-bar" [search]="searchedValue" (searchChange)="onSearchChange($event)"
                     [allTypes]="allTypes" (typeFilterChange)="onTypeFilterChange($event)"
                     (abilityFilterChange)="onAbilityFilterChange($event)" (clearFiltersClick)="onClearAllFilters()">

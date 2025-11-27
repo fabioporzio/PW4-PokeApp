@@ -21,7 +21,6 @@ import { HamburgerMenu } from '../hamburger-menu/hamburger-menu';
   imports: [CommonModule, NavBar, SearchBar, Footer, HamburgerMenu, RouterLink],
   templateUrl: './types.html',
   styleUrl: './types.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Types implements OnInit {
   private route = inject(ActivatedRoute);

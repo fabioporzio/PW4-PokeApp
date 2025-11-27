@@ -1,59 +1,93 @@
-# PW4Pokedex
+# PW4-PokeApp 📱⚡️
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.1.
+Benvenuto in **PW4-PokeApp**, un'applicazione Pokédex moderna e interattiva sviluppata con **Angular**. Questa app permette di esplorare il mondo dei Pokémon, visualizzare statistiche dettagliate, evoluzioni, mosse e molto altro, sfruttando la potente [PokéAPI](https://pokeapi.co/).
 
-## Development server
+## 🚀 Caratteristiche Principali
 
-To start a local development server, run:
+*   **Home Page**: Una dashboard introduttiva con statistiche e panoramiche.
+*   **Pokédex Completo**: Sfoglia l'elenco di tutti i Pokémon con caricamento infinito (Infinite Scroll).
+*   **Dettagli Pokémon**:
+    *   Visualizza sprite (normale e shiny) e cry del Pokémon.
+    *   Statistiche base (HP, Attacco, Difesa, ecc.) visualizzate graficamente.
+    *   Informazioni su Tipo, Peso, Altezza e Abilità.
+    *   **Catena Evolutiva**: Visualizza le evoluzioni e le condizioni necessarie.
+    *   **Mosse**: Elenco delle mosse apprendibili per livello, macchina tecnica (TM) o uovo.
+    *   **Relazioni Danni**: Analisi delle debolezze e resistenze in base ai tipi.
+*   **Ricerca e Filtri**: Cerca Pokémon per nome o filtra per tipo/abilità.
+*   **Statistiche**: Grafici e dati sulla distribuzione dei tipi, forme e colori.
+*   **Interfaccia Responsiva**: Design moderno e "glassmorphism" ottimizzato per vari dispositivi.
 
-```bash
-ng serve
+## 🛠 Tech Stack
+
+Il progetto è costruito utilizzando le seguenti tecnologie:
+
+*   **Framework**: [Angular](https://angular.io/) (v19+)
+*   **Linguaggio**: TypeScript
+*   **UI Components**: [PrimeNG](https://primeng.org/) & PrimeIcons
+*   **Styling**: CSS3 (con variabili CSS e Flexbox/Grid), Glassmorphism design
+*   **Grafici**: [Chart.js](https://www.chartjs.org/)
+*   **API**: [PokéAPI](https://pokeapi.co/) (RESTful API)
+*   **Utilities**: RxJS, ngx-infinite-scroll
+
+## 📦 Installazione
+
+Per eseguire il progetto in locale, segui questi passaggi:
+
+1.  **Clona il repository**:
+    ```bash
+    git clone https://github.com/tuo-username/PW4-PokeApp.git
+    cd PW4-PokeApp
+    ```
+
+2.  **Installa le dipendenze**:
+    ```bash
+    npm install
+    ```
+
+3.  **Avvia il server di sviluppo**:
+    ```bash
+    ng serve
+    ```
+
+4.  **Apri il browser**:
+    Naviga su `http://localhost:4200/`. L'applicazione si ricaricherà automaticamente se modifichi i file sorgente.
+
+## 📜 Script Disponibili
+
+*   `npm start`: Avvia il server di sviluppo (`ng serve`).
+*   `npm run build`: Compila il progetto per la produzione (`ng build`).
+*   `npm run watch`: Compila il progetto in modalità watch.
+*   `npm test`: Esegue i test unitari con Karma (`ng test`).
+
+## 📂 Struttura del Progetto
+
+```
+src/
+├── app/
+│   ├── dashboard/       # Dashboard principale
+│   ├── pokedex/         # Lista dei Pokémon
+│   ├── pokemon-details/ # Pagina di dettaglio del singolo Pokémon
+│   ├── services/        # Servizi per chiamate API (PokemonService)
+│   ├── models/          # Interfacce e modelli TypeScript
+│   └── ...              # Altri componenti (navbar, footer, ecc.)
+├── assets/              # Immagini e risorse statiche
+└── styles.css           # Stili globali
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## 🤝 Contribuire
 
-## Code scaffolding
+I contributi sono benvenuti! Sentiti libero di aprire una issue o una pull request per suggerire miglioramenti o segnalare bug.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+1.  Forka il progetto
+2.  Crea il tuo feature branch (`git checkout -b feature/NuovaFeature`)
+3.  Commetta i tuoi cambiamenti (`git commit -m 'Aggiunta nuova feature'`)
+4.  Pusha sul branch (`git push origin feature/NuovaFeature`)
+5.  Apri una Pull Request
 
-```bash
-ng generate component component-name
-```
+## 📄 Licenza
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Questo progetto è distribuito sotto la licenza MIT.
 
-```bash
-ng generate --help
-```
+---
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+*Realizzato con ❤️ da Francesco Culiersi*

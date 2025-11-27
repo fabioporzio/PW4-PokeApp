@@ -16,12 +16,6 @@
     transition: transform 0.3s ease, opacity 0.3s ease;
   }
 
-  .hamburger-wrapper.hidden-hamburger {
-    transform: translateY(-50px);
-    opacity: 0;
-    pointer-events: none;
-  }
-
   .hamburger-btn {
     width: 28px;
     height: 24px;
@@ -152,10 +146,11 @@
     cursor: pointer;
     transition: transform 0.3s ease, opacity 0.3s ease;
   }
+}
 
-  .poke-icon.hidden-icon {
-    transform: translateY(-50px);
-    opacity: 0;
-    pointer-events: none;
-  }
+:host(.scrolled-down) .hamburger-wrapper,
+:host(.scrolled-down) .poke-icon {
+  transform: translateY(-200%) !important;
+  opacity: 0;
+  pointer-events: none;
 }
