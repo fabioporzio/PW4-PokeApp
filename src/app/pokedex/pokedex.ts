@@ -509,13 +509,38 @@ export class Pokedex implements OnInit, OnDestroy {
   }
 
   showScrollTop: boolean = false;
+  isScrollingDown: boolean = false;
+  private lastScrollPosition: number = 0;
+  private scrollTimeout: any;
 
   @HostListener('window:scroll')
   onScroll() {
-    this.showScrollTop = window.scrollY > 300;
+    const currentScroll = window.scrollY;
+    
+    // Determina la direzione dello scroll
+    if (currentScroll > this.lastScrollPosition && currentScroll > 50) {
+      // Scrolling down
+      this.isScrollingDown = true;
+    } else {
+      // Scrolling up
+      this.isScrollingDown = false;
+    }
+    
+    // Mostra/nascondi pulsante scroll top
+    this.showScrollTop = currentScroll > 300;
+    
+    this.lastScrollPosition = currentScroll;
+
+    // Reset dopo che lo scroll si ferma
+    clearTimeout(this.scrollTimeout);
+    this.scrollTimeout = setTimeout(() => {
+        // Opzionale: se vuoi che ricompaia quando si ferma del tutto
+        // this.isScrollingDown = false; 
+    }, 150);
   }
 
   scrollToTop() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    this.isScrollingDown = false; // Assicura che la UI ricompaia
   }
 }

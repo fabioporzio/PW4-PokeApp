@@ -13,6 +13,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  .hamburger-wrapper.hidden-hamburger {
+    transform: translateY(-50px);
+    opacity: 0;
+    pointer-events: none;
   }
 
   .hamburger-btn {
@@ -136,11 +143,19 @@
   .poke-icon {
     position: fixed;
     top: 2rem;
-    left: 50%;
-    transform: translateX(-50%);
+    right: 2rem;
+    left: auto;
+    transform: none;
     width: 110px;
     height: auto;
     z-index: 3000;
     cursor: pointer;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  .poke-icon.hidden-icon {
+    transform: translateY(-50px);
+    opacity: 0;
+    pointer-events: none;
   }
 }

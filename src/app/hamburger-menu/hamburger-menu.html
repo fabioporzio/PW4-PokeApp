@@ -1,4 +1,4 @@
-<div class="hamburger-wrapper">
+<div class="hamburger-wrapper" [class.hidden-hamburger]="isHeaderHidden">
   <button
     type="button"
     class="hamburger-btn"
@@ -57,5 +57,6 @@
     src="materials/poke-icon.svg"
     alt="Logo Pokémon"
     class="poke-icon"
+    [class.hidden-icon]="isHeaderHidden"
   />
 </a>

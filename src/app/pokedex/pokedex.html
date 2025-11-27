@@ -7,18 +7,21 @@
 
 
 <div class="global-container">
-    <header>
-        <app-hamburger-menu class="only-mobile"></app-hamburger-menu>
+    <header [class.hidden-header]="isScrollingDown">
+        <app-hamburger-menu class="only-mobile" [isHeaderHidden]="isScrollingDown"></app-hamburger-menu>
         <app-nav-bar class="only-desktop"></app-nav-bar>
         <h1 class="title">Pokedex</h1>
     </header>
     <main>
         <div class="infinite-scroll" infiniteScroll [infiniteScrollDistance]="1" [infiniteScrollThrottle]="200"
             [infiniteScrollDisabled]="isLoading || isLoadingMore || !hasMorePokemon" (scrolled)="loadMorePokemonCards()" [scrollWindow]="true">
-            <app-search-bar class="search-bar" [search]="searchedValue" (searchChange)="onSearchChange($event)"
-                [allTypes]="allTypes" (typeFilterChange)="onTypeFilterChange($event)"
-                (abilityFilterChange)="onAbilityFilterChange($event)" (clearFiltersClick)="onClearAllFilters()">
-            </app-search-bar>
+            
+            <div class="search-bar-container" [class.hidden-search]="isScrollingDown">
+                <app-search-bar class="search-bar" [search]="searchedValue" (searchChange)="onSearchChange($event)"
+                    [allTypes]="allTypes" (typeFilterChange)="onTypeFilterChange($event)"
+                    (abilityFilterChange)="onAbilityFilterChange($event)" (clearFiltersClick)="onClearAllFilters()">
+                </app-search-bar>
+            </div>
 
             @if (isLoading) {
             <div class="loading-spinner">
