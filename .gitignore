@@ -40,3 +40,22 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Lighthouse reports
+lighthouse-report*.html
+lighthouse-report*.json
+
+# Screenshots and temporary assets
+assets/Screenshot*.png
+assets/Screenshot*.jpg
+
+# Server test files
+server-spa.js
+
+# Temporary documentation
+OPTIMIZATIONS.md
+
+# Test files
+*.spec.ts
+karma.conf.js
+tsconfig.spec.json
