@@ -384,11 +384,10 @@
 }
 
 .variant-types .types-device {
-  width: 280px;
-  height: 240px;
-  position: relative;
+  width: 230%;
+  height: 230%;
   object-fit: contain;
-  z-index: 1;
+  left: 2rem;
 }
 
 .dashboard-h1{
