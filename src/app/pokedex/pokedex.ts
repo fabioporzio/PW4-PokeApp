@@ -43,6 +43,8 @@ export class Pokedex implements OnInit, OnDestroy {
   limit = 40;
   initialOffset = 0;
   initialLimit = 40;
+  maxPokemonCount: number = 1025; // Limite massimo di pokemon disponibili
+  hasMorePokemon: boolean = true;
 
   displayedPokemonCards: PokemonCard[] = [];
   loadedPokemonCards: PokemonCard[] = [];
@@ -57,6 +59,14 @@ export class Pokedex implements OnInit, OnDestroy {
 
   async ngOnInit() {
     await this.loadAllTypes();
+    // Carica il numero totale di pokemon disponibili
+    try {
+      this.maxPokemonCount = await this.pokemonService.getPokemonCount();
+    } catch (error) {
+      console.warn('Could not fetch pokemon count, using default:', error);
+      this.maxPokemonCount = 1025;
+    }
+    
     this.queryParamsSubscription = this.route.queryParams.subscribe(params => {
       const searchTerm = (params["search"] ?? "").toString();
       const typesParam = (params["types"] ?? "").toString();
@@ -128,10 +138,12 @@ export class Pokedex implements OnInit, OnDestroy {
 
   async displayInitialPokemons() {
     this.isLoading = true;
+    this.offset = this.initialOffset;
+    this.hasMorePokemon = true;
     this.loadedPokemonCards = await this.pokemonService.getPokemonCards(this.initialOffset, this.initialLimit);
     this.loadedPokemonCards = this.loadedPokemonCards.sort((a, b) => a.id - b.id);
     this.loadedPokemonCards = [...this.loadedPokemonCards];
-    this.offset = this.initialOffset;
+    this.offset = this.initialOffset + this.initialLimit;
     this.displayedPokemonCards = this.loadedPokemonCards;
     this.isLoading = false;
   }
@@ -161,27 +173,86 @@ export class Pokedex implements OnInit, OnDestroy {
   }
 
   async loadMorePokemonCards() {
-    if (this.isSearching || this.isFiltering) {
+    console.log('loadMorePokemonCards called', {
+      isSearching: this.isSearching,
+      isFiltering: this.isFiltering,
+      hasMorePokemon: this.hasMorePokemon,
+      isLoading: this.isLoading,
+      offset: this.offset,
+      maxPokemonCount: this.maxPokemonCount,
+      currentCount: this.displayedPokemonCards.length
+    });
+
+    // Non caricare se si sta cercando/filtrando o se non ci sono più pokemon
+    if (this.isSearching || this.isFiltering || !this.hasMorePokemon || this.isLoading) {
+      console.log('loadMorePokemonCards: early return', {
+        isSearching: this.isSearching,
+        isFiltering: this.isFiltering,
+        hasMorePokemon: this.hasMorePokemon,
+        isLoading: this.isLoading
+      });
       return;
     }
-    this.offset += 40;
 
-    if (this.offset < 1000) {
+    // Verifica se ci sono ancora pokemon da caricare
+    if (this.offset >= this.maxPokemonCount) {
+      console.log('loadMorePokemonCards: reached max pokemon count');
+      this.hasMorePokemon = false;
+      return;
+    }
+
+    this.isLoading = true;
+    
+    try {
+      // Calcola quanti pokemon caricare (non superare il limite massimo)
+      const remainingPokemon = this.maxPokemonCount - this.offset;
+      const currentLimit = Math.min(this.limit, remainingPokemon);
+
+      console.log('loadMorePokemonCards: loading', {
+        offset: this.offset,
+        currentLimit: currentLimit,
+        remainingPokemon: remainingPokemon
+      });
+
       let newPokemonCards: PokemonCard[] = [];
-      newPokemonCards = await this.pokemonService.getPokemonCards(this.offset, this.limit);
+      newPokemonCards = await this.pokemonService.getPokemonCards(this.offset, currentLimit);
+      
+      console.log('loadMorePokemonCards: loaded', {
+        newPokemonCount: newPokemonCards.length,
+        totalAfter: this.displayedPokemonCards.length + newPokemonCards.length
+      });
+      
+      // Se non ci sono nuovi pokemon, ferma il caricamento
+      if (newPokemonCards.length === 0) {
+        console.log('loadMorePokemonCards: no new pokemon, stopping');
+        this.hasMorePokemon = false;
+        this.isLoading = false;
+        return;
+      }
+
       newPokemonCards = newPokemonCards.sort((a, b) => a.id - b.id);
       this.loadedPokemonCards = [...this.loadedPokemonCards, ...newPokemonCards];
       this.displayedPokemonCards = [...this.displayedPokemonCards, ...newPokemonCards];
+      
+      // Aggiorna l'offset per il prossimo caricamento
+      this.offset += currentLimit;
+      
+      console.log('loadMorePokemonCards: updated', {
+        newOffset: this.offset,
+        totalDisplayed: this.displayedPokemonCards.length
+      });
+      
+      // Verifica se ci sono ancora pokemon da caricare
+      if (this.offset >= this.maxPokemonCount || newPokemonCards.length < currentLimit) {
+        this.hasMorePokemon = false;
+        console.log('loadMorePokemonCards: no more pokemon available');
+      }
+    } catch (error) {
+      console.error('Error loading more pokemon cards:', error);
+      this.hasMorePokemon = false;
+    } finally {
+      this.isLoading = false;
     }
-    else {
-      let newPokemonCards: PokemonCard[] = [];
-      newPokemonCards = await this.pokemonService.getPokemonCards(1000, 25);
-      newPokemonCards = newPokemonCards.sort((a, b) => a.id - b.id);
-      this.loadedPokemonCards = [...this.loadedPokemonCards, ...newPokemonCards];
-      this.displayedPokemonCards = [...this.displayedPokemonCards, ...newPokemonCards];
-      this.isSearching = true;
-    }
-
   }
 
   onSearchChange(searchedValue: string) {
