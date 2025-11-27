@@ -47,11 +47,15 @@ a {
     height: 704px;
     left: 116px;
     top: 34px;
-
+    object-fit: contain;
 }
 
 .element-frame1 {
     position: relative;
+}
+
+.element-frame1 img {
+    object-fit: contain;
 }
 
 #fire1 {
@@ -60,6 +64,7 @@ a {
     height: 767.603px;
     top: -208px;
     left: 134px;
+    object-fit: contain;
 }
 
 #fire2 {
@@ -69,6 +74,7 @@ a {
     flex-shrink: 0;
     top: -118px;
     left: -137px;
+    object-fit: contain;
 }
 
 #electric1 {
@@ -79,6 +85,7 @@ a {
     left: 172px;
     rotate: deg(-90°);
     transform: rotate(20.834deg);
+    object-fit: contain;
 }
 
 #electric2 {
@@ -89,12 +96,16 @@ a {
     top: -30px;
     left: -265px;
     transform: rotate(37deg);
+    object-fit: contain;
 }
 
 #water1 {
     position: absolute;
     left: 229px;
     top: -333px;
+    width: 800px;
+    height: 800px;
+    object-fit: contain;
     /* filter: blur(3.5px); */
 }
 
@@ -104,6 +115,7 @@ a {
     top: 313px;
     width: 428.633px;
     height: 339.768px;
+    object-fit: contain;
     /* filter: blur(3.5px); */
 }
 
@@ -115,6 +127,7 @@ a {
     width: 500px;
     height: 500px;
     transform: rotate(45deg);
+    object-fit: contain;
 }
 
 #psychic2 {
@@ -122,12 +135,18 @@ a {
     flex-shrink: 0;
     left: -144px;
     top: 214px;
+    width: 500px;
+    height: 500px;
+    object-fit: contain;
 }
 
 #grass1 {
     position: absolute;
     left: 415px;
     top: -208px;
+    width: 500px;
+    height: 500px;
+    object-fit: contain;
 }
 
 #grass2 {
@@ -136,6 +155,7 @@ a {
     top: 380px;
     width: 288.633px;
     height: 247.768px;
+    object-fit: contain;
 }
 
 #grass3 {
@@ -144,13 +164,17 @@ a {
     top: -171px;
     width: 330.633px;
     height: 279.768px;
+    object-fit: contain;
 }
 
 #poison1 {
-        position: absolute;
+    position: absolute;
     top: -260px;
     left: 621px;
     transform: rotate(21deg);
+    width: 500px;
+    height: 500px;
+    object-fit: contain;
 }
 
 #poison2 {
@@ -158,12 +182,18 @@ a {
     /* transform: rotate(390deg); */
     left: -256px;
     top: 138px;
+    width: 500px;
+    height: 500px;
+    object-fit: contain;
 }
 
 #normal1 {
     position: absolute;
     top: -293px;
     left: 264px;
+    width: 500px;
+    height: 500px;
+    object-fit: contain;
 }
 
 #normal2 {
@@ -171,15 +201,24 @@ a {
     transform: rotate(390deg);
     left: 69px;
     top: 81px;
+    width: 500px;
+    height: 500px;
+    object-fit: contain;
 }
 #fighting1{
-        position: absolute;
+    position: absolute;
     left: 503px;
     top: -227px;
+    width: 500px;
+    height: 500px;
+    object-fit: contain;
 }
 #fighting2{
-        position: absolute;
+    position: absolute;
     top: -152px;
+    width: 500px;
+    height: 500px;
+    object-fit: contain;
 }
 #dragon1 {
     position: absolute;
@@ -188,6 +227,7 @@ a {
     left: 244px;
     width: 995.375px;
     height: 896.555px;
+    object-fit: contain;
 }
 
 #dragon2 {
@@ -197,34 +237,50 @@ a {
     transform: rotate(199.467deg);
     left: -581px;
     top: 98px;
+    object-fit: contain;
 }
 
 #rock1 {
-        position: absolute;
+    position: absolute;
     top: -277px;
+    width: 500px;
+    height: 500px;
+    object-fit: contain;
 }
 
 #rock2 {
-        position: absolute;
+    position: absolute;
     top: -62px;
+    width: 500px;
+    height: 500px;
+    object-fit: contain;
 }
 
 #ice1 {
     position: absolute;
     top: -236px;
     left: 463px;
+    width: 500px;
+    height: 500px;
+    object-fit: contain;
 }
 
 #ice2 {
     position: absolute;
     top: 104px;
     left: -155px;
+    width: 500px;
+    height: 500px;
+    object-fit: contain;
 }
 
 #ghost1 {
     position: absolute;
     top: -457px;
     left: -372px;
+    width: 800px;
+    height: 800px;
+    object-fit: contain;
 }
 
 #ghost2 {
@@ -233,6 +289,9 @@ a {
     z-index: -10;
     left: -240px;
     top: 145px;
+    width: 600px;
+    height: 600px;
+    object-fit: contain;
 }
 
 #steel1 {
@@ -240,7 +299,8 @@ a {
     width: 269.994px;
     height: 389.602px;
     top: -173px;
-        left: 638px;
+    left: 638px;
+    object-fit: contain;
 }
 
 #steel2 {
@@ -249,6 +309,7 @@ a {
     position: absolute;
     top: 163px;
     left: -65px;
+    object-fit: contain;
 }
 
 #flying1 {
@@ -258,6 +319,7 @@ a {
     transform: rotate(-36.061deg);
     top: -412px;
     left: 528px;
+    object-fit: contain;
 }
 
 #flying2 {
@@ -265,6 +327,7 @@ a {
     width: 754.124px;
     height: 619.796px;
     left: -119px;
+    object-fit: contain;
 }
 
 #fairy1 {
@@ -273,6 +336,7 @@ a {
     height: 550px;
     top: -365px;
     left: 564px;
+    object-fit: contain;
 }
 
 #fairy2 {
@@ -280,6 +344,9 @@ a {
     left: -261px;
     transform: rotate(33deg);
     top: 130px;
+    width: 528px;
+    height: 550px;
+    object-fit: contain;
 }
 
 #dark1 {
@@ -288,6 +355,7 @@ a {
     height: 438px;
     top: -201px;
     left: 660px;
+    object-fit: contain;
 }
 
 #dark2 {
@@ -296,6 +364,7 @@ a {
     height: 520px;
     top: 214px;
     left: -183px;
+    object-fit: contain;
 }
 
 
@@ -303,12 +372,18 @@ a {
     position: absolute;
     top: -254px;
     left: 648px;
+    width: 500px;
+    height: 500px;
+    object-fit: contain;
 }
 
 #bug2 {
     position: absolute;
     left: -229px;
     top: 147px;
+    width: 500px;
+    height: 500px;
+    object-fit: contain;
 }
 
 #ground1 {
@@ -316,12 +391,17 @@ a {
     top: -377px;
     left: 269px;
     width: 715px;
+    height: 800px;
+    object-fit: contain;
 }
 
 #ground2 {
     position: absolute;
     top: 266px;
     left: -533px;
+    width: 800px;
+    height: 800px;
+    object-fit: contain;
 }
 
 .layer-back {
@@ -369,7 +449,7 @@ a {
     /* top: 0px; */
     left: 224px;
     z-index: 1000;
-
+    object-fit: contain;
 }
 
 .ball {
@@ -379,7 +459,7 @@ a {
     top: 26px;
     left: 178px;
     z-index: 100;
-
+    object-fit: contain;
 }
 
 .container-pokemon-details {
@@ -807,6 +887,7 @@ a {
     flex-shrink: 0;
     margin-left: -8px;
     transition: transform 0.3s ease, filter 0.3s ease;
+    object-fit: contain;
 }
 
 .type-bug2 {
