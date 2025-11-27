@@ -46,6 +46,7 @@
   line-height: normal !important;
 }
 
+
 :host(app-div-glass.variant-types) .glass-card {
   width: 760px;
   height: 490px;
@@ -63,6 +64,7 @@
   border-top-right-radius: 0px;
   border-bottom-right-radius: 0px;
 }
+
 :host(app-div-glass.variant-searchbar) .glass-card {
   border-radius: 24px;
   display: flex;
@@ -189,7 +191,7 @@
   border-radius: 24px;
   cursor: default;
   overflow: hidden;
-  
+
 }
 
 :host(app-div-glass.variant-scroll-top) .glass-card {
