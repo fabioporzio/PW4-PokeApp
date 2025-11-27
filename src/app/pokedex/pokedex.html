@@ -44,12 +44,12 @@
                     queryParamsHandling="merge">
                     <app-div-glass class="variant-pokemon-card">
                         <div class="pokemon-sprite type-{{pokemon.types[0].name}}">
-                            <img src="https://images.weserv.nl/?url={{pokemon.spriteUrl}}&output=webp&w=148&h=148&q=65"
+                            <img src="https://images.weserv.nl/?url={{pokemon.spriteUrl}}&output=webp&w=148&h=148&q=70&il"
                                 alt="{{ capitalizeFirstLetter(pokemon.name) }}'s sprite."
-                                [attr.loading]="$index < 8 ? 'eager' : 'lazy'"
-                                [attr.fetchpriority]="$index < 4 ? 'high' : 'auto'"
                                 width="148"
                                 height="148"
+                                [attr.loading]="$index < 8 ? 'eager' : 'lazy'"
+                                [attr.fetchpriority]="$index < 4 ? 'high' : 'auto'"
                                 decoding="async">
                         </div>
 

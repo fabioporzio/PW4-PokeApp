@@ -40,11 +40,12 @@
 
     .charizard-hero {
       width: 100%;
+      height: 827px;
       position: absolute;
       object-fit: cover;
-      aspect-ratio: 1048/827;
       top: 0;
       left: -144px;
+      content-visibility: auto;
     }
 
     /* Prevent layout shift */
@@ -54,18 +55,23 @@
     }
   </style>
 
-  <!-- High priority: LCP image -->
-  <link rel="preload" as="image" href="/materials/home/charizard.webp" fetchpriority="high">
+  <!-- CRITICAL: LCP image - load immediately -->
+  <link rel="preload" as="image" href="/materials/home/charizard.webp" fetchpriority="high" imagesrcset="/materials/home/charizard.webp 1048w" imagesizes="70vw">
   
-  <!-- High priority: Critical font -->
-  <link rel="preload" href="/materials/fonts/Montserrat-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
+  <!-- High priority: Critical font - immediate load -->
+  <link rel="preload" href="/materials/fonts/Montserrat-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin="anonymous">
   
-  <!-- Medium priority: Styles -->
-  <link rel="stylesheet" href="/src/styles.css">
+  <!-- Critical CSS inline above, external CSS can be deferred -->
+  <link rel="stylesheet" href="/src/styles.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="/src/styles.css"></noscript>
   
-  <!-- Low priority: Secondary resources -->
-  <link rel="preload" as="image" href="/materials/pokedex/top-pokedex-background.webp" fetchpriority="low">
-  <link rel="preload" href="/materials/fonts/Inter-VariableFont_opsz,wght.ttf" as="font" type="font/ttf" crossorigin>
+  <!-- Preload hero image immediately -->
+  <script>
+    const img = new Image();
+    img.src = '/materials/home/charizard.webp';
+    img.decoding = 'sync';
+    img.fetchPriority = 'high';
+  </script>
 
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">

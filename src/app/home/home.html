@@ -4,19 +4,19 @@
   <!-- Background + main shapes -->
   <div class="left-hero">
 
-  <!-- Images -->
-  <img class="charizard-hero" src="/materials/home/charizard.webp" alt="Charizard Hero Image"/>
+  <!-- Images with explicit dimensions to prevent CLS -->
+  <img class="charizard-hero" src="/materials/home/charizard.webp" alt="Charizard Hero Image" width="1048" height="827" loading="eager" fetchpriority="high" decoding="sync"/>
   <div class="ellipse-30"></div>
   <div class="pokeball">
-    <img class="group" src="/materials/home/pokeball.svg" alt="Decorative pokeball"/>
+    <img class="group" src="/materials/home/pokeball.svg" alt="Decorative pokeball" width="185" height="185" loading="lazy"/>
   </div>
-  <img class="ash-hero" src="/materials/home/ash.webp" alt="Ash Ketchum trainer"/>
+  <img class="ash-hero" src="/materials/home/ash.webp" alt="Ash Ketchum trainer" width="400" height="600" loading="lazy"/>
   </div>
   <div class="right-hero">
     <h1 class="text-hero">Catch <br> Them All<span class="red-mark">!</span></h1>
     <p>Discover everything about Pokémon creatures <br> — explore stats, evolutions, abilities of every Pokémon, <br>and
       dive into the adventure of their world.</p>
-    <img src="/materials/arrow-fancy.svg" alt="Scroll down indicator">
+    <img src="/materials/arrow-fancy.svg" alt="Scroll down indicator" width="24" height="24" loading="lazy">
   </div>
 </section>
 <section class="home-content">
@@ -30,18 +30,18 @@
     </div>
     <div class="pokedex-image-container">
       <div class="rectangle-div"></div>
-      <img src="/materials/home/pokedex-icon.webp" alt="Pokedex" class="pokedex-device">
+      <img src="/materials/home/pokedex-icon.webp" alt="Pokedex" class="pokedex-device" width="300" height="300" loading="lazy">
     </div>
   </app-div-glass>
   <div class="pokemon-section">
     <div class="image-mew">
-      <img src="/materials/home/mewto.png" alt="Mewtwo legendary pokemon">
+      <img src="/materials/home/mewto.png" alt="Mewtwo legendary pokemon" width="400" height="500" loading="lazy">
     </div>
     <div class="pokemon-image">
-      <img class="pika-image" src="/materials/home/pikaciu.png" alt="Pikachu electric pokemon">
+      <img class="pika-image" src="/materials/home/pikaciu.png" alt="Pikachu electric pokemon" width="350" height="350" loading="lazy">
       <app-div-glass class="variant-types">
         <div class="types-image-container">
-          <img src="/materials/home/types-icon.png" alt="Types" class="types-device">
+          <img src="/materials/home/types-icon.png" alt="Types" class="types-device" width="300" height="300" loading="lazy">
         </div>
         <div class="types-content">
           <h1>Types</h1>
@@ -55,7 +55,7 @@
   </div>
   <div class="dashboard-section">
     <div class="poke-image2">
-      <img class="gengar-image" src="/materials/home/gengar.png" alt="Gengar ghost pokemon">
+      <img class="gengar-image" src="/materials/home/gengar.png" alt="Gengar ghost pokemon" width="400" height="400" loading="lazy">
     </div>
     <app-div-glass class="variant-dashboard">
       <h1>Dashboard</h1>

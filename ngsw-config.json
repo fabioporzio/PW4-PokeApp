@@ -48,6 +48,20 @@
       }
     },
     {
+      "name": "materials-critical",
+      "installMode": "prefetch",
+      "updateMode": "prefetch",
+      "resources": {
+        "files": [
+          "/materials/home/charizard.webp",
+          "/materials/fonts/Montserrat-VariableFont_wght.ttf"
+        ]
+      },
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      }
+    },
+    {
       "name": "materials",
       "installMode": "lazy",
       "updateMode": "lazy",
@@ -85,9 +99,9 @@
         "https://pokeapi.co/api/v2/**"
       ],
       "cacheConfig": {
-        "maxSize": 200,
-        "maxAge": "30d",
-        "timeout": "5s",
+        "maxSize": 500,
+        "maxAge": "7d",
+        "timeout": "3s",
         "strategy": "performance"
       }
     },
