@@ -60,7 +60,7 @@ export class Pokedex implements OnInit, OnDestroy {
       const typesParam = (params["types"] ?? "").toString();
       const abilityParam = (params["ability"] ?? "").toString();
       const selectedTypes = typesParam ? typesParam.split(',').map((t: string) => t.trim()).filter(Boolean) : [];
-      const selectedAbilities = abilityParam ? abilityParam.split(',').map((a: string) => a.trim()).filter(Boolean): [];
+      const selectedAbilities = abilityParam ? abilityParam.split(',').map((a: string) => a.trim()).filter(Boolean) : [];
       this.filterStateService.restoreStateFromParams(
         searchTerm,
         selectedTypes,
@@ -84,6 +84,8 @@ export class Pokedex implements OnInit, OnDestroy {
     this.filterStateSubscription?.unsubscribe();
     this.queryParamsSubscription?.unsubscribe();
   }
+
+
 
   async loadAllTypes() {
     this.allTypes = await this.pokemonService.getTypes();
@@ -160,13 +162,24 @@ export class Pokedex implements OnInit, OnDestroy {
     if (this.isSearching || this.isFiltering) {
       return;
     }
-
     this.offset += 40;
-    let newPokemonCards: PokemonCard[] = [];
-    newPokemonCards = await this.pokemonService.getPokemonCards(this.offset, this.limit);
-    newPokemonCards = newPokemonCards.sort((a, b) => a.id - b.id);
-    this.loadedPokemonCards = [...this.loadedPokemonCards, ...newPokemonCards];
-    this.displayedPokemonCards = [...this.displayedPokemonCards, ...newPokemonCards];
+
+    if (this.offset < 1000) {
+      let newPokemonCards: PokemonCard[] = [];
+      newPokemonCards = await this.pokemonService.getPokemonCards(this.offset, this.limit);
+      newPokemonCards = newPokemonCards.sort((a, b) => a.id - b.id);
+      this.loadedPokemonCards = [...this.loadedPokemonCards, ...newPokemonCards];
+      this.displayedPokemonCards = [...this.displayedPokemonCards, ...newPokemonCards];
+    }
+    else {
+      let newPokemonCards: PokemonCard[] = [];
+      newPokemonCards = await this.pokemonService.getPokemonCards(1000, 25);
+      newPokemonCards = newPokemonCards.sort((a, b) => a.id - b.id);
+      this.loadedPokemonCards = [...this.loadedPokemonCards, ...newPokemonCards];
+      this.displayedPokemonCards = [...this.displayedPokemonCards, ...newPokemonCards];
+      this.isSearching = true;
+    }
+
   }
 
   onSearchChange(searchedValue: string) {

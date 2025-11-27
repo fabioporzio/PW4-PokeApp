@@ -1,13 +1,13 @@
 <section class="types-filter-wrapper">
   <app-div-glass class="variant-searchbar">
     <div class="filter-bar">
-      <img src="/materials/icons/search-icon.svg" class="filter-icon" alt="Search" />
+      <img src="/materials/icons/search-icon.svg" class="filter-icon" alt="Search" width="20px" height="20px"/>
       <input type="text" name="Pokémon" id="app-search-bar" [(ngModel)]="searchTerm" (ngModelChange)="onSearchChange()"
         [placeholder]="placeholder || 'Search Pokemon by name or number...'">
 
 
       @if (!disableFilters) {
-      <img src="/materials/icons/filter-icon.svg" class="filter-icon filter-toggle-btn" [class.active]="isFilterOpen"
+      <img src="/materials/icons/filter-icon.svg" class="filter-icon filter-toggle-btn" [class.active]="isFilterOpen" width="20px" height="20px"
         (click)="toggleFilterPanel(); $event.stopPropagation()" alt="Type Filters" title="Filter by Type" />
       }
     </div>

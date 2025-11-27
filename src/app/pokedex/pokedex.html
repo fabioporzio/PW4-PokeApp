@@ -13,7 +13,7 @@
         <h1 class="title">Pokedex</h1>
     </header>
     <main>
-        <div class="infinite-scroll" infiniteScroll [infiniteScrollDistance]="0.5" [infiniteScrollThrottle]="300"
+        <div class="infinite-scroll" infiniteScroll [infiniteScrollDistance]="1" [infiniteScrollThrottle]="200"
             (scrolled)="loadMorePokemonCards()">
             <app-search-bar class="search-bar" [search]="searchedValue" (searchChange)="onSearchChange($event)"
                 [allTypes]="allTypes" (typeFilterChange)="onTypeFilterChange($event)"
@@ -32,7 +32,7 @@
                     queryParamsHandling="merge">
                     <app-div-glass class="variant-pokemon-card">
                         <div class="pokemon-sprite type-{{pokemon.types[0].name}}">
-                            <img src="{{ pokemon.spriteUrl }}"
+                            <img src="https://images.weserv.nl/?url={{pokemon.spriteUrl}}&output=webp&w=148&h=148"
                                 alt="{{ capitalizeFirstLetter(pokemon.name) }}'s sprite.">
                         </div>
 

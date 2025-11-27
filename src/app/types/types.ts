@@ -74,8 +74,4 @@ export class Types implements OnInit {
 
     this.hasResults = visibleCount > 0;
   }
-
-  goToPokedex() {
-    
-  }
 }

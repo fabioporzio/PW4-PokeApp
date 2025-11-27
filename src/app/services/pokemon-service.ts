@@ -8,6 +8,7 @@ import { firstValueFrom, Observable } from 'rxjs';
 import { EvolutionChain, EvolutionChainElement, EvolutionDetails } from '../models/evolution-chain';
 import { Move } from '../models/move';
 import { DamageRelations } from '../models/damage-relations';
+import { JsonPipe } from '@angular/common';
 
 
 @Injectable({
@@ -38,10 +39,10 @@ export class PokemonService {
     }
 
     async getAllPokemonCards(): Promise<PokemonCard[]> {
-        const url = this.baseUrl + "?limit=1328";
+        const url = this.baseUrl + "?limit=1025";
         const response = await fetch(url);
         const data = await response.json();
-
+        
         const pokemonCards: PokemonCard[] = [];
         for (const pokemon of data.results) {
             const res = await fetch(pokemon.url);
@@ -50,7 +51,7 @@ export class PokemonService {
         }
 
         localStorage.setItem("pokemonList", JSON.stringify(pokemonCards))
-
+        console.log(JSON.stringify(pokemonCards));
         return pokemonCards;
     }
 
