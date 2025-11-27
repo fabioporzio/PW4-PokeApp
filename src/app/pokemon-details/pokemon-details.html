@@ -364,7 +364,7 @@
                     <div class="evolution-chain-container">
                         <div class="first-stage">
                             <a class="link" routerLink="/pokemon/{{ evolutionChain.firstStage?.pokemonCard?.name }}">
-                                <app-div-glass class="variant-pokemon-card">
+                                <app-div-glass class="variant-pokemon-card-evo">
                                     <div
                                         class="pokemon-sprite type-{{evolutionChain.firstStage?.pokemonCard?.types?.[0]?.name}}">
                                         <img src="{{ evolutionChain.firstStage?.pokemonCard?.spriteUrl }}"
@@ -401,7 +401,7 @@
 
 
                                 <a class="link" routerLink="/pokemon/{{ secondStage.pokemonCard.name }}">
-                                    <app-div-glass class="variant-pokemon-card">
+                                    <app-div-glass class="variant-pokemon-card-evo">
                                         <div class="pokemon-sprite type-{{secondStage.pokemonCard.types[0].name}}">
                                             <img src="{{ secondStage.pokemonCard.spriteUrl }}"
                                                 alt="{{ capitalizeFirstLetter(secondStage.pokemonCard.name) }}'s sprite.">
@@ -441,7 +441,7 @@
 
 
                                 <a class="link" routerLink="/pokemon/{{ thirdStage.pokemonCard.name }}">
-                                    <app-div-glass class="variant-pokemon-card">
+                                    <app-div-glass class="variant-pokemon-card-evo">
                                         <div class="pokemon-sprite type-{{ thirdStage.pokemonCard.types[0].name }}">
                                             <img src="{{ thirdStage.pokemonCard.spriteUrl }}"
                                                 alt="{{ capitalizeFirstLetter(thirdStage.pokemonCard.name) }}'s sprite.">
