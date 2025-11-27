@@ -11,6 +11,7 @@ import { Type } from '../models/type';
 import { HamburgerMenu } from "../hamburger-menu/hamburger-menu";
 import { FilterStateService, FilterState } from '../services/filter-state-service';
 import { Subscription } from 'rxjs';
+import { Footer } from '../footer/footer';
 
 @Component({
   selector: 'app-pokedex',
@@ -22,7 +23,8 @@ import { Subscription } from 'rxjs';
     InfiniteScrollDirective,
     DivGlass,
     SearchBar,
-    HamburgerMenu
+    HamburgerMenu,
+    Footer
   ],
   templateUrl: './pokedex.html',
   styleUrl: './pokedex.css',

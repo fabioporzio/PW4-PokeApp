@@ -13,6 +13,7 @@ import { TabsModule } from 'primeng/tabs';
 import { ProgressBarModule } from 'primeng/progressbar';
 import { DamageRelations } from '../models/damage-relations';
 import { HamburgerMenu } from '../hamburger-menu/hamburger-menu';
+import { PokemonCard } from '../models/pokemonCard';
 
 
 @Component({
@@ -26,6 +27,19 @@ export class PokemonDetails {
 
   private readonly route = inject(ActivatedRoute);
   private readonly pokemonService = inject(PokemonService)
+  private readonly eeveeFamily = [
+    'eevee',
+    'vaporeon',
+    'jolteon',
+    'flareon',
+    'espeon',
+    'umbreon',
+    'leafeon',
+    'glaceon',
+    'sylveon'
+  ];
+  private readonly eeveeTopRowOrder = ['vaporeon', 'jolteon', 'flareon', 'espeon'];
+  private readonly eeveeBottomRowOrder = ['umbreon', 'leafeon', 'glaceon', 'sylveon'];
   displayedShinyIcon = "";
   pokemon: Partial<Pokemon> = {}
   evolutionChain: Partial<EvolutionChain> = {};
@@ -33,6 +47,9 @@ export class PokemonDetails {
   abilities: Ability[] = [];
   displayedSprite: string = "";
   damageRelations: Partial<DamageRelations> = {}
+  eeveeBaseCard: PokemonCard | null = null;
+  eeveeTopRowCards: PokemonCard[] = [];
+  eeveeBottomRowCards: PokemonCard[] = [];
 
   movesCategories = [
     { name: "Physical" },
@@ -71,6 +88,7 @@ export class PokemonDetails {
       this.displayedSprite = this.pokemon.spriteUrl!;
 
       this.evolutionChain = await this.pokemonService.getEvolutionChain(pokemonName!);
+      this.updateEeveeFamilyCards();
 
       this.moves = await this.pokemonService.getPokemonMoves(pokemonName!);
       this.moves['levelMoves'] = this.moves['levelMoves'].sort((a, b) => a.learnedAt! - b.learnedAt!)
@@ -152,6 +170,55 @@ export class PokemonDetails {
       .trim();
 
     return clean;
+  }
+
+  getMoveLevelLabel(level: number | null | undefined): string {
+    if (level === 0) {
+      return 'Relearn';
+    }
+
+    if (level === 1) {
+      return 'Start';
+    }
+
+    return level !== undefined ? String(level) : '-';
+  }
+
+  isCurrentPokemonInEeveeFamily(): boolean {
+    const name = this.pokemon.name?.toLowerCase();
+    return !!name && this.eeveeFamily.includes(name);
+  }
+
+  private updateEeveeFamilyCards(): void {
+    if (!this.isCurrentPokemonInEeveeFamily()) {
+      this.eeveeBaseCard = null;
+      this.eeveeTopRowCards = [];
+      this.eeveeBottomRowCards = [];
+      return;
+    }
+
+    const cardsByName = new Map<string, PokemonCard>();
+    const registerCard = (card?: PokemonCard) => {
+      if (!card) {
+        return;
+      }
+
+      cardsByName.set(card.name.toLowerCase(), card);
+    };
+
+    registerCard(this.evolutionChain.firstStage?.pokemonCard);
+    this.evolutionChain.secondStages?.forEach(stage => registerCard(stage?.pokemonCard));
+    this.evolutionChain.thirdStages?.forEach(stage => registerCard(stage?.pokemonCard));
+
+    this.eeveeBaseCard = cardsByName.get('eevee') ?? null;
+
+    this.eeveeTopRowCards = this.eeveeTopRowOrder
+      .map(name => cardsByName.get(name))
+      .filter((card): card is PokemonCard => !!card);
+
+    this.eeveeBottomRowCards = this.eeveeBottomRowOrder
+      .map(name => cardsByName.get(name))
+      .filter((card): card is PokemonCard => !!card);
   }
 
 }
