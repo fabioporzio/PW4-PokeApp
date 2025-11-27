@@ -51,6 +51,7 @@ export class Pokedex implements OnInit, OnDestroy {
   isSearching: boolean = false;
   isFiltering: boolean = false;
   isLoading: boolean = false;
+  isLoadingMore: boolean = false;
   searchedValue: string = "";
   allTypes: Type[] = [];
   selectedTypes: string[] = [];
@@ -184,12 +185,13 @@ export class Pokedex implements OnInit, OnDestroy {
     });
 
     // Non caricare se si sta cercando/filtrando o se non ci sono più pokemon
-    if (this.isSearching || this.isFiltering || !this.hasMorePokemon || this.isLoading) {
+    if (this.isSearching || this.isFiltering || !this.hasMorePokemon || this.isLoading || this.isLoadingMore) {
       console.log('loadMorePokemonCards: early return', {
         isSearching: this.isSearching,
         isFiltering: this.isFiltering,
         hasMorePokemon: this.hasMorePokemon,
-        isLoading: this.isLoading
+        isLoading: this.isLoading,
+        isLoadingMore: this.isLoadingMore
       });
       return;
     }
@@ -201,7 +203,7 @@ export class Pokedex implements OnInit, OnDestroy {
       return;
     }
 
-    this.isLoading = true;
+    this.isLoadingMore = true;
     
     try {
       // Calcola quanti pokemon caricare (non superare il limite massimo)
@@ -251,7 +253,7 @@ export class Pokedex implements OnInit, OnDestroy {
       console.error('Error loading more pokemon cards:', error);
       this.hasMorePokemon = false;
     } finally {
-      this.isLoading = false;
+      this.isLoadingMore = false;
     }
   }
 

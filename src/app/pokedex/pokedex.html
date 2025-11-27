@@ -14,7 +14,7 @@
     </header>
     <main>
         <div class="infinite-scroll" infiniteScroll [infiniteScrollDistance]="1" [infiniteScrollThrottle]="200"
-            [infiniteScrollDisabled]="isLoading || !hasMorePokemon" (scrolled)="loadMorePokemonCards()" [scrollWindow]="true">
+            [infiniteScrollDisabled]="isLoading || isLoadingMore || !hasMorePokemon" (scrolled)="loadMorePokemonCards()" [scrollWindow]="true">
             <app-search-bar class="search-bar" [search]="searchedValue" (searchChange)="onSearchChange($event)"
                 [allTypes]="allTypes" (typeFilterChange)="onTypeFilterChange($event)"
                 (abilityFilterChange)="onAbilityFilterChange($event)" (clearFiltersClick)="onClearAllFilters()">
