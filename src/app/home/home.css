@@ -698,11 +698,15 @@
    }
    .variant-pokedex .pokedex-device {
     width: 50%;
-    left: -3.4rem;
-   }   
+    left: 1.6rem;
+   }
+  .variant-pokedex .rectangle-div {
+    left: 2.5rem;
+  }   
 
    .variant-types .types-device{
     width: 160%;
+    position: relative;
     left: -4rem;
    }
 }
@@ -723,7 +727,7 @@
 
   .variant-pokedex .pokedex-device{
     width: 50%;
-    left: -3rem;
+    left: 1rem;
   }
 
   .group {
