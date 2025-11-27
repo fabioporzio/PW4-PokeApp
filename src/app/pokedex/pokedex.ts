@@ -38,9 +38,9 @@ export class Pokedex implements OnInit, OnDestroy {
   private queryParamsSubscription?: Subscription;
 
   offset = 0;
-  limit = 40;
+  limit = 32;
   initialOffset = 0;
-  initialLimit = 40;
+  initialLimit = 32;
 
   displayedPokemonCards: PokemonCard[] = [];
   loadedPokemonCards: PokemonCard[] = [];
@@ -85,6 +85,8 @@ export class Pokedex implements OnInit, OnDestroy {
     this.queryParamsSubscription?.unsubscribe();
   }
 
+
+  
   async loadAllTypes() {
     this.allTypes = await this.pokemonService.getTypes();
     const validTypes = [
@@ -161,7 +163,7 @@ export class Pokedex implements OnInit, OnDestroy {
       return;
     }
 
-    this.offset += 40;
+    this.offset += 32;
     let newPokemonCards: PokemonCard[] = [];
     newPokemonCards = await this.pokemonService.getPokemonCards(this.offset, this.limit);
     newPokemonCards = newPokemonCards.sort((a, b) => a.id - b.id);

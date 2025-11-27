@@ -262,10 +262,6 @@
             </div>
         </div>
     </div>
-
-
-
-
 </div>
 <div class="poke-evo-moves-container">
     <p-tabs value="1">
@@ -438,7 +434,7 @@
                             @for (ability of abilities; track $index) {
                             <tr>
                                 <td>{{$index+1}}</td>
-                                <td>{{ability.name}}</td>
+                                <td>{{capitalizeAndSplitDashedStrings(ability.name)}}</td>
                             </tr>
                             }
                         </tbody>
