@@ -49,7 +49,7 @@
 
 :host(app-div-glass.variant-types) .glass-card {
   width: 760px;
-  height: 490px;
+  height: auto;
   display: flex;
   justify-content: space-between;
   align-items: center;

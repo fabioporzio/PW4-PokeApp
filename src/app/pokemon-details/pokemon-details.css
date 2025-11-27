@@ -500,6 +500,26 @@ a {
     }
 }
 
+@keyframes pokemonAppearMobile {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+        filter: blur(10px);
+    }
+
+    50% {
+        opacity: 0.8;
+        transform: translate(-50%, -50%) scale(1.05);
+        filter: blur(2px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+        filter: blur(0);
+    }
+}
+
 @keyframes fadeIn {
     from {
         opacity: 0;
@@ -1519,6 +1539,7 @@ a {
         transform: translate(-50%, -50%);
         width: 52vw;
         height: auto;
+        animation: pokemonAppearMobile 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .super-left {
@@ -1750,6 +1771,7 @@ a {
     .pokemon-img-front {
         top: 40%;
         width: 80vw;
+        animation: pokemonAppearMobile 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .pokemon-img-back {
