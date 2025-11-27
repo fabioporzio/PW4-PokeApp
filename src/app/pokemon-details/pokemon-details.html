@@ -1,4 +1,4 @@
-<div class="super-poke-container">
+<div #swipeContainer class="super-poke-container">
 
     <div class="super-duper-container">
         <div class="super-left">
@@ -42,7 +42,7 @@
 
                     </div>
                     <img src="/materials/poke-ball-big.webp" class="ball">
-                    <img class="pokemon-img-front" src="{{displayedSprite}}" alt="{{pokemon.name}}'s sprite">
+                    <img #pokemonImg class="pokemon-img-front pokemon-animate" [attr.data-animation-key]="animationKey" src="{{displayedSprite}}" alt="{{pokemon.name}}'s sprite">
                 </div>
                 @if (pokemon.id) {
                 <div class="button-next">
