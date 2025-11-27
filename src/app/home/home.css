@@ -649,10 +649,10 @@
 
 @media (max-width: 460px) { 
    .variant-pokedex .rectangle-div {
-    left: -22px;
+    left: 50px;
    } 
    .variant-pokedex .pokedex-device {
-    left: -4rem;
+    left: 1rem;
    }
   }
 
