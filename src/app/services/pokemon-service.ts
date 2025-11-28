@@ -24,6 +24,7 @@ export class PokemonService {
     private typePokemonCache = new Map<string, string[]>();
     private pokemonAbilityCache = new Map<string, string[]>();
     private combinedTypeAbilityCache = new Map<string, string[]>();
+    private pokemonCardsCache: PokemonCard[] | null = null;
 
     async getPokemonCards(offset: number, limit: number): Promise<PokemonCard[]> {
         const url = this.baseUrl + "?offset=" + offset + "&limit=" + limit;
@@ -52,6 +53,7 @@ export class PokemonService {
             pokemonCards.push(this.mapToPokemonCard(details));
         }
 
+        this.pokemonCardsCache = pokemonCards;
         localStorage.setItem("pokemonList", JSON.stringify(pokemonCards))
         console.log(JSON.stringify(pokemonCards));
         return pokemonCards;
@@ -137,59 +139,95 @@ export class PokemonService {
         return colorsStats
     }
 
-    async getEvolutionChain(name: string): Promise<EvolutionChain> {
-        const url = "https://pokeapi.co/api/v2/pokemon-species/" + name;
-        const response = await fetch(url);
-        const data = await response.json();
+    async getEvolutionChain(name: string, originalName: string | null): Promise<EvolutionChain> {
+        const fetchJson = async (url: string) => {
+            const response = await fetch(url);
+            if (!response.ok) {
+                throw new Error(`Failed to fetch ${url}: ${response.status}`);
+            }
+            return response.json();
+        };
 
-        const evolutionUrl = data.evolution_chain.url;
-        const evolutionReponse = await fetch(evolutionUrl);
-        const evolutionData = await evolutionReponse.json();
+        const getCard = async (speciesName: string): Promise<PokemonCard> => {
+            try {
+                const speciesData = await fetchJson(`https://pokeapi.co/api/v2/pokemon-species/${speciesName}`);
+                const defaultVariety = speciesData.varieties?.find((v: any) => v.is_default)?.pokemon?.name ?? speciesName;
+                const pokemonData = await fetchJson(`${this.baseUrl}/${defaultVariety}`);
+                return this.mapToPokemonCard(pokemonData);
+            } catch (error) {
+                console.warn('Falling back to direct pokemon fetch for species', speciesName, error);
+                const fallbackData = await fetchJson(`${this.baseUrl}/${speciesName}`);
+                return this.mapToPokemonCard(fallbackData);
+            }
+        };
 
-        const pokemonName = evolutionData.chain.species.name;
-        const pokemonDetails = await fetch(this.baseUrl + "/" + pokemonName);
-        const pokemonDetailsJson = await pokemonDetails.json();
-        const firstStagePokemonCard: PokemonCard = this.mapToPokemonCard(pokemonDetailsJson);
+        const resolveSpeciesData = async () => {
+            const attempted = new Set<string>();
+            const candidates = [name, originalName ?? undefined].filter((c): c is string => !!c);
 
-        const secondStages: PokemonCard[] = [];
-        const thirdStages: PokemonCard[] = [];
-        if (evolutionData.chain.evolves_to.length > 0) {
-            for (const evolution of evolutionData.chain.evolves_to) {
-
-                const pokemonName = evolution.species.name;
-                if (evolution.evolution_details[0]) {
-                    const response = await fetch(this.baseUrl + "/" + pokemonName);
-                    const data = await response.json();
-
-                    const pokemonCard: PokemonCard = this.mapToPokemonCard(data);
-
-                    secondStages.push(pokemonCard);
+            for (const candidate of candidates) {
+                if (attempted.has(candidate)) {
+                    continue;
                 }
+                attempted.add(candidate);
+                try {
+                    return await fetchJson(`https://pokeapi.co/api/v2/pokemon-species/${candidate}`);
+                } catch (error) {
+                    console.warn('Failed to fetch species data for', candidate, error);
+                }
+            }
 
-                if (evolutionData.chain.evolves_to[0].evolves_to.length > 0) {
-                    for (const evolution of evolutionData.chain.evolves_to[0].evolves_to) {
-
-                        const pokemonName = evolution.species.name;
-                        if (evolution.evolution_details[evolution.evolution_details.length - 1]) {
-
-                            const response = await fetch(this.baseUrl + "/" + pokemonName);
-                            const data = await response.json();
-
-                            const pokemonCard: PokemonCard = this.mapToPokemonCard(data);
-                            thirdStages.push(pokemonCard);
-                        }
+            if (originalName) {
+                try {
+                    const pokemonData = await fetchJson(`${this.baseUrl}/${originalName}`);
+                    const speciesUrlFallback: string | undefined = pokemonData?.species?.url;
+                    if (speciesUrlFallback) {
+                        return await fetchJson(speciesUrlFallback);
                     }
+                } catch (error) {
+                    console.warn('Failed to resolve species via original pokemon', originalName, error);
                 }
+            }
+
+            throw new Error(`Unable to fetch species data for ${name}`);
+        };
+
+        const speciesData = await resolveSpeciesData();
+
+        const evolutionData = await fetchJson(speciesData.evolution_chain.url);
+        const chain = evolutionData.chain;
+
+        const firstStage = await getCard(chain.species.name);
+
+        const secondStagePromises = chain.evolves_to.map((node: any) => getCard(node.species.name));
+        const secondStagesResolved = await Promise.all(secondStagePromises);
+
+        const thirdStages: PokemonCard[] = [];
+        for (const evo1 of chain.evolves_to) {
+            for (const evo2 of evo1.evolves_to) {
+                thirdStages.push(await getCard(evo2.species.name));
             }
         }
 
         const evolutionChain: EvolutionChain = {
-            firstStage: firstStagePokemonCard,
-            secondStages: secondStages,
-            thirdStages: thirdStages
-        }
+            firstStage,
+            secondStages: secondStagesResolved.length > 0 ? secondStagesResolved : null,
+            thirdStages: thirdStages.length > 0 ? thirdStages : null
+        };
 
         return evolutionChain;
+    }
+
+    async getPokemonDefaultForm(pokemonSpecie: string): Promise<string> {
+        const response = await fetch(`https://pokeapi.co/api/v2/pokemon-species/${pokemonSpecie}/`);
+        if (!response.ok) {
+            throw new Error(`Failed to fetch default form for species ${pokemonSpecie}`);
+        }
+
+        const speciesData = await response.json();
+        const defaultVariety = speciesData.varieties?.find((v: { is_default: boolean }) => v.is_default);
+
+        return defaultVariety?.pokemon?.name ?? pokemonSpecie;
     }
 
     getEvolutionDetails(evolutionDetails: any): EvolutionDetails {
@@ -438,60 +476,127 @@ export class PokemonService {
         return abilities;
     }
 
-    async getPokemon(name: string): Promise<Pokemon> {
-        const pokemonDetails = await fetch(this.baseUrl + "/" + name);
-        const pokemonDetailsData = await pokemonDetails.json();
+    async getPokemon(name: string, speciesName?: string): Promise<Pokemon> {
+        const pokemonDetailsResponse = await fetch(this.baseUrl + "/" + name);
+        const pokemonDetailsData = await pokemonDetailsResponse.json();
 
-        const pokemonSpecieUrl = "https://pokeapi.co/api/v2/pokemon-species/" + name;
-        const pokemonSpecieDetails = await fetch(pokemonSpecieUrl);
-        const pokemonSpecieData = await pokemonSpecieDetails.json();
+        let pokemonSpecieData: any = null;
+        const specieUrl: string | undefined = pokemonDetailsData?.species?.url;
 
+        if (specieUrl) {
+            try {
+                const pokemonSpecieDetails = await fetch(specieUrl);
+                if (pokemonSpecieDetails.ok) {
+                    pokemonSpecieData = await pokemonSpecieDetails.json();
+                }
+            } catch (error) {
+                console.warn('Failed to fetch species data from species url, falling back to name', error);
+            }
+        }
 
-        const pokemon: Pokemon = this.mapToPokemon(pokemonDetailsData, pokemonSpecieData);
+        if (!pokemonSpecieData) {
+            const fallbackCandidates = [
+                pokemonDetailsData?.species?.name,
+                speciesName,
+                name
+            ].filter((candidate): candidate is string => !!candidate);
+
+            for (const candidate of fallbackCandidates) {
+                try {
+                    const pokemonSpecieUrl = "https://pokeapi.co/api/v2/pokemon-species/" + candidate;
+                    const pokemonSpecieDetails = await fetch(pokemonSpecieUrl);
+                    if (pokemonSpecieDetails.ok) {
+                        pokemonSpecieData = await pokemonSpecieDetails.json();
+                        break;
+                    }
+                } catch (error) {
+                    console.warn('Failed to fetch species data for candidate', candidate, error);
+                }
+            }
+        }
+
+        if (!pokemonSpecieData) {
+            pokemonSpecieData = {};
+        }
+
+        let alternateForms: PokemonCard[] = [];
+        try {
+            alternateForms = await this.getAlternateFormsForSpecies(pokemonSpecieData, pokemonDetailsData?.name);
+        } catch (error) {
+            console.warn('Failed to resolve alternate forms for', name, error);
+        }
+
+        const pokemon: Pokemon = this.mapToPokemon(pokemonDetailsData, pokemonSpecieData, alternateForms);
 
         return pokemon;
     }
 
     mapToPokemonCard(pokemon: any): PokemonCard {
-        const types: Type[] = this.mapToType(pokemon.types);
+        const types: Type[] = this.mapToType(pokemon?.types ?? []);
+        const spriteUrl =
+            pokemon?.sprites?.other?.['home']?.front_default ??
+            pokemon?.sprites?.other?.['official-artwork']?.front_default ??
+            pokemon?.sprites?.front_default ??
+            pokemon?.sprites?.other?.['dream_world']?.front_default ??
+            "";
 
         const mappedPokemonCard: PokemonCard = {
             id: pokemon.id,
             name: pokemon.name,
             types: types,
-            spriteUrl: pokemon.sprites.other['home'].front_default
+            spriteUrl: spriteUrl
         };
 
         return mappedPokemonCard;
     }
 
-    mapToPokemon(pokemondetails: any, pokemonSpecie: any): Pokemon {
+    mapToPokemon(pokemondetails: any, pokemonSpecie: any, forms: PokemonCard[] = []): Pokemon {
         const abilities: Ability[] = this.mapToAbility(pokemondetails.abilities);
         const types: Type[] = this.mapToType(pokemondetails.types);
 
         let description: string = "";
-        for (let i = pokemonSpecie.flavor_text_entries.length - 1; i >= 0; i--) {
-            const entry = pokemonSpecie.flavor_text_entries[i];
+        const flavorTextEntries = pokemonSpecie?.flavor_text_entries ?? [];
+        for (let i = flavorTextEntries.length - 1; i >= 0; i--) {
+            const entry = flavorTextEntries[i];
 
-            if (entry.language.name === "en") {
+            if (entry?.language?.name === "en") {
                 description = entry.flavor_text;
                 break;
             }
         }
 
+        const speciesName: string = pokemonSpecie?.name ?? pokemondetails.name;
+        const pokemonColor: string = pokemonSpecie?.color?.name ?? "unknown";
+        const pokemonShape: string = pokemonSpecie?.shape?.name ?? "unknown";
+
+        const spriteUrl =
+            pokemondetails?.sprites?.other?.['home']?.front_default ??
+            pokemondetails?.sprites?.other?.['official-artwork']?.front_default ??
+            pokemondetails?.sprites?.front_default ??
+            pokemondetails?.sprites?.other?.['dream_world']?.front_default ??
+            "";
+
+        const shinySpriteUrl =
+            pokemondetails?.sprites?.other?.['home']?.front_shiny ??
+            pokemondetails?.sprites?.other?.['official-artwork']?.front_shiny ??
+            pokemondetails?.sprites?.front_shiny ??
+            "";
+
         const mappedPokemon: Pokemon = {
             id: pokemondetails.id,
             name: pokemondetails.name,
+            speciesName: speciesName,
             description: description,
-            color: pokemonSpecie.color.name,
-            shape: pokemonSpecie.shape.name,
+            color: pokemonColor,
+            shape: pokemonShape,
             abilities: abilities,
             types: types,
+            forms: forms.length > 0 ? forms : null,
             cryUrl: pokemondetails.cries.latest,
             height: pokemondetails.height / 10,
             weight: pokemondetails.weight / 10,
-            spriteUrl: pokemondetails.sprites.other['home'].front_default,
-            shinySpriteUrl: pokemondetails.sprites.other['home'].front_shiny,
+            spriteUrl: spriteUrl,
+            shinySpriteUrl: shinySpriteUrl,
             hp: pokemondetails.stats[0].base_stat,
             attack: pokemondetails.stats[1].base_stat,
             defense: pokemondetails.stats[2].base_stat,
@@ -501,6 +606,53 @@ export class PokemonService {
         };
 
         return mappedPokemon;
+    }
+
+    private async getAlternateFormsForSpecies(pokemonSpecie: any, currentPokemonName?: string): Promise<PokemonCard[]> {
+        const varieties = pokemonSpecie?.varieties ?? [];
+        const forms: PokemonCard[] = [];
+        const normalizedCurrent = currentPokemonName?.toLowerCase();
+
+        for (const variety of varieties) {
+            const varietyName: string | undefined = variety?.pokemon?.name;
+            if (!varietyName) {
+                continue;
+            }
+
+            if (varietyName.toLowerCase() === normalizedCurrent) {
+                continue;
+            }
+
+            const varietyUrl: string | undefined = variety?.pokemon?.url;
+            if (!varietyUrl) {
+                continue;
+            }
+
+            try {
+                const response = await fetch(varietyUrl);
+                if (!response.ok) {
+                    continue;
+                }
+
+                const varietyData = await response.json();
+                const card = this.mapToPokemonCard(varietyData);
+
+                if (!card.spriteUrl || card.types.length === 0) {
+                    continue;
+                }
+
+                forms.push(card);
+            } catch (error) {
+                console.warn('Unable to fetch alternate form for species', variety?.pokemon?.name, error);
+            }
+        }
+
+        const uniqueForms = new Map<string, PokemonCard>();
+        for (const form of forms) {
+            uniqueForms.set(form.name.toLowerCase(), form);
+        }
+
+        return Array.from(uniqueForms.values()).sort((a, b) => a.id - b.id);
     }
 
     mapToAbility(abilities: any): Ability[] {
@@ -559,43 +711,67 @@ export class PokemonService {
         return sortedAbilities;
     }
 
-    async getAbilitiesByTypes(types: string[]): Promise<{ name: string; url: string }[]> {
-        if (types.length === 0) {
+    async getAbilitiesByTypes(types: string[], searchTerm?: string): Promise<{ name: string; url: string }[]> {
+        const normalizedSearch = (searchTerm ?? '').trim().toLowerCase();
+        const normalizedTypes = types.map((type) => type.toLowerCase()).sort();
+
+        if (normalizedTypes.length === 0 && !normalizedSearch) {
             return this.getAllAbilities();
         }
 
-        const normalizedTypes = types.map((type) => type.toLowerCase()).sort();
-        const cacheKey = normalizedTypes.join('|');
+        const cacheKey = `${normalizedTypes.join('|')}::${normalizedSearch}`;
 
         if (this.combinedTypeAbilityCache.has(cacheKey)) {
             const cachedNames = this.combinedTypeAbilityCache.get(cacheKey)!;
             return this.filterAbilitiesByNames(cachedNames);
         }
 
-        const pokemonNameSets = await Promise.all(
-            normalizedTypes.map((type) => this.getPokemonNamesByType(type))
-        );
+        let filteredPokemonNames: string[] = [];
 
-        if (pokemonNameSets.length === 0 || pokemonNameSets[0].length === 0) {
+        if (normalizedTypes.length > 0) {
+            const pokemonNameSets = await Promise.all(
+                normalizedTypes.map((type) => this.getPokemonNamesByType(type))
+            );
+
+            if (pokemonNameSets.length === 0 || pokemonNameSets[0].length === 0) {
+                this.combinedTypeAbilityCache.set(cacheKey, []);
+                return [];
+            }
+
+            const pokemonSets = pokemonNameSets.map((names) => new Set(names.map((name) => name.toLowerCase())));
+            let filteredPokemon = new Set(pokemonSets[0]);
+
+            for (const set of pokemonSets.slice(1)) {
+                filteredPokemon = new Set(
+                    Array.from(filteredPokemon).filter((name) => set.has(name))
+                );
+            }
+
+            filteredPokemonNames = Array.from(filteredPokemon);
+        }
+
+        if (normalizedSearch) {
+            const searchMatches = await this.getPokemonNamesBySearchTerm(normalizedSearch);
+            const searchMatchSet = new Set<string>(searchMatches);
+
+            if (normalizedTypes.length > 0) {
+                filteredPokemonNames = filteredPokemonNames.filter((name) => searchMatchSet.has(name));
+            } else {
+                filteredPokemonNames = Array.from(searchMatchSet);
+            }
+        }
+
+        if (filteredPokemonNames.length === 0) {
             this.combinedTypeAbilityCache.set(cacheKey, []);
             return [];
         }
 
-        const pokemonSets = pokemonNameSets.map((names) => new Set(names));
-        let filteredPokemon = new Set(pokemonSets[0]);
-
-        for (const set of pokemonSets.slice(1)) {
-            filteredPokemon = new Set(
-                Array.from(filteredPokemon).filter((name) => set.has(name))
-            );
-        }
-
+        const uniqueNames = Array.from(new Set(filteredPokemonNames));
         const abilityNames = new Set<string>();
-        const pokemonNames = Array.from(filteredPokemon);
         const chunkSize = 10;
 
-        for (let i = 0; i < pokemonNames.length; i += chunkSize) {
-            const chunk = pokemonNames.slice(i, i + chunkSize);
+        for (let i = 0; i < uniqueNames.length; i += chunkSize) {
+            const chunk = uniqueNames.slice(i, i + chunkSize);
             const abilitiesChunk = await Promise.all(
                 chunk.map((pokemon) => this.getAbilitiesForPokemon(pokemon))
             );
@@ -609,6 +785,56 @@ export class PokemonService {
         this.combinedTypeAbilityCache.set(cacheKey, abilityList);
 
         return this.filterAbilitiesByNames(abilityList);
+    }
+
+    private async ensurePokemonCardsCache(): Promise<PokemonCard[]> {
+        if (this.pokemonCardsCache) {
+            return this.pokemonCardsCache;
+        }
+
+        const stored = localStorage.getItem("pokemonList");
+        if (stored) {
+            try {
+                const parsed: PokemonCard[] = JSON.parse(stored);
+                this.pokemonCardsCache = parsed;
+                return parsed;
+            } catch (error) {
+                console.warn('Failed to parse pokemonList cache from localStorage', error);
+            }
+        }
+
+        try {
+            const cards = await firstValueFrom(this.loadPokemonCardsFromJson());
+            this.pokemonCardsCache = cards;
+            return cards;
+        } catch (error) {
+            console.warn('Unable to load pokemon cards cache from json', error);
+            this.pokemonCardsCache = [];
+            return [];
+        }
+    }
+
+    private async getPokemonNamesBySearchTerm(searchTerm: string): Promise<string[]> {
+        const normalized = searchTerm.trim().toLowerCase();
+        if (!normalized) {
+            return [];
+        }
+
+        const cards = await this.ensurePokemonCardsCache();
+        if (cards.length === 0) {
+            return [];
+        }
+
+        const matches = cards.filter((card) => {
+            const cardName = card.name.toLowerCase();
+            if (cardName.includes(normalized)) {
+                return true;
+            }
+
+            return card.id.toString() === normalized;
+        }).map((card) => card.name.toLowerCase());
+
+        return Array.from(new Set(matches));
     }
 
     async getPokemonByAbility(abilityName: string): Promise<PokemonCard[]> {

@@ -68,6 +68,7 @@ export class PokemonDetails implements OnInit, OnDestroy, AfterViewInit {
   eeveeBaseCard: PokemonCard | null = null;
   eeveeTopRowCards: PokemonCard[] = [];
   eeveeBottomRowCards: PokemonCard[] = [];
+  alternateForms: PokemonCard[] = [];
   animationKey: number = 0;
   previousPokemonId: number | undefined = undefined;
   activeEvoTab: string = "0";
@@ -172,8 +173,26 @@ export class PokemonDetails implements OnInit, OnDestroy, AfterViewInit {
     this.route.paramMap.subscribe(async params => {
       this.activeEvoTab = "0";
       const pokemonName = params.get("name");
+      if (!pokemonName) {
+        return;
+      }
       this.displayedShinyIcon = "/materials/shiny-icon.svg";
-      this.pokemon = await this.pokemonService.getPokemon(pokemonName!);
+      this.alternateForms = [];
+
+      const specieName = this.formatDashedString(pokemonName);
+
+      if (specieName) {
+        this.pokemon = await this.pokemonService.getPokemon(pokemonName, specieName);
+      }
+      else {
+        this.pokemon = await this.pokemonService.getPokemon(pokemonName, pokemonName);
+      }
+
+      const forms = this.pokemon.forms ?? [];
+      const currentName = this.pokemon.name?.toLowerCase() ?? "";
+      this.alternateForms = forms
+        .filter(form => form.name.toLowerCase() !== currentName)
+        .sort((a, b) => a.id - b.id);
       this.audio = new Audio(this.pokemon.cryUrl);
       this.displayedSprite = this.pokemon.spriteUrl!;
       
@@ -187,7 +206,12 @@ export class PokemonDetails implements OnInit, OnDestroy, AfterViewInit {
       }
       this.previousPokemonId = this.pokemon.id;
 
-      this.evolutionChain = await this.pokemonService.getEvolutionChain(pokemonName!);
+      if (specieName) {
+        this.evolutionChain = await this.pokemonService.getEvolutionChain(specieName, pokemonName);
+      }
+      else {
+        this.evolutionChain = await this.pokemonService.getEvolutionChain(pokemonName, null);
+      }
       this.updateEeveeFamilyCards();
 
       this.moves = await this.pokemonService.getPokemonMoves(pokemonName!);
@@ -200,6 +224,14 @@ export class PokemonDetails implements OnInit, OnDestroy, AfterViewInit {
       console.log(this.damageRelations)
     });
 
+  }
+
+  formatDashedString(pokemonName: string): string | null {
+    if (pokemonName.includes('-')) {
+      return pokemonName.split('-')[0];
+    }
+
+    return null;
   }
 
   private triggerAnimation() {

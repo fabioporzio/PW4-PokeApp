@@ -418,6 +418,36 @@
                     </div>
                     }
                 </section>
+                @if (alternateForms.length > 0) {
+                <div class="alternate-forms-section">
+                    <h3 class="alternate-forms-title">Alternate Forms</h3>
+                    <div class="alternate-forms-list">
+                        @for (form of alternateForms; track form.id) {
+                        <a class="link" routerLink="/pokemon/{{ form.name }}" [queryParams]="getPreservedQueryParams()">
+                            <app-div-glass class="variant-pokemon-card-evo">
+                                <div class="pokemon-sprite type-{{form.types[0].name}}">
+                                    <img src="{{ form.spriteUrl }}"
+                                        alt="{{ capitalizeFirstLetter(form.name) }}'s sprite.">
+                                </div>
+
+                                <div class="pokemon-data">
+                                    <div class="pokemon-overview">
+                                        <span class="pokemon-number">#{{ form.id }}</span>
+                                        <span class="pokemon-name">{{ capitalizeFirstLetter(form.name) }}</span>
+                                    </div>
+                                    <div class="pokemon-types">
+                                        @for (type of form.types; track $index) {
+                                        <img class="pokemon-type" src="/materials/types-icons/{{ type.name }}.webp"
+                                            alt=" {{capitalizeFirstLetter(type.name)}}'s icon.">
+                                        }
+                                    </div>
+                                </div>
+                            </app-div-glass>
+                        </a>
+                        }
+                    </div>
+                </div>
+                }
 
             </p-tabpanel>
             <p-tabpanel value="1">

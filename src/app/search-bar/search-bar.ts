@@ -194,10 +194,8 @@ export class SearchBar implements OnInit, OnDestroy, OnChanges {
     this.isLoadingAbilities = true;
 
     try {
-      const normalizedTypes = this.selectedTypes.map((type) => type.toLowerCase());
-      const abilities = normalizedTypes.length > 0
-        ? await this.pokemonService.getAbilitiesByTypes(normalizedTypes)
-        : await this.pokemonService.getAllAbilities();
+      const searchTerm = this.searchTerm?.trim() ?? '';
+      const abilities = await this.pokemonService.getAbilitiesByTypes(this.selectedTypes, searchTerm);
 
       if (token !== this.abilityRefreshToken) {
         return;
