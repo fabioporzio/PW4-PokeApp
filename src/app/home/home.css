@@ -159,6 +159,7 @@
 .dashboard-section {
   display: flex;
   flex-direction: column;
+  margin-top: -140px;
 }
 
 .pokedex-container {
@@ -170,7 +171,7 @@
 .poke-image2 {
   display: flex;
   flex-direction: row;
-  justify-content: start;
+  justify-content: end;
 }
 
 .gengar-image {
@@ -484,6 +485,10 @@
     display: none;
   }
 
+  .dashboard-section{
+    margin-top: 0;
+  }
+
   .text-hero{
     padding:0rem 22rem 37rem 0rem;
     font-size: 50px;
@@ -503,6 +508,10 @@
   .gengar-image{
     width: 276px;
     height: 203px;
+  }
+
+  .poke-image2 {
+    justify-content: start;
   }
 
   .pokeball{
