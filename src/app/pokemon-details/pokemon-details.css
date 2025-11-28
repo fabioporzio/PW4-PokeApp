@@ -592,7 +592,7 @@ a {
     padding: 10px;
 }
 
-.cont > div,
+.cont>div,
 .cont .type-flying2,
 .cont .type-steel2,
 .cont .type-poison2 {
@@ -658,7 +658,7 @@ a {
     flex-wrap: nowrap;
     justify-content: center;
     align-items: center;
-    animation: _ngcontent-ng-c16280353_fadeInDown 0.6s ease;
+    animation: _ngcontent-ng-c3695095422_fadeInDown 0.6s ease;
 }
 
 
@@ -1077,7 +1077,7 @@ a {
 
 ::ng-deep .p-tab-active {
     color: white !important;
-    background: rgba(217, 217, 217, 0.20) !important;
+    /* background: rgba(217, 217, 217, 0.20) !important; */
     border-radius: 12px;
 }
 
@@ -1108,7 +1108,7 @@ a {
     gap: 32px;
     align-items: center;
     margin-bottom: 36px;
-    animation: _ngcontent-ng-c16280353_fadeInDown 0.6s ease;
+
 }
 
 .stat-container {
@@ -1120,6 +1120,7 @@ a {
     flex-wrap: nowrap;
     align-items: center;
     justify-content: space-between;
+    animation: _ngcontent-ng-c3695095422_fadeInDown 0.6s ease;
 }
 
 .stat-name {
@@ -1160,7 +1161,7 @@ a {
     flex-direction: column;
     flex-wrap: nowrap;
     align-items: center;
-    animation: _ngcontent-ng-c16280353_fadeInDown 0.6s ease;
+    animation: _ngcontent-ng-c3695095422_fadeInDown 0.6s ease;
 }
 
 .moves-section {
@@ -1169,12 +1170,12 @@ a {
     padding: 0 28px;
     gap: 32px;
     margin-bottom: 36px;
-    
+
     display: flex;
     flex-direction: column;
     align-items: center;
-    
-    animation: _ngcontent-ng-c16280353_fadeInDown 0.6s ease;
+
+    animation: _ngcontent-ng-c3695095422_fadeInDown 0.6s ease;
 }
 
 .moves-table {
@@ -1193,7 +1194,7 @@ a {
         -webkit-overflow-scrolling: touch;
         padding: 0 10px;
     }
-    
+
     .moves-table {
         width: 100%;
         min-width: 600px;
@@ -1618,7 +1619,7 @@ a {
         width: 52vw;
         height: auto;
     }
-    
+
     .pokemon-img-front.pokemon-animate {
         animation: pokemonAppearMobile 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
@@ -1854,7 +1855,7 @@ a {
         top: 40%;
         width: 80vw;
     }
-    
+
     .pokemon-img-front.pokemon-animate {
         animation: pokemonAppearMobile 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
@@ -2069,19 +2070,23 @@ a {
         transition: transform 0.3s ease, filter 0.3s ease;
     }
 }
-@media (max-width: 640px) and (min-width: 577px){
+
+@media (max-width: 640px) and (min-width: 577px) {
     .poke-evo-moves-container {
         margin-top: -30px;
     }
 }
+
 @media (max-width: 431px) {
     .button-next {
         top: 80.5vw;
         gap: 74.5vw;
     }
-    i.pi.pi-chevron-right{
+
+    i.pi.pi-chevron-right {
         font-size: 1rem !important;
     }
+
     .poke-evo-moves-container {
         margin-top: -30px;
     }
@@ -2153,7 +2158,7 @@ a {
     }
 
     .pokemon-sprite {
-        height: 90px !important;
+        height: 64px !important;
     }
 
     .pokemon-data>.pokemon-types>.pokemon-type {
