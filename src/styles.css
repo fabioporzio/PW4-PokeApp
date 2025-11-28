@@ -1,16 +1,37 @@
-* {
-  margin: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: 'Montserrat', sans-serif;
-  background-color: black;
-  color: white;
-}
-
 img {
   user-select: none;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("/materials/fonts/Montserrat-VariableFont_wght.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/materials/fonts/Inter-VariableFont_opsz,wght.ttf") format("truetype");
+  font-display: swap;
+}
+
+@media (max-width: 576px) {
+  .only-mobile {
+    display: block ;
+  }
+
+  .only-desktop {
+    display: none ;
+  }
+}
+
+@media (min-width: 0px) {
+  .only-mobile {
+    display: none ;
+  }
+
+  .only-desktop {
+    display: block ;
+  }
 }
 
 @media (max-width: 1024px) {

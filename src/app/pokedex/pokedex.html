@@ -1,32 +1,52 @@
 <section class="home-container">
-    <img class="top-background-image" src="/materials/pokedex/top-pokedex-background.png" alt="">
-    <img class="bottom-background-image" src="/materials/pokedex/bottom-pokedex-background.png" alt="">
+    <img class="top-background-image" 
+        src="/materials/pokedex/top-pokedex-background.webp" 
+        width="1920" 
+        height="1080"
+        alt="" fetchpriority="high" 
+        loading="eager"
+    >
+    <img class="bottom-background-image" 
+        src="/materials/pokedex/bottom-pokedex-background.webp" 
+        width="1920"
+        height="1080" 
+        alt="" 
+        fetchpriority="high" 
+        loading="eager"
+    >
 </section>
 
 
 <div class="global-container">
     <header>
-        <app-hamburger-menu class="hamburger-menu"></app-hamburger-menu>
-        <app-nav-bar></app-nav-bar>
+        <app-hamburger-menu class="only-mobile"></app-hamburger-menu>
+        <app-nav-bar class="only-desktop"></app-nav-bar>
         <h1 class="title">Pokedex</h1>
     </header>
     <main>
-        <div class="infinite-scroll" infiniteScroll [infiniteScrollDistance]="0.5" [infiniteScrollThrottle]="300"
-            (scrolled)="loadMorePokemonCards()">
-            <app-search-bar class="search-bar"
-                [search]="searchedValue"
-                (searchChange)="onSearchChange($event)"
-                [allTypes]="allTypes"
-                (typeFilterChange)="onTypeFilterChange($event)"
-            >
-            </app-search-bar>
+        <div class="infinite-scroll" infiniteScroll [infiniteScrollDistance]="1" [infiniteScrollThrottle]="200"
+            [infiniteScrollDisabled]="isLoading || isLoadingMore || !hasMorePokemon" (scrolled)="loadMorePokemonCards()" [scrollWindow]="true">
+            
+            <div class="search-bar-container">
+                <app-search-bar class="search-bar" [search]="searchedValue" (searchChange)="onSearchChange($event)"
+                    [allTypes]="allTypes" (typeFilterChange)="onTypeFilterChange($event)"
+                    (abilityFilterChange)="onAbilityFilterChange($event)" (clearFiltersClick)="onClearAllFilters()">
+                </app-search-bar>
+            </div>
 
+            @if (isLoading) {
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+                <p>Loading Pokémon...</p>
+            </div>
+            } @else {
             <section class="pokemon-list">
                 @for (pokemon of displayedPokemonCards; track $index) {
-                <a class="link" routerLink="/pokemon/{{ pokemon.name }}">
+                <a class="link" [routerLink]="['/pokemon', pokemon.name]" [queryParams]="getCurrentQueryParams()"
+                    queryParamsHandling="merge">
                     <app-div-glass class="variant-pokemon-card">
                         <div class="pokemon-sprite type-{{pokemon.types[0].name}}">
-                            <img src="{{ pokemon.spriteUrl }}"
+                            <img src="{{pokemon.spriteUrl}}" width="148px" height="148px"
                                 alt="{{ capitalizeFirstLetter(pokemon.name) }}'s sprite.">
                         </div>
 
@@ -37,7 +57,7 @@
                             </div>
                             <div class="pokemon-types">
                                 @for (type of pokemon.types; track $index) {
-                                <img class="pokemon-type" src="/materials/types-icons/{{ type.name }}.png"
+                                <img class="pokemon-type" src="/materials/types-icons/{{ type.name }}.webp" width="40px" height="40px"
                                     alt=" {{capitalizeFirstLetter(type.name)}}'s icon.">
                                 }
                             </div>
@@ -46,12 +66,20 @@
                 </a>
                 } @empty {
                 <div class="no-results">
-                    
-                        <h2>Nessun Pokémon trovato...</h2>
-                    
+
+                    <h2>No Pokémon found...</h2>
+
                 </div>
                 }
             </section>
+            }
         </div>
     </main>
+    @if (showScrollTop) {
+    <app-div-glass class="scroll-top-btn variant-scroll-top" (click)="scrollToTop()">
+        <img src="/materials/height-icon.svg" alt="Scroll to top">
+    </app-div-glass>
+    }
 </div>
+
+<app-footer class="appfooter"></app-footer>

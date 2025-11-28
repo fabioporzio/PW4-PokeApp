@@ -2,14 +2,13 @@ import { PokemonCard } from "./pokemonCard";
 import { Type } from "./type";
 
 export interface EvolutionChain {
-    firstStage: EvolutionChainElement;
-    secondStages: EvolutionChainElement[] | null;
-    thirdStages: EvolutionChainElement[] | null;
+    firstStage: PokemonCard;
+    secondStages: PokemonCard[] | null;
+    thirdStages: PokemonCard[] | null;
 }
 
 export interface EvolutionChainElement {
     pokemonCard: PokemonCard;
-    evolutionDetails: EvolutionDetails | null;
 }
 
 export interface EvolutionDetails {

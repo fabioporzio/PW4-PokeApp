@@ -1,58 +1,68 @@
-<app-hamburger-menu class="hamburger-menu"></app-hamburger-menu>
-<app-nav-bar class="navbar"></app-nav-bar>
+<app-hamburger-menu class="only-mobile"></app-hamburger-menu>
+<app-nav-bar class="only-desktop"></app-nav-bar>
 <section class="home-container">
   <!-- Background + main shapes -->
-
+  <div class="left-hero">
 
   <!-- Images -->
-  <img class="charizard-hero" src="/materials/home/charizard.png" />
+  <img class="charizard-hero" src="/materials/home/charizard.webp" alt="Charizard Hero Image" fetchpriority="high" decoding="async"/>
   <div class="ellipse-30"></div>
   <div class="pokeball">
     <img class="group" src="/materials/home/pokeball.svg" />
   </div>
-  <img class="ash-hero" src="/materials/home/ash.png" />
+  <img class="ash-hero" src="/materials/home/ash.webp" />
+  </div>
+  <div class="right-hero">
+    <h1 class="text-hero">Gotta catch'em all<span class="red-mark">!</span></h1>
+    <p class="p-hero">Discover everything about Pokémon creatures <br> — explore stats, evolutions, abilities of every Pokémon, <br>and
+      dive into the adventure of their world.</p>
+    <img class="arrow" src="/materials/arrow-fancy.svg">
+  </div>
 </section>
-
-
 <section class="home-content">
-  <div class="left-side"></div>
-  <div class="right-side">
-    <div class="pokedex-container">
-      <img class="pokedex-img" src="/materials/home/pokedex-icon.png">
-      <app-div-glass routerLink="/pokedex" class="variant-pokedex">
-        <p>Pokedex</p>
-      </app-div-glass>
-    </div>
-    <div class="double-container">
-      <div class="double-container-left">
-        <div class="types-container">
-          <img src="/materials/home/types-icon.png" class="types-img">
-          <app-div-glass routerLink="/types" class="variant-types">
-            <p>Types</p>
-          </app-div-glass>
-        </div>
-      </div>
-      <div class="double-container-right">
-        <div class="moves-container">
-          <app-div-glass routerLink="/moves" class="variant-moves">
-            <p>Moves</p>
-          </app-div-glass>
-          <img src="/materials/home/charizard-icon.png" class="moves-img">
-        </div>
+  <app-div-glass class="variant-pokedex">
+    <div class="pokedex-content">
+      <h1>Pokedex</h1>
+      <p>Explore the complete Pokédex, featuring detailed information on every Pokémon species, including their stats, types, abilities, and evolutionary paths. Your ultimate resource for all things Pokémon!</p>
+      <div class="button" routerLink="/pokedex">
+        Discover
       </div>
     </div>
-    <div class="evo-container">
-      <img src="/materials/home/evolutions-icon.png" class="evo-img">
-      <app-div-glass routerLink="/evolutions" class="variant-evolutions">
-        <p>Evolutions</p>
+    <div class="pokedex-image-container">
+      <div class="rectangle-div"></div>
+      <img src="/materials/home/pokedex-icon.webp" alt="Pokedex" class="pokedex-device">
+    </div>
+  </app-div-glass>
+  <div class="pokemon-section">
+    <div class="image-mew">
+      <img src="/materials/home/mewto.png">
+    </div>
+    <div class="pokemon-image">
+      <img class="pika-image" src="/materials/home/pikaciu.png">
+      <app-div-glass class="variant-types">
+        <div class="types-image-container">
+          <img src="/materials/home/types-icon.png" alt="Types" class="types-device">
+        </div>
+        <div class="types-content">
+          <h1>Types</h1>
+          <p>The Heart of Battle: Master the Type System</p>
+          <div class="button" routerLink="/types">
+            Discover
+          </div>
+        </div>
       </app-div-glass>
     </div>
   </div>
-</section>
-<section class="dashboard">
-  <div class="dash-container">
+  <div class="dashboard-section">
+    <div class="poke-image2">
+      <img class="gengar-image" src="/materials/home/gengar.png">
+    </div>
+    <app-div-glass class="variant-dashboard">
+      <h1 class="dashboard-h1">Dashboard</h1>
+      <div class="dash-container">
     <app-dashboard></app-dashboard>
+  </div>
+    </app-div-glass>
   </div>
 </section>
 <app-footer></app-footer>
-
