@@ -236,9 +236,9 @@ a {
 
 #ghost2 {
     position: absolute;
-    transform: rotate(52deg);
+    transform: rotate(86deg);
     z-index: -10;
-    left: -240px;
+    left: -420px;
     top: 145px;
 }
 
