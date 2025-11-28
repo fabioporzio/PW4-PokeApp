@@ -321,9 +321,9 @@ export class PokemonDetails implements OnInit, OnDestroy, AfterViewInit {
       cardsByName.set(card.name.toLowerCase(), card);
     };
 
-    registerCard(this.evolutionChain.firstStage?.pokemonCard);
-    this.evolutionChain.secondStages?.forEach(stage => registerCard(stage?.pokemonCard));
-    this.evolutionChain.thirdStages?.forEach(stage => registerCard(stage?.pokemonCard));
+    registerCard(this.evolutionChain.firstStage);
+    this.evolutionChain.secondStages?.forEach(stage => registerCard(stage));
+    this.evolutionChain.thirdStages?.forEach(stage => registerCard(stage));
 
     this.eeveeBaseCard = cardsByName.get('eevee') ?? null;
 

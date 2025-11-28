@@ -5,10 +5,9 @@ import { Ability } from '../models/ability';
 import { Type } from '../models/type';
 import { PokemonCard } from '../models/pokemonCard';
 import { firstValueFrom, Observable } from 'rxjs';
-import { EvolutionChain, EvolutionChainElement, EvolutionDetails } from '../models/evolution-chain';
+import { EvolutionChain, EvolutionDetails } from '../models/evolution-chain';
 import { Move } from '../models/move';
 import { DamageRelations } from '../models/damage-relations';
-import { JsonPipe } from '@angular/common';
 
 
 @Injectable({
@@ -150,68 +149,44 @@ export class PokemonService {
         const pokemonName = evolutionData.chain.species.name;
         const pokemonDetails = await fetch(this.baseUrl + "/" + pokemonName);
         const pokemonDetailsJson = await pokemonDetails.json();
-        const pokemonCard: PokemonCard = this.mapToPokemonCard(pokemonDetailsJson);
-        const evolutionElement: EvolutionChainElement = {
-            pokemonCard: pokemonCard,
-            evolutionDetails: null,
-        };
+        const firstStagePokemonCard: PokemonCard = this.mapToPokemonCard(pokemonDetailsJson);
 
-        const evolutionChain: EvolutionChain = {
-            firstStage: evolutionElement,
-            secondStages: null,
-            thirdStages: null
-        }
-
+        const secondStages: PokemonCard[] = [];
+        const thirdStages: PokemonCard[] = [];
         if (evolutionData.chain.evolves_to.length > 0) {
-            const secondStages: EvolutionChainElement[] = [];
             for (const evolution of evolutionData.chain.evolves_to) {
 
                 const pokemonName = evolution.species.name;
-                if (evolution.evolution_details[evolution.evolution_details.length - 1]) {
-                    const evolutionDetails = evolution.evolution_details[evolution.evolution_details.length - 1];
-
-                    const evolutionMethodDetails: EvolutionDetails = this.getEvolutionDetails(evolutionDetails)
-
+                if (evolution.evolution_details[0]) {
                     const response = await fetch(this.baseUrl + "/" + pokemonName);
                     const data = await response.json();
 
                     const pokemonCard: PokemonCard = this.mapToPokemonCard(data);
 
-                    const evolutionElement: EvolutionChainElement = {
-                        pokemonCard: pokemonCard,
-                        evolutionDetails: evolutionMethodDetails,
-                    };
-                    secondStages.push(evolutionElement);
+                    secondStages.push(pokemonCard);
                 }
 
-
                 if (evolutionData.chain.evolves_to[0].evolves_to.length > 0) {
-                    const thirdStages: EvolutionChainElement[] = [];
                     for (const evolution of evolutionData.chain.evolves_to[0].evolves_to) {
 
                         const pokemonName = evolution.species.name;
                         if (evolution.evolution_details[evolution.evolution_details.length - 1]) {
-                            const evolutionDetails = evolution.evolution_details[evolution.evolution_details.length - 1];
-
-                            let evolutionMethodDetails: EvolutionDetails = this.getEvolutionDetails(evolutionDetails)
 
                             const response = await fetch(this.baseUrl + "/" + pokemonName);
                             const data = await response.json();
 
                             const pokemonCard: PokemonCard = this.mapToPokemonCard(data);
-
-                            const evolutionElement: EvolutionChainElement = {
-                                pokemonCard: pokemonCard,
-                                evolutionDetails: evolutionMethodDetails
-                            };
-                            thirdStages.push(evolutionElement);
+                            thirdStages.push(pokemonCard);
                         }
-
                     }
-                    evolutionChain.thirdStages = thirdStages;
                 }
             }
-            evolutionChain.secondStages = secondStages;
+        }
+
+        const evolutionChain: EvolutionChain = {
+            firstStage: firstStagePokemonCard,
+            secondStages: secondStages,
+            thirdStages: thirdStages
         }
 
         return evolutionChain;
