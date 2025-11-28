@@ -443,8 +443,8 @@
                                 <td>{{capitalizeFirstLetter(levelMove.type)}}</td>
                                 <td><img src="/materials/moves-category/{{levelMove.category}}.svg">
                                 </td>
-                                <td>{{levelMove.power}}</td>
-                                <td>{{levelMove.accuracy}}</td>
+                                <td>{{levelMove.power || '-'}}</td>
+                                <td>{{levelMove.accuracy || '-'}}</td>
                                 <td>5</td>
                             </tr>
                             }
