@@ -1,13 +1,15 @@
-# PW4-PokeApp 📱⚡️
+# PW4-PokeApp📱⚡️
 
-Benvenuto in **PW4-PokeApp**, un'applicazione Pokédex moderna e interattiva sviluppata con **Angular**. Questa app permette di esplorare il mondo dei Pokémon, visualizzare statistiche dettagliate, evoluzioni, mosse e molto altro, sfruttando la potente [PokéAPI](https://pokeapi.co/).
+Benvenuto in **[PokeApp](https://pokedexapp3d.netlify.app/)**, un'applicazione Pokédex moderna e interattiva sviluppata con **Angular**.
+<br>
+Questa app permette di esplorare il mondo dei Pokémon, visualizzare statistiche dettagliate, evoluzioni, mosse e molto altro, sfruttando la potente [PokéAPI](https://pokeapi.co/).
 
 ## 🚀 Caratteristiche Principali
 
-*   **Home Page**: Una dashboard introduttiva con statistiche e panoramiche.
-*   **Pokédex Completo**: Sfoglia l'elenco di tutti i Pokémon con caricamento infinito (Infinite Scroll).
+*   **Home Page**: Una home contenente collegamenti ad altre pagine e dashboard introduttiva con statistiche e panoramiche.
+*   **Pokédex Completo**: Sfoglia l'elenco di tutti i Pokémon con caricamento Infinite Scroll.
 *   **Dettagli Pokémon**:
-    *   Visualizza sprite (normale e shiny) e cry del Pokémon.
+    *   Visualizza sprite (normale e shiny) del Pokémon.
     *   Statistiche base (HP, Attacco, Difesa, ecc.) visualizzate graficamente.
     *   Informazioni su Tipo, Peso, Altezza e Abilità.
     *   **Catena Evolutiva**: Visualizza le evoluzioni e le condizioni necessarie.
@@ -21,7 +23,7 @@ Benvenuto in **PW4-PokeApp**, un'applicazione Pokédex moderna e interattiva svi
 
 Il progetto è costruito utilizzando le seguenti tecnologie:
 
-*   **Framework**: [Angular](https://angular.io/) (v19+)
+*   **Framework**: [Angular](https://angular.io/) (v20)
 *   **Linguaggio**: TypeScript
 *   **UI Components**: [PrimeNG](https://primeng.org/) & PrimeIcons
 *   **Styling**: CSS3 (con variabili CSS e Flexbox/Grid), Glassmorphism design
@@ -64,14 +66,22 @@ Per eseguire il progetto in locale, segui questi passaggi:
 ```
 src/
 ├── app/
-│   ├── dashboard/       # Dashboard principale
-│   ├── pokedex/         # Lista dei Pokémon
-│   ├── pokemon-details/ # Pagina di dettaglio del singolo Pokémon
-│   ├── services/        # Servizi per chiamate API (PokemonService)
-│   ├── models/          # Interfacce e modelli TypeScript
-│   └── ...              # Altri componenti (navbar, footer, ecc.)
-├── assets/              # Immagini e risorse statiche
-└── styles.css           # Stili globali
+│   ├── dashboard/
+│   ├── div-glass/
+│   ├── footer/
+│   ├── hamburger-menu/
+│   ├── home/
+│   ├── models/
+│   ├── navbar/
+│   ├── pokedex/
+│   ├── pokemon-details/
+│   ├── search-bar/
+│   ├── services/
+│   ├── types/
+│   └── 
+├── index.html
+├── main.ts
+└── styles.css
 ```
 
 ## 🤝 Contribuire
@@ -87,7 +97,3 @@ I contributi sono benvenuti! Sentiti libero di aprire una issue o una pull reque
 ## 📄 Licenza
 
 Questo progetto è distribuito sotto la licenza MIT.
-
----
-
-*Realizzato con ❤️ da Francesco Culiersi*
