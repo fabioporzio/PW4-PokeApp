@@ -23,7 +23,9 @@
                     </button>
                     <h2 class="id-poke">#{{pokemon.id}}</h2>
 
+                    @if (hasShinySprite()) {
                     <img class="shiny-icon" src="{{displayedShinyIcon}}" (click)="toggleSprite()">
+                    }
                 </div>
                 <div class="layout-poke">
                     <div class="element-frame1">
@@ -222,7 +224,12 @@
             <p-tabpanel value="0">
 
                 <section class="evolution-chain-section">
-                    @if (isCurrentPokemonInEeveeFamily()) {
+                    @if (isEvolutionLoading) {
+                    <div class="loading-placeholder">
+                        <div class="spinner"></div>
+                        <p>Loading evolution line...</p>
+                    </div>
+                    } @else if (isCurrentPokemonInEeveeFamily()) {
                     <div class="eevee-evolution-layout">
                         @if (eeveeBaseCard) {
                         <a class="link" routerLink="/pokemon/{{ eeveeBaseCard.name }}">
@@ -418,9 +425,16 @@
                     </div>
                     }
                 </section>
-                @if (alternateForms.length > 0) {
+                @if (isAlternateFormsLoading) {
                 <div class="alternate-forms-section">
-                    <h3 class="alternate-forms-title">Alternate Forms</h3>
+                    <div class="loading-placeholder">
+                        <div class="spinner"></div>
+                        <p>Loading alternative forms...</p>
+                    </div>
+                </div>
+                } @else if (alternateForms.length > 0) {
+                <div class="alternate-forms-section">
+                    <h3 class="alternate-forms-title">Alternative Forms</h3>
                     <div class="alternate-forms-list">
                         @for (form of alternateForms; track form.id) {
                         <a class="link" routerLink="/pokemon/{{ form.name }}" [queryParams]="getPreservedQueryParams()">
@@ -453,6 +467,7 @@
             <p-tabpanel value="1">
 
                 <section class="moves-section">
+                    @if (hasAvailableMoves()) {
                     <table class="moves-table">
                         <thead class="move-table-header">
                             <tr>
@@ -480,6 +495,11 @@
                             }
                         </tbody>
                     </table>
+                    } @else {
+                    <div class="no-moves">
+                        <p>Moves not available.</p>
+                    </div>
+                    }
                 </section>
 
             </p-tabpanel>

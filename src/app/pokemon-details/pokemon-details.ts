@@ -69,6 +69,8 @@ export class PokemonDetails implements OnInit, OnDestroy, AfterViewInit {
   eeveeTopRowCards: PokemonCard[] = [];
   eeveeBottomRowCards: PokemonCard[] = [];
   alternateForms: PokemonCard[] = [];
+  isEvolutionLoading: boolean = false;
+  isAlternateFormsLoading: boolean = false;
   animationKey: number = 0;
   previousPokemonId: number | undefined = undefined;
   activeEvoTab: string = "0";
@@ -178,6 +180,8 @@ export class PokemonDetails implements OnInit, OnDestroy, AfterViewInit {
       }
       this.displayedShinyIcon = "/materials/shiny-icon.svg";
       this.alternateForms = [];
+      this.isEvolutionLoading = true;
+      this.isAlternateFormsLoading = true;
 
       const specieName = this.formatDashedString(pokemonName);
 
@@ -193,6 +197,7 @@ export class PokemonDetails implements OnInit, OnDestroy, AfterViewInit {
       this.alternateForms = forms
         .filter(form => form.name.toLowerCase() !== currentName)
         .sort((a, b) => a.id - b.id);
+      this.isAlternateFormsLoading = false;
       this.audio = new Audio(this.pokemon.cryUrl);
       this.displayedSprite = this.pokemon.spriteUrl!;
       
@@ -206,13 +211,17 @@ export class PokemonDetails implements OnInit, OnDestroy, AfterViewInit {
       }
       this.previousPokemonId = this.pokemon.id;
 
-      if (specieName) {
-        this.evolutionChain = await this.pokemonService.getEvolutionChain(specieName, pokemonName);
+      try {
+        if (specieName) {
+          this.evolutionChain = await this.pokemonService.getEvolutionChain(specieName, pokemonName);
+        }
+        else {
+          this.evolutionChain = await this.pokemonService.getEvolutionChain(pokemonName, null);
+        }
+        this.updateEeveeFamilyCards();
+      } finally {
+        this.isEvolutionLoading = false;
       }
-      else {
-        this.evolutionChain = await this.pokemonService.getEvolutionChain(pokemonName, null);
-      }
-      this.updateEeveeFamilyCards();
 
       this.moves = await this.pokemonService.getPokemonMoves(pokemonName!);
       this.moves['levelMoves'] = this.moves['levelMoves'].sort((a, b) => a.learnedAt! - b.learnedAt!)
@@ -342,6 +351,20 @@ export class PokemonDetails implements OnInit, OnDestroy, AfterViewInit {
     }
 
     return this.eeveeFamily.includes(name);
+  }
+
+  hasAvailableMoves(): boolean {
+    const movesGroups = Object.values(this.moves);
+    if (!movesGroups || movesGroups.length === 0) {
+      return false;
+    }
+
+    return movesGroups.some(group => Array.isArray(group) && group.length > 0);
+  }
+
+  hasShinySprite(): boolean {
+    const shiny = this.pokemon.shinySpriteUrl ?? '';
+    return typeof shiny === 'string' && shiny.trim() !== '';
   }
 
   private updateEeveeFamilyCards(): void {
