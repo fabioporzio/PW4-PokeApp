@@ -1,4 +1,4 @@
-# PW4-PokeApp📱⚡️
+# PokeApp
 
 Benvenuto in **[PokeApp](https://pokedexapp3d.netlify.app/)**, un'applicazione Pokédex moderna e interattiva sviluppata con **Angular**.
 <br>
@@ -78,7 +78,6 @@ src/
 │   ├── search-bar/
 │   ├── services/
 │   ├── types/
-│   └── 
 ├── index.html
 ├── main.ts
 └── styles.css
