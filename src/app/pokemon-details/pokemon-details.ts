@@ -71,6 +71,8 @@ export class PokemonDetails implements OnInit, OnDestroy, AfterViewInit {
   alternateForms: PokemonCard[] = [];
   isEvolutionLoading: boolean = false;
   isAlternateFormsLoading: boolean = false;
+  isMovesLoading: boolean = false;
+  isAbilitiesLoading: boolean = false;
   animationKey: number = 0;
   previousPokemonId: number | undefined = undefined;
   activeEvoTab: string = "0";
@@ -224,12 +226,24 @@ export class PokemonDetails implements OnInit, OnDestroy, AfterViewInit {
         this.isEvolutionLoading = false;
       }
 
-      this.moves = await this.pokemonService.getPokemonMoves(pokemonName!);
-      console.log(this.moves)
-      this.moves['levelMoves'] = this.moves['levelMoves'].sort((a, b) => a.learnedAt! - b.learnedAt!)
+      this.isMovesLoading = true;
+      try {
+        this.moves = await this.pokemonService.getPokemonMoves(pokemonName!);
+        if (this.moves['levelMoves']) {
+          this.moves['levelMoves'] = this.moves['levelMoves'].sort((a, b) => (a.learnedAt ?? 0) - (b.learnedAt ?? 0));
+        }
+      } finally {
+        this.isMovesLoading = false;
+      }
+      console.log(this.moves);
 
-      this.abilities = await this.pokemonService.getPokemonAbilities(pokemonName!);
-      console.log(this.abilities);
+      this.isAbilitiesLoading = true;
+      try {
+        this.abilities = await this.pokemonService.getPokemonAbilities(pokemonName!);
+        console.log(this.abilities);
+      } finally {
+        this.isAbilitiesLoading = false;
+      }
 
       this.damageRelations = await this.pokemonService.getPokemonDamageRelations(this.pokemon.types!)
       console.log(this.damageRelations)
@@ -362,6 +376,10 @@ export class PokemonDetails implements OnInit, OnDestroy, AfterViewInit {
     }
 
     return movesGroups.some(group => Array.isArray(group) && group.length > 0);
+  }
+
+  hasAbilities(): boolean {
+    return Array.isArray(this.abilities) && this.abilities.length > 0;
   }
 
   hasShinySprite(): boolean {

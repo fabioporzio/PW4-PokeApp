@@ -186,6 +186,12 @@
                             </p-tabpanel>
                             <p-tabpanel value="2">
                                 <section class="abilities-section">
+                                    @if (isAbilitiesLoading) {
+                                    <div class="loading-placeholder">
+                                        <div class="spinner"></div>
+                                        <p>Loading abilities...</p>
+                                    </div>
+                                    } @else if (hasAbilities()) {
                                     <table class="abilities-table">
                                         <thead class="abilities-table-header">
                                             <tr>
@@ -202,6 +208,11 @@
                                             }
                                         </tbody>
                                     </table>
+                                    } @else {
+                                    <div class="no-abilities">
+                                        <p>Abilities not available.</p>
+                                    </div>
+                                    }
                                 </section>
                             </p-tabpanel>
                         </p-tabpanels>
@@ -467,7 +478,12 @@
             <p-tabpanel value="1">
 
                 <section class="moves-section">
-                    @if (hasAvailableMoves()) {
+                    @if (isMovesLoading) {
+                    <div class="loading-placeholder">
+                        <div class="spinner"></div>
+                        <p>Loading moves...</p>
+                    </div>
+                    } @else if (hasAvailableMoves()) {
                     <table class="moves-table">
                         <thead class="move-table-header">
                             <tr>
