@@ -193,6 +193,7 @@ export class PokemonDetails implements OnInit, OnDestroy, AfterViewInit {
       else {
         this.pokemon = await this.pokemonService.getPokemon(pokemonName, pokemonName);
       }
+      console.log(this.pokemon)
 
       const forms = this.pokemon.forms ?? [];
       const currentName = this.pokemon.name?.toLowerCase() ?? "";
@@ -234,6 +235,7 @@ export class PokemonDetails implements OnInit, OnDestroy, AfterViewInit {
       } finally {
         this.isMovesLoading = false;
       }
+      console.log(this.moves);
 
       this.isAbilitiesLoading = true;
       try {
