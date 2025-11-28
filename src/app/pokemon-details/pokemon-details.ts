@@ -333,7 +333,15 @@ export class PokemonDetails implements OnInit, OnDestroy, AfterViewInit {
 
   isCurrentPokemonInEeveeFamily(): boolean {
     const name = this.pokemon.name?.toLowerCase();
-    return !!name && this.eeveeFamily.includes(name);
+    if (!name) {
+      return false;
+    }
+
+    if (name.includes('eevee')) {
+      return true;
+    }
+
+    return this.eeveeFamily.includes(name);
   }
 
   private updateEeveeFamilyCards(): void {
