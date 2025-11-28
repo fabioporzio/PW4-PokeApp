@@ -658,7 +658,7 @@ a {
     flex-wrap: nowrap;
     justify-content: center;
     align-items: center;
-    animation: _ngcontent-ng-c3695095422_fadeInDown 0.6s ease;
+    animation: fadeInDown 0.6s ease;
 }
 
 
@@ -1120,7 +1120,7 @@ a {
     flex-wrap: nowrap;
     align-items: center;
     justify-content: space-between;
-    animation: _ngcontent-ng-c3695095422_fadeInDown 0.6s ease;
+    animation: fadeInDown 0.6s ease;
 }
 
 .stat-name {
@@ -1161,7 +1161,7 @@ a {
     flex-direction: column;
     flex-wrap: nowrap;
     align-items: center;
-    animation: _ngcontent-ng-c3695095422_fadeInDown 0.6s ease;
+    animation: fadeInDown 0.6s ease;
 }
 
 .moves-section {
@@ -1175,7 +1175,7 @@ a {
     flex-direction: column;
     align-items: center;
 
-    animation: _ngcontent-ng-c3695095422_fadeInDown 0.6s ease;
+    animation: fadeInDown 0.6s ease;
 }
 
 .moves-table {
@@ -1264,6 +1264,7 @@ a {
     align-items: center;
     width: 100%;
     height: 100%;
+    animation: fadeInDown 0.6s ease;
 }
 
 .w-s-container2 {
