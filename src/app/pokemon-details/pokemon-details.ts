@@ -14,11 +14,12 @@ import { ProgressBarModule } from 'primeng/progressbar';
 import { DamageRelations } from '../models/damage-relations';
 import { HamburgerMenu } from '../hamburger-menu/hamburger-menu';
 import { PokemonCard } from '../models/pokemonCard';
+import { Footer } from "../footer/footer";
 
 
 @Component({
   selector: 'app-pokemon-details',
-  imports: [NavBar, RouterLink, DivGlass, TabsModule, SelectModule, TableModule, ProgressBarModule,HamburgerMenu],
+  imports: [NavBar, RouterLink, DivGlass, TabsModule, SelectModule, TableModule, ProgressBarModule, HamburgerMenu, Footer],
   templateUrl: './pokemon-details.html',
   styleUrl: './pokemon-details.css',
 })
