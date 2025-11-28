@@ -1,4 +1,4 @@
-<div class="super-poke-container">
+<div #swipeContainer class="super-poke-container">
 
     <div class="super-duper-container">
         <div class="super-left">
@@ -8,7 +8,7 @@
 
         <div class="super-right"></div>
     </div>
-    <div class="blur-container">
+    <div #blurContainer class="blur-container">
         <app-nav-bar id="nav" class="only-desktop"></app-nav-bar>
         <app-hamburger-menu class="only-mobile"></app-hamburger-menu>
         <div class="container-pokemon-details">
@@ -42,7 +42,7 @@
 
                     </div>
                     <img src="/materials/poke-ball-big.webp" class="ball">
-                    <img class="pokemon-img-front" src="{{displayedSprite}}" alt="{{pokemon.name}}'s sprite">
+                    <img #pokemonImg class="pokemon-img-front pokemon-animate" [attr.data-animation-key]="animationKey" src="{{displayedSprite}}" alt="{{pokemon.name}}'s sprite">
                 </div>
                 @if (pokemon.id) {
                 <div class="button-next">
@@ -63,7 +63,7 @@
                 }
 
             </div>
-            <div class="right">
+            <div #rightContainer class="right">
                 <div class="hed">
                     <h1 class="poke-name">{{capitalizeFirstLetter(pokemon.name)}}</h1>
                     <img (click)="play()" class="sound" src="/materials/sound.svg">
@@ -263,7 +263,7 @@
         </div>
     </div>
 </div>
-<div class="poke-evo-moves-container">
+<div #pokeEvoMovesContainer class="poke-evo-moves-container">
     <p-tabs value="1">
         <p-tablist>
             <app-div-glass class="variant-section-info">
