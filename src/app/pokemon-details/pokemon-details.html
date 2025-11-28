@@ -309,24 +309,24 @@
                     @else {
                     <div class="evolution-chain-container">
                         <div class="first-stage">
-                            <a class="link" routerLink="/pokemon/{{ evolutionChain.firstStage?.pokemonCard?.name }}">
+                            <a class="link" routerLink="/pokemon/{{ evolutionChain.firstStage?.name }}">
                                 <app-div-glass class="variant-pokemon-card-evo">
                                     <div
-                                        class="pokemon-sprite type-{{evolutionChain.firstStage?.pokemonCard?.types?.[0]?.name}}">
-                                        <img src="{{ evolutionChain.firstStage?.pokemonCard?.spriteUrl }}"
-                                            alt="{{ capitalizeFirstLetter(evolutionChain.firstStage?.pokemonCard?.name!) }}'s sprite.">
+                                        class="pokemon-sprite type-{{evolutionChain.firstStage?.types?.[0]?.name}}">
+                                        <img src="{{ evolutionChain.firstStage?.spriteUrl }}"
+                                            alt="{{ capitalizeFirstLetter(evolutionChain.firstStage?.name!) }}'s sprite.">
                                     </div>
 
                                     <div class="pokemon-data">
                                         <div class="pokemon-overview">
                                             <span class="pokemon-number">#{{
-                                                evolutionChain.firstStage?.pokemonCard?.id }}</span>
+                                                evolutionChain.firstStage?.id }}</span>
                                             <span class="pokemon-name">{{
-                                                capitalizeFirstLetter(evolutionChain.firstStage?.pokemonCard?.name!)
+                                                capitalizeFirstLetter(evolutionChain.firstStage?.name!)
                                                 }}</span>
                                         </div>
                                         <div class="pokemon-types">
-                                            @for (type of evolutionChain.firstStage?.pokemonCard?.types; track
+                                            @for (type of evolutionChain.firstStage?.types; track
                                             $index) {
                                             <img class="pokemon-type" src="/materials/types-icons/{{ type.name }}.webp"
                                                 alt=" {{capitalizeFirstLetter(type.name)}}'s icon.">
@@ -346,22 +346,22 @@
 
 
 
-                                <a class="link" routerLink="/pokemon/{{ secondStage.pokemonCard.name }}">
+                                <a class="link" routerLink="/pokemon/{{ secondStage.name }}">
                                     <app-div-glass class="variant-pokemon-card-evo">
-                                        <div class="pokemon-sprite type-{{secondStage.pokemonCard.types[0].name}}">
-                                            <img src="{{ secondStage.pokemonCard.spriteUrl }}"
-                                                alt="{{ capitalizeFirstLetter(secondStage.pokemonCard.name) }}'s sprite.">
+                                        <div class="pokemon-sprite type-{{secondStage.types[0].name}}">
+                                            <img src="{{ secondStage.spriteUrl }}"
+                                                alt="{{ capitalizeFirstLetter(secondStage.name) }}'s sprite.">
                                         </div>
 
                                         <div class="pokemon-data">
                                             <div class="pokemon-overview">
-                                                <span class="pokemon-number">#{{ secondStage.pokemonCard.id
+                                                <span class="pokemon-number">#{{ secondStage.id
                                                     }}</span>
                                                 <span class="pokemon-name">{{
-                                                    capitalizeFirstLetter(secondStage.pokemonCard.name) }}</span>
+                                                    capitalizeFirstLetter(secondStage.name) }}</span>
                                             </div>
                                             <div class="pokemon-types">
-                                                @for (type of secondStage.pokemonCard.types; track $index) {
+                                                @for (type of secondStage.types; track $index) {
                                                 <img class="pokemon-type"
                                                     src="/materials/types-icons/{{ type.name }}.webp"
                                                     alt=" {{capitalizeFirstLetter(type.name)}}'s icon.">
@@ -386,21 +386,21 @@
 
 
 
-                                <a class="link" routerLink="/pokemon/{{ thirdStage.pokemonCard.name }}">
+                                <a class="link" routerLink="/pokemon/{{ thirdStage.name }}">
                                     <app-div-glass class="variant-pokemon-card-evo">
-                                        <div class="pokemon-sprite type-{{ thirdStage.pokemonCard.types[0].name }}">
-                                            <img src="{{ thirdStage.pokemonCard.spriteUrl }}"
-                                                alt="{{ capitalizeFirstLetter(thirdStage.pokemonCard.name) }}'s sprite.">
+                                        <div class="pokemon-sprite type-{{ thirdStage.types[0].name }}">
+                                            <img src="{{ thirdStage.spriteUrl }}"
+                                                alt="{{ capitalizeFirstLetter(thirdStage.name) }}'s sprite.">
                                         </div>
 
                                         <div class="pokemon-data">
                                             <div class="pokemon-overview">
-                                                <span class="pokemon-number">#{{ thirdStage.pokemonCard.id }}</span>
+                                                <span class="pokemon-number">#{{ thirdStage.id }}</span>
                                                 <span class="pokemon-name">{{
-                                                    capitalizeFirstLetter(thirdStage.pokemonCard.name) }}</span>
+                                                    capitalizeFirstLetter(thirdStage.name) }}</span>
                                             </div>
                                             <div class="pokemon-types">
-                                                @for (type of thirdStage.pokemonCard.types; track $index) {
+                                                @for (type of thirdStage.types; track $index) {
                                                 <img class="pokemon-type"
                                                     src="/materials/types-icons/{{ type.name }}.webp"
                                                     alt=" {{capitalizeFirstLetter(type.name)}}'s icon.">
