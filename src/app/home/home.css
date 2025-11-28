@@ -19,7 +19,7 @@
 }
 
 .text-hero {
-  font-size: 100px;
+  font-size: 65px;
   animation: fadeInSlide 0.8s ease;
 }
 
@@ -675,6 +675,9 @@
    } 
    .variant-pokedex .pokedex-device {
     left: 1rem;
+   }
+   .variant-types .types-device {
+    left: -4.4rem;
    }
   }
 
