@@ -1186,7 +1186,19 @@ a {
     margin: 0 auto;
     z-index: 3000;
 }
-
+@media (max-width: 1393px ) {
+    .eevee-evolution-layout{
+        flex-direction: column;
+    }
+    #eevee-arrow{
+        rotate:90deg;
+    }
+}
+@media (max-width:983px ){
+    .eevee-evolution-layout{
+        transform: scale(0.7); 
+    }
+}
 @media (max-width: 768px) {
     .moves-section {
         display: block;
@@ -1293,7 +1305,6 @@ a {
     width: 100%;
     height: auto;
     gap: 10px;
-    padding-bottom: 25px;
 
 }
 
@@ -1982,7 +1993,15 @@ a {
         transition: transform 0.3s ease, filter 0.3s ease;
     }
 }
-
+@media(max-width: 548px){
+    .eevee-evolutions-groups{
+        display: grid;
+        grid-template-columns: repeat(2, auto);
+    }
+    .eevee-row{
+        flex-direction: column;
+    }
+}
 @media (max-width: 520px) {
     .button-next {
         top: 77.2vw;

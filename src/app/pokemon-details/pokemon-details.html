@@ -226,7 +226,7 @@
                     <div class="eevee-evolution-layout">
                         @if (eeveeBaseCard) {
                         <a class="link" routerLink="/pokemon/{{ eeveeBaseCard.name }}">
-                            <app-div-glass class="variant-pokemon-card eevee-card">
+                            <app-div-glass class="variant-eevee-card">
                                 <div class="pokemon-sprite type-{{eeveeBaseCard.types[0].name}}">
                                     <img src="{{ eeveeBaseCard.spriteUrl }}"
                                         alt="{{ capitalizeFirstLetter(eeveeBaseCard.name) }}'s sprite.">
@@ -248,13 +248,13 @@
                         </a>
                         }
                         <div class="eevee-arrow">
-                            <i class="pi pi-chevron-right" aria-hidden="true"></i>
+                            <i class="pi pi-chevron-right" id="eevee-arrow" aria-hidden="true"></i>
                         </div>
                         <div class="eevee-evolutions-groups">
                             <div class="eevee-row eevee-row-top">
                                 @for (card of eeveeTopRowCards; track card.id) {
                                 <a class="link" routerLink="/pokemon/{{ card.name }}">
-                                    <app-div-glass class="variant-pokemon-card eevee-card">
+                                    <app-div-glass class="variant-eevee-card">
                                         <div class="pokemon-sprite type-{{card.types[0].name}}">
                                             <img src="{{ card.spriteUrl }}"
                                                 alt="{{ capitalizeFirstLetter(card.name) }}'s sprite.">
@@ -280,7 +280,7 @@
                             <div class="eevee-row eevee-row-bottom">
                                 @for (card of eeveeBottomRowCards; track card.id) {
                                 <a class="link" routerLink="/pokemon/{{ card.name }}">
-                                    <app-div-glass class="variant-pokemon-card eevee-card">
+                                    <app-div-glass class="variant-eevee-card">
                                         <div class="pokemon-sprite type-{{card.types[0].name}}">
                                             <img src="{{ card.spriteUrl }}"
                                                 alt="{{ capitalizeFirstLetter(card.name) }}'s sprite.">
