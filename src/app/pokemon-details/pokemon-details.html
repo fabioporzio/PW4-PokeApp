@@ -1,4 +1,4 @@
-<div #swipeContainer class="super-poke-container">
+<div #swipeContainer class="super-poke-container" (touchstart)="onTouchStart($event)" (touchend)="onTouchEnd($event)">
 
     <div class="super-duper-container">
         <div class="super-left">
@@ -82,7 +82,7 @@
                         <p-tablist>
                             <p-tab value="0">About</p-tab>
                             <p-tab value="1">Stats</p-tab>
-                            <p-tab value="2">Strengths & <br> Weaknesses</p-tab>
+                            <p-tab value="2">Abilities</p-tab>
                         </p-tablist>
                         <p-tabpanels>
                             <p-tabpanel value="0">
@@ -183,78 +183,24 @@
                                 </section>
                             </p-tabpanel>
                             <p-tabpanel value="2">
-                                <div class="w-s-container">
-                                    <div class="w-s-container2">
-                                        <div class="s-container">
-                                            @if (damageRelations.fourTimesDamageFrom) {
-                                            <p>Four times damage from :</p>
-                                            <div class="cont">
-                                                @for (item of damageRelations.fourTimesDamageFrom; track $index) {
-                                                <div class="container{{$index}}11 type-{{item}}2">
-                                                    <img class="pokemon-type" id="poke-icon1"
-                                                        src="/materials/types-icons/{{item}}.svg">
-                                                    <p id="type-text1">{{item}}</p>
-                                                </div>
-                                                }
-                                            </div>
+                                <section class="abilities-section">
+                                    <table class="abilities-table">
+                                        <thead class="abilities-table-header">
+                                            <tr>
+                                                <th>Number</th>
+                                                <th>Name</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @for (ability of abilities; track $index) {
+                                            <tr>
+                                                <td>{{$index+1}}</td>
+                                                <td>{{capitalizeAndSplitDashedStrings(ability.name)}}</td>
+                                            </tr>
                                             }
-
-                                            @if (damageRelations.twoTimeDamageFrom) {
-                                            <p>Two times damage from :</p>
-                                            <div class="cont">
-                                                @for (item of damageRelations.twoTimeDamageFrom; track $index) {
-                                                <div class="container{{$index}}11 type-{{item}}2">
-                                                    <img class="pokemon-type" id="poke-icon1"
-                                                        src="/materials/types-icons/{{item}}.svg">
-                                                    <p id="type-text1">{{item}}</p>
-                                                </div>
-                                                }
-                                            </div>
-                                            }
-                                        </div>
-                                        <div class="w2-container">
-                                            @if (damageRelations.halfDamageFrom) {
-                                            <p>Half damage from :</p>
-                                            <div class="cont">
-
-                                                @for (item of damageRelations.halfDamageFrom; track $index) {
-                                                <div class="container{{$index}}11 type-{{item}}2">
-                                                    <img class="pokemon-type" id="poke-icon11"
-                                                        src="/materials/types-icons/{{item}}.svg">
-                                                    <p id="type-text1">{{item}}</p>
-                                                </div>
-                                                }
-                                            </div>
-                                            }
-
-                                            @if (damageRelations.oneFourthDamageFrom) {
-                                            <p>One fourth damage from :</p>
-                                            <div class="cont">
-                                                @for (item of damageRelations.oneFourthDamageFrom; track $index) {
-                                                <div class="container{{$index}}11 type-{{item}}2">
-                                                    <img class="pokemon-type" id="poke-icon11"
-                                                        src="/materials/types-icons/{{item}}.svg">
-                                                    <p id="type-text1">{{item}}</p>
-                                                </div>
-                                                }
-                                            </div>
-                                            }
-
-                                            @if (damageRelations.noDamageFrom) {
-                                            <p>No damage from :</p>
-                                            <div class="cont">
-                                                @for (item of damageRelations.noDamageFrom; track $index) {
-                                                <div class="container{{$index}}11 type-{{item}}2">
-                                                    <img class="pokemon-type" id="poke-icon1"
-                                                        src="/materials/types-icons/{{item}}.svg">
-                                                    <p id="type-text1">{{item}}</p>
-                                                </div>
-                                                }
-                                            </div>
-                                            }
-                                        </div>
-                                    </div>
-                                </div>
+                                        </tbody>
+                                    </table>
+                                </section>
                             </p-tabpanel>
                         </p-tabpanels>
                     </p-tabs>
@@ -264,16 +210,16 @@
     </div>
 </div>
 <div #pokeEvoMovesContainer class="poke-evo-moves-container">
-    <p-tabs value="1">
+    <p-tabs [(value)]="activeEvoTab">
         <p-tablist>
             <app-div-glass class="variant-section-info">
-                <p-tab class="section-info" value="0">Moves</p-tab>
-                <p-tab class="section-info" value="1">Evolution Line</p-tab>
-                <p-tab class="section-info" value="2">Abilities</p-tab>
+                <p-tab class="section-info" value="0">Evolution Line</p-tab>
+                <p-tab class="section-info" value="1">Moves</p-tab>
+                <p-tab class="section-info" value="2">Strengths & Weaknesses</p-tab>
             </app-div-glass>
         </p-tablist>
         <p-tabpanels>
-            <p-tabpanel value="1">
+            <p-tabpanel value="0">
 
                 <section class="evolution-chain-section">
                     @if (isCurrentPokemonInEeveeFamily()) {
@@ -474,7 +420,7 @@
                 </section>
 
             </p-tabpanel>
-            <p-tabpanel value="0">
+            <p-tabpanel value="1">
 
                 <section class="moves-section">
                     <table class="moves-table">
@@ -508,24 +454,80 @@
 
             </p-tabpanel>
             <p-tabpanel value="2">
-                <section class="abilities-section">
-                    <table class="abilities-table">
-                        <thead class="abilities-table-header">
-                            <tr>
-                                <th>Number</th>
-                                <th>Name</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @for (ability of abilities; track $index) {
-                            <tr>
-                                <td>{{$index+1}}</td>
-                                <td>{{capitalizeAndSplitDashedStrings(ability.name)}}</td>
-                            </tr>
-                            }
-                        </tbody>
-                    </table>
-                </section>
+                <app-div-glass class="variant-s-w">
+                    <div class="w-s-container">
+                        <div class="w-s-container2">
+                            <div class="s-container">
+                                @if (damageRelations.fourTimesDamageFrom) {
+                                <p>Four times damage from :</p>
+                                <div class="cont">
+                                    @for (item of damageRelations.fourTimesDamageFrom; track $index) {
+                                    <div class="container{{$index}}11 type-{{item}}2">
+                                        <img class="pokemon-type sw-icon-1"
+                                            src="/materials/types-icons/{{item}}.svg">
+                                        <p class="sw-text">{{item}}</p>
+                                    </div>
+                                    }
+                                </div>
+                                }
+
+                                @if (damageRelations.twoTimeDamageFrom) {
+                                <p>Two times damage from :</p>
+                                <div class="cont">
+                                    @for (item of damageRelations.twoTimeDamageFrom; track $index) {
+                                    <div class="container{{$index}}11 type-{{item}}2">
+                                        <img class="pokemon-type sw-icon-1"
+                                            src="/materials/types-icons/{{item}}.svg">
+                                        <p class="sw-text">{{item}}</p>
+                                    </div>
+                                    }
+                                </div>
+                                }
+                            </div>
+                            <div class="w2-container">
+                                @if (damageRelations.halfDamageFrom) {
+                                <p>Half damage from :</p>
+                                <div class="cont">
+
+                                    @for (item of damageRelations.halfDamageFrom; track $index) {
+                                    <div class="container{{$index}}11 type-{{item}}2">
+                                        <img class="pokemon-type sw-icon-11"
+                                            src="/materials/types-icons/{{item}}.svg">
+                                        <p class="sw-text">{{item}}</p>
+                                    </div>
+                                    }
+                                </div>
+                                }
+
+                                @if (damageRelations.oneFourthDamageFrom) {
+                                <p>One fourth damage from :</p>
+                                <div class="cont">
+                                    @for (item of damageRelations.oneFourthDamageFrom; track $index) {
+                                    <div class="container{{$index}}11 type-{{item}}2">
+                                        <img class="pokemon-type sw-icon-11"
+                                            src="/materials/types-icons/{{item}}.svg">
+                                        <p class="sw-text">{{item}}</p>
+                                    </div>
+                                    }
+                                </div>
+                                }
+
+                                @if (damageRelations.noDamageFrom) {
+                                <p>No damage from :</p>
+                                <div class="cont">
+                                    @for (item of damageRelations.noDamageFrom; track $index) {
+                                    <div class="container{{$index}}11 type-{{item}}2">
+                                        <img class="pokemon-type sw-icon-1"
+                                            src="/materials/types-icons/{{item}}.svg">
+                                        <p class="sw-text">{{item}}</p>
+                                    </div>
+                                    }
+                                </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </app-div-glass>
             </p-tabpanel>
         </p-tabpanels>
     </p-tabs>

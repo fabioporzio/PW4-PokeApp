@@ -240,7 +240,7 @@
 }
 
 :host(app-div-glass.variant-section-info) .glass-card {
-  width: 480px;
+  width: 550px;
   height: 50px;
   display: flex;
   flex-direction: row;
@@ -520,26 +520,30 @@
   }
 }
 
-:host(app-div-glass.variant-section-info) .glass-card {
-  width: 84vw;
-  height: 40px;
+:host(app-div-glass.variant-s-w) .glass-card {
+  width: 90%;
+  height: auto;
+  min-height: 400px;
   display: flex;
-  flex-direction: row;
-  align-items: center;
   justify-content: center;
-  gap: 50px;
+  align-items: flex-start;
+  padding: 40px;
+  margin: 0 auto;
 }
 
-@media (max-width: 476px) and (min-width: 375px) {
-  :host(app-div-glass.variant-section-info) .glass-card {
-    width: 371px;
+@media (max-width: 992px) {
+  :host(app-div-glass.variant-s-w) .glass-card {
+    width: 100%;
+    padding: 20px;
   }
 }
 
-@media (max-width: 374px) and (min-width: 320px) {
+@media (max-width: 576px) {
   :host(app-div-glass.variant-section-info) .glass-card {
-    width: 320px;
-    gap: 28px;
+    width: 96vw;
+    gap: 2px;
+    padding: 0 4px;
+    justify-content: space-evenly;
   }
 }
 

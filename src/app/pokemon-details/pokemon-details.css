@@ -5,7 +5,6 @@ a {
 }
 
 .super-poke-container {
-    min-height: calc(100vh - 70px);
     height: auto;
     /* Migliora l'esperienza touch per lo swipe */
     touch-action: pan-y;
@@ -412,8 +411,7 @@ a {
     /* deve essere TRASPARENTE */
     backdrop-filter: blur(60px);
     -webkit-backdrop-filter: blur(60px);
-    min-height: 110vh;
-    height: auto;
+    height: 110vh;
 }
 
 .left {
@@ -594,18 +592,20 @@ a {
     padding: 10px;
 }
 
-.container01,
-.container11,
-.container21,
-.container31,
-.container41,
-.container51 {
+.cont > div,
+.cont .type-flying2,
+.cont .type-steel2,
+.cont .type-poison2 {
     display: flex;
     flex-direction: row;
     border: 1px solid;
-    border-radius: 24px;
+    border-radius: 50px;
     align-items: center;
-    padding: 7px;
+    padding: 5px 5px;
+    gap: 8px;
+    height: 32px;
+    width: 100px;
+    justify-content: center;
 }
 
 #poke-icon0,
@@ -779,8 +779,8 @@ a {
 .cont {
     display: grid;
     grid-template-columns: repeat(6, auto);
-    gap: 10px;
-    font-size: 14px;
+    gap: 20px;
+    font-size: 20px;
 }
 
 .pokemon-sprite::before {
@@ -934,93 +934,93 @@ a {
 }
 
 .type-bug2 {
-    color: #A7B723;
-    border-color: #A7B723;
+    color: #A7B723 !important;
+    border-color: #A7B723 !important;
 }
 
 .type-dark2 {
-    color: #75574C;
-    border-color: #75574C;
+    color: #75574C !important;
+    border-color: #75574C !important;
 }
 
 .type-dragon2 {
-    color: #7037FF;
-    border-color: #7037FF;
+    color: #7037FF !important;
+    border-color: #7037FF !important;
 }
 
 .type-electric2 {
-    color: #F9CF30;
-    border-color: #F9CF30;
+    color: #F9CF30 !important;
+    border-color: #F9CF30 !important;
 }
 
 .type-fairy2 {
-    color: #E69EAC;
-    border-color: #E69EAC;
+    color: #E69EAC !important;
+    border-color: #E69EAC !important;
 }
 
 .type-fighting2 {
-    color: #C12239;
-    border-color: #C12239;
+    color: #C12239 !important;
+    border-color: #C12239 !important;
 }
 
 .type-fire2 {
-    color: #F57D31;
-    border-color: #F57D31;
+    color: #F57D31 !important;
+    border-color: #F57D31 !important;
 }
 
 .type-flying2 {
-    color: #A891EC;
-    border-color: #A891EC;
+    color: #A891EC !important;
+    border-color: #A891EC !important;
 }
 
 .type-ghost2 {
-    color: #70559B;
-    border-color: #70559B;
+    color: #70559B !important;
+    border-color: #70559B !important;
 }
 
 .type-normal2 {
-    color: #AAA67F;
-    border-color: #AAA67F;
+    color: #AAA67F !important;
+    border-color: #AAA67F !important;
 }
 
 .type-grass2 {
-    color: #5DBF63;
-    border-color: #5DBF63;
+    color: #5DBF63 !important;
+    border-color: #5DBF63 !important;
 }
 
 .type-ground2 {
-    color: #DEC16B;
-    border-color: #DEC16B;
+    color: #DEC16B !important;
+    border-color: #DEC16B !important;
 }
 
 .type-ice2 {
-    color: #9AD6DF;
-    border-color: #9AD6DF;
+    color: #9AD6DF !important;
+    border-color: #9AD6DF !important;
 }
 
 .type-poison2 {
-    color: #A43E9E;
-    border-color: #A43E9E;
+    color: #A43E9E !important;
+    border-color: #A43E9E !important;
 }
 
 .type-psychic2 {
-    color: #FB5584;
-    border-color: #FB5584;
+    color: #FB5584 !important;
+    border-color: #FB5584 !important;
 }
 
 .type-rock2 {
-    color: #B69E31;
-    border-color: #B69E31;
+    color: #B69E31 !important;
+    border-color: #B69E31 !important;
 }
 
 .type-steel2 {
-    color: #B7B9D0;
-    border-color: #B7B9D0;
+    color: #B7B9D0 !important;
+    border-color: #B7B9D0 !important;
 }
 
 .type-water2 {
-    color: #6493EB;
-    border-color: #6493EB;
+    color: #6493EB !important;
+    border-color: #6493EB !important;
 }
 
 
@@ -1077,6 +1077,8 @@ a {
 
 ::ng-deep .p-tab-active {
     color: white !important;
+    background: rgba(217, 217, 217, 0.20) !important;
+    border-radius: 12px;
 }
 
 .sound {
@@ -1146,10 +1148,8 @@ a {
     transition: width 0.4s ease;
 }
 
-.moves-section,
 .abilities-section {
     font-size: 14px;
-    width: 100%;
     width: 100%;
     padding-left: 28px;
     padding-right: 28px;
@@ -1163,11 +1163,41 @@ a {
     animation: _ngcontent-ng-c16280353_fadeInDown 0.6s ease;
 }
 
+.moves-section {
+    font-size: 14px;
+    width: 100%;
+    padding: 0 28px;
+    gap: 32px;
+    margin-bottom: 36px;
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+    animation: _ngcontent-ng-c16280353_fadeInDown 0.6s ease;
+}
+
 .moves-table {
     border-collapse: separate;
     border-spacing: 0 10px;
     width: 90%;
     text-align: center;
+    margin: 0 auto;
+    z-index: 3000;
+}
+
+@media (max-width: 768px) {
+    .moves-section {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 0 10px;
+    }
+    
+    .moves-table {
+        width: 100%;
+        min-width: 600px;
+    }
 }
 
 .abilities-table {
@@ -1204,6 +1234,7 @@ a {
 }
 
 .poke-evo-moves-container {
+    margin-top: -180px;
     background-color: black;
     width: 100%;
     z-index: 1;
@@ -1235,32 +1266,61 @@ a {
 }
 
 .w-s-container2 {
-    margin-top: -12px;
+    margin-top: 0px;
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
     width: 100%;
     height: 100%;
+    gap: 40px;
 }
 
-.w2-container,
-.s-container {
+.w2-container {
     display: flex;
     flex-direction: column;
-    width: 80%;
-    height: 50%;
+    width: 100%;
+    height: auto;
     gap: 10px;
     padding-bottom: 25px;
 }
 
-#poke-icon11 {
-    width: 15px;
+.s-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    gap: 10px;
+    padding-bottom: 25px;
+
+}
+
+@media (max-width: 992px) {
+    .w-s-container2 {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .s-container {
+        padding-left: 3;
+    }
+}
+
+.sw-icon-11 {
+    width: 20px;
+    height: 20px;
     padding: 2px;
 }
 
-#type-text11 {
-    font-size: 12px;
+.sw-text {
+    font-size: 14px;
+}
+
+.sw-icon-1 {
+    width: 20px;
+    height: 20px;
+    padding: 2px;
 }
 
 @media (max-width: 1200px) {
@@ -1497,6 +1557,19 @@ a {
 }
 
 @media (max-width: 992px) {
+    .super-poke-container {
+        height: auto;
+        min-height: calc(100vh - 70px);
+        touch-action: pan-y;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .blur-container {
+        height: auto;
+        min-height: auto;
+        padding-bottom: 40px;
+    }
+
     .element-frame1 {
         visibility: hidden;
     }
@@ -1619,7 +1692,7 @@ a {
     }
 
     .poke-evo-moves-container {
-        margin-top: 0;
+        margin-top: -30px;
     }
 
     .evolution-chain-container {
@@ -1647,7 +1720,7 @@ a {
     }
 
     .poke-evo-moves-container {
-        margin-top: 0;
+        margin-top: -30px;
     }
 }
 
@@ -1671,7 +1744,7 @@ a {
     }
 
     .poke-evo-moves-container {
-        margin-top: 0;
+        margin-top: -30px;
     }
 
     .evolution-chain-container {
@@ -1728,7 +1801,7 @@ a {
     }
 
     .blur-container {
-        min-height: 100vh;
+        min-height: auto;
         height: auto;
     }
 
@@ -1737,7 +1810,7 @@ a {
     }
 
     ::ng-deep .p-tablist-tab-list {
-        gap: 6vw !important;
+        gap: 3vw !important;
         font-size: 16px;
     }
 
@@ -1750,7 +1823,7 @@ a {
     }
 
     .poke-evo-moves-container {
-        margin-top: 0;
+        margin-top: -30px;
     }
 }
 
@@ -1830,9 +1903,15 @@ a {
     }
 
     ::ng-deep .p-tablist-tab-list {
-        padding: 4vw !important;
-        gap: 10vw !important;
-        font-size: 3vw;
+        padding: 2vw !important;
+        gap: 1vw !important;
+        font-size: 3.2vw;
+        justify-content: space-evenly !important;
+        width: 100%;
+    }
+
+    .section-info {
+        padding: 4px 6px !important;
     }
 
     .description-container {
@@ -1865,7 +1944,7 @@ a {
     }
 
     .poke-evo-moves-container {
-        margin-top: 0;
+        margin-top: -30px;
     }
 
     .evolution-chain-container {
@@ -1925,13 +2004,52 @@ a {
         font-size: 3.5vw;
     }
 
+    .cont {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 15px;
+        font-size: 14px;
+        justify-content: center;
+        margin-top: 15px;
+        margin-bottom: 35px;
+    }
+
+    .cont>div {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        border: 1px solid;
+        border-radius: 50px;
+        padding: 5px 5px;
+        gap: 8px;
+        height: 32px;
+        width: 100px;
+        justify-content: center;
+    }
+
     .cont .pokemon-type {
-        width: 4vw !important;
+        width: 25px !important;
         height: auto;
     }
 
+    .sw-icon-11 {
+        width: 20px;
+        padding: 2px;
+    }
+
+    .sw-text {
+        font-size: 14px;
+    }
+
+    .sw-icon-1 {
+        width: 20px;
+        height: 20px;
+        padding-right: 4px;
+    }
+
     .poke-evo-moves-container {
-        margin-top: 0;
+        margin-top: -30px;
     }
 
     .pokemon-sprite>img {
@@ -1953,7 +2071,7 @@ a {
 }
 @media (max-width: 640px) and (min-width: 577px){
     .poke-evo-moves-container {
-        margin-top: 0;
+        margin-top: -30px;
     }
 }
 @media (max-width: 431px) {
@@ -1965,7 +2083,7 @@ a {
         font-size: 1rem !important;
     }
     .poke-evo-moves-container {
-        margin-top: 0;
+        margin-top: -30px;
     }
 
     br {
@@ -1985,9 +2103,48 @@ a {
         font-size: 3.5vw;
     }
 
+    .cont {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 15px;
+        font-size: 14px;
+        justify-content: center;
+        margin-top: 15px;
+        margin-bottom: 35px;
+    }
+
+    .cont>div {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        border: 1px solid;
+        border-radius: 50px;
+        padding: 5px 5px;
+        gap: 8px;
+        height: 32px;
+        width: 100px;
+        justify-content: center;
+    }
+
     .cont .pokemon-type {
-        width: 4vw !important;
+        width: 25px !important;
         height: auto;
+    }
+
+    .sw-icon-11 {
+        width: 20px;
+        padding: 2px;
+    }
+
+    .sw-text {
+        font-size: 14px;
+    }
+
+    .sw-icon-1 {
+        width: 20px;
+        height: 20px;
+        padding-right: 4px;
     }
 
     .pokemon-sprite>img {
@@ -2015,7 +2172,7 @@ a {
     }
 
     .poke-evo-moves-container {
-        margin-top: 0;
+        margin-top: -30px;
     }
 }
 
@@ -2026,7 +2183,7 @@ a {
     }
 
     .poke-evo-moves-container {
-        margin-top: 0;
+        margin-top: -30px;
     }
 }
 
@@ -2037,7 +2194,7 @@ a {
     }
 
     .poke-evo-moves-container {
-        margin-top: 0;
+        margin-top: -30px;
     }
 }
 
@@ -2048,6 +2205,6 @@ a {
     }
 
     .poke-evo-moves-container {
-        margin-top: 0;
+        margin-top: -30px;
     }
 }
